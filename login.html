@@ -249,7 +249,10 @@
                 return;
             }
 
-            const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+            const resetRedirectUrl = new URL('login.html', window.location.href).href;
+            const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+                redirectTo: resetRedirectUrl
+            });
             if (error) showStatus(error.message, true);
             else showStatus(`Password reset link sent to ${email} ✉️`);
         });
