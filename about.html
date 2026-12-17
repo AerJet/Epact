@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="welcome.css">
+    <title>About — Epact</title>
+    <style>
+        /* Fallback so content never stays hidden at opacity: 0 */
+        .about-article .reveal {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: aboutFadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes aboutFadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Editorial About Page Layout */
+        .about-article {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem 6rem;
+        }
+
+        .about-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #E6E6E4;
+        }
+
+        .about-header h1 {
+            font-size: clamp(2.2rem, 5vw, 3rem);
+            font-weight: 750;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
+            margin-bottom: 1rem;
+        }
+
+        .about-lead {
+            font-size: 1.2rem;
+            color: #5A5A5A;
+            line-height: 1.6;
+        }
+
+        .about-body h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 2.75rem 0 0.85rem;
+        }
+
+        .about-body p {
+            font-size: 1.05rem;
+            color: #2E2E2E;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+        }
+
+        .principle-list {
+            list-style: none;
+            margin: 1.5rem 0 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .principle-list li {
+            padding-left: 1.75rem;
+            position: relative;
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: #2E2E2E;
+        }
+
+        .principle-list li span.bullet-emoji {
+            position: absolute;
+            left: 0;
+            top: 0.05rem;
+        }
+
+        /* Maker Card */
+        .maker-box {
+            margin-top: 3.5rem;
+            padding: 1.75rem;
+            background: #FBFBFA;
+            border: 1px solid #E6E6E4;
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+        }
+
+        .maker-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #191919;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .maker-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .maker-info p {
+            font-size: 0.95rem;
+            color: #5A5A5A;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .maker-links {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .github-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #191919;
+            background: #FFFFFF;
+            border: 1px solid #E6E6E4;
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.15s ease;
+        }
+
+        .github-link:hover {
+            background: #F5F5F4;
+        }
+
+        @media (max-width: 600px) {
+            .maker-box {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Top Navigation -->
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">🌿 Epact</a>
+            <nav>
+                <a href="about.html" class="nav-link"><span aria-hidden="true">💡</span> About</a>
+                <a href="features.html" class="nav-link"><span aria-hidden="true">✨</span> Features</a>
+                <a href="pricing.html" class="nav-link"><span aria-hidden="true">🏷️</span> Pricing</a>
+                <div class="divider"></div>
+                <button class="nav-link">Log in</button>
+                <button class="nav-btn">Get Epact free</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Single-Column Editorial About Content -->
+    <main>
+        <article class="about-article">
+            <div class="about-header reveal">
+                <span class="eyebrow">About</span>
+                <h1>A calmer way to get things done.</h1>
+                <p class="about-lead">
+                    Epact is an independent productivity app built around a simple idea: your daily to-do list should respect your real energy levels.
+                </p>
+            </div>
+
+            <div class="about-body reveal">
+                <h2>The problem with traditional to-do apps</h2>
+                <p>
+                    Most productivity tools treat every hour of your day—and every day of your week—as identical. They assume you wake up at 100% battery every morning, ready to tackle complex work on a strict schedule.
+                </p>
+                <p>
+                    When life gets in the way, those tools punish you with bright red overdue badges, broken streaks, and an ever-growing backlog that makes you want to close the tab altogether.
+                </p>
+
+                <h2>How Epact is different</h2>
+                <p>
+                    Instead of sorting tasks purely by deadlines or arbitrary priority flags, Epact asks how much energy you actually have right now—and surfaces only the tasks that fit.
+                </p>
+
+                <ul class="principle-list">
+                    <li>
+                        <span class="bullet-emoji">🪫</span>
+                        <strong>Energy-first planning:</strong> Match low-effort chores to tired afternoons and save deep work for when your focus is sharp.
+                    </li>
+                    <li>
+                        <span class="bullet-emoji">🕊️</span>
+                        <strong>Zero guilt:</strong> Unfinished tasks roll forward quietly without red warning labels or shame.
+                    </li>
+                    <li>
+                        <span class="bullet-emoji">🫧</span>
+                        <strong>Intentional simplicity:</strong> No bloated dashboards, complicated setups, or features you never asked for.
+                    </li>
+                </ul>
+
+                <h2>What “Epact” means</h2>
+                <p>
+                    Historically, an <em>epact</em> measures the difference between solar and lunar cycles—aligning two different natural rhythms. That is what this app aims to do for your work: align what needs to get done with your natural human rhythm.
+                </p>
+
+                <!-- Creator Bio Box -->
+                <div class="maker-box">
+                    <div class="maker-avatar" aria-hidden="true">A</div>
+                    <div class="maker-info">
+                        <h3>Built by Aerjet</h3>
+                        <p>
+                            Hi, I’m <strong>Aerjet</strong>. I started building Epact because I wanted a quiet, everyday workspace that actually worked on low-energy days too. Version 1 is designed and coded independently with speed and simplicity at its core.
+                        </p>
+                        <div class="maker-links">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="github-link">
+                                <span aria-hidden="true">🐙</span> GitHub (@Aerjet)
+                            </a>
+                            <a href="index.html" class="github-link">← Back to home</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">🌿 Epact</a>
+                <p>Calm, energy-aware productivity for everyday life.</p>
+                <span class="copyright">© 2026 Epact · Created by Aerjet</span>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h5>Product</h5>
+                    <a href="index.html#how-it-works">How it works</a>
+                    <a href="features.html">Features</a>
+                    <a href="pricing.html">Pricing</a>
+                    <a href="changelog.html">Changelog</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <a href="about.html">About</a>
+                    <a href="manifesto.html">Manifesto</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Legal</h5>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="security.html">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="welcome.js"></script>
+</body>
+</html>

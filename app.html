@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workspace — Epact</title>
+    <style>
+        :root {
+            --bg: #FFFFFF;
+            --sidebar-bg: #FBFBFA;
+            --text-main: #191919;
+            --text-muted: #5A5A5A;
+            --text-light: #888884;
+            --border: #E6E6E4;
+            --hover-bg: #F3F3F1;
+            --accent-bg: #EBF3EE;
+            --accent-text: #2E6449;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            min-height: 100vh;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        body.ready {
+            opacity: 1;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            padding: 1.25rem 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.35rem 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .version-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: var(--hover-bg);
+            color: var(--text-muted);
+            padding: 0.15rem 0.45rem;
+            border-radius: 5px;
+        }
+
+        .nav-section-label {
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            padding: 0 0.6rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .energy-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .energy-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 0.55rem 0.65rem;
+            border-radius: 7px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .energy-btn:hover {
+            background: var(--hover-bg);
+            color: var(--text-main);
+        }
+
+        .energy-btn.active {
+            background: var(--hover-bg);
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .count-pill {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .focus-toggle-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .focus-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .focus-toggle-row span {
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+
+        .focus-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+            line-height: 1.45;
+        }
+
+        /* User & Logout Footer in Sidebar */
+        .sidebar-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.35rem 0.5rem;
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--text-main);
+            color: #FFFFFF;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .user-meta {
+            overflow: hidden;
+        }
+
+        .user-name {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-email {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-actions {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .ghost-btn {
+            flex: 1;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.42rem 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .ghost-btn:hover {
+            background: var(--hover-bg);
+            color: var(--text-main);
+        }
+
+        /* Main Workspace Area */
+        .workspace {
+            flex: 1;
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 3.5rem 2rem 5rem;
+            width: 100%;
+        }
+
+        .workspace-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .date-label {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-bottom: 0.35rem;
+        }
+
+        .workspace-top h1 {
+            font-size: 1.9rem;
+            font-weight: 750;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+        }
+
+        .wind-down-btn {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .wind-down-btn:hover {
+            background: var(--hover-bg);
+        }
+
+        /* Quick Capture Bar */
+        .capture-form {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--sidebar-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.5rem;
+            margin-bottom: 1.75rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .capture-form:focus-within {
+            border-color: var(--text-main);
+            background: var(--bg);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .capture-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 0.5rem 0.65rem;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .energy-select {
+            border: 1px solid var(--border);
+            background: var(--bg);
+            border-radius: 7px;
+            padding: 0.45rem 0.65rem;
+            font-size: 0.84rem;
+            color: var(--text-main);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .add-btn {
+            background: var(--text-main);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 7px;
+            padding: 0.5rem 1rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .add-btn:hover {
+            background: #333333;
+        }
+
+        /* Calm Status Toast */
+        .calm-toast {
+            display: none;
+            background: var(--accent-bg);
+            color: var(--accent-text);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Task List */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--bg);
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .task-item:hover {
+            background: var(--sidebar-bg);
+        }
+
+        .task-check {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid #C4C4C0;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            background: #FFFFFF;
+        }
+
+        .task-check.checked {
+            background: var(--text-main);
+            border-color: var(--text-main);
+            color: #FFFFFF;
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .task-item.done .task-text {
+            text-decoration: line-through;
+            color: var(--text-light);
+        }
+
+        .task-badge {
+            font-size: 0.78rem;
+            padding: 0.22rem 0.6rem;
+            border-radius: 6px;
+            background: var(--hover-bg);
+            color: var(--text-muted);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .rolled-badge {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            background: var(--accent-bg);
+            color: var(--accent-text);
+            font-weight: 500;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 0.2rem 0.4rem;
+            border-radius: 5px;
+            opacity: 0;
+            transition: opacity 0.15s ease, color 0.15s ease;
+        }
+
+        .task-item:hover .delete-btn {
+            opacity: 1;
+        }
+
+        .delete-btn:hover {
+            color: #B42318;
+            background: #FDECEC;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            color: var(--text-muted);
+        }
+
+        .empty-state span {
+            font-size: 1.75rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .energy-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .energy-btn {
+                width: auto;
+            }
+            .delete-btn {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <div class="brand-row">
+                <a href="index.html" class="logo">🌿 Epact</a>
+                <span class="version-badge">v1</span>
+            </div>
+
+            <div class="nav-section-label">Your battery today</div>
+            <div class="energy-nav" id="energy-filters">
+                <button class="energy-btn active" data-filter="all">
+                    <span>🫧 All tasks</span>
+                    <span class="count-pill" id="count-all">0</span>
+                </button>
+                <button class="energy-btn" data-filter="low">
+                    <span>🪫 Low battery</span>
+                    <span class="count-pill" id="count-low">0</span>
+                </button>
+                <button class="energy-btn" data-filter="steady">
+                    <span>⚡ Steady flow</span>
+                    <span class="count-pill" id="count-steady">0</span>
+                </button>
+                <button class="energy-btn" data-filter="peak">
+                    <span>🚀 Deep focus</span>
+                    <span class="count-pill" id="count-peak">0</span>
+                </button>
+            </div>
+
+            <div class="focus-toggle-card">
+                <label class="focus-toggle-row">
+                    <span>🎯 Calm Focus (Top 3)</span>
+                    <input type="checkbox" id="focus-mode-toggle">
+                </label>
+                <p class="focus-desc">Hide extra tasks and show only 3 realistic items at a time.</p>
+            </div>
+        </div>
+
+        <!-- Signed-in User Profile & Log Out -->
+        <div class="sidebar-footer">
+            <div class="user-chip">
+                <div class="user-avatar" id="user-avatar">A</div>
+                <div class="user-meta">
+                    <span class="user-name" id="user-display-name">Loading...</span>
+                    <span class="user-email" id="user-display-email"></span>
+                </div>
+            </div>
+            <div class="sidebar-actions">
+                <a href="index.html" class="ghost-btn">Home</a>
+                <button type="button" id="logout-btn" class="ghost-btn">Log out</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+        <div class="workspace-top">
+            <div>
+                <div class="date-label" id="today-date"></div>
+                <h1 id="workspace-greeting">Welcome back 🌿</h1>
+            </div>
+            <button type="button" class="wind-down-btn" id="wind-down-btn">🕊️ Gentle Wind-Down</button>
+        </div>
+
+        <form class="capture-form" id="capture-form">
+            <input type="text" id="task-input" class="capture-input" placeholder="Add a task without a deadline..." required>
+            <select id="task-energy" class="energy-select" aria-label="Task energy level">
+                <option value="low">🪫 Low battery</option>
+                <option value="steady" selected>⚡ Steady flow</option>
+                <option value="peak">🚀 Deep focus</option>
+            </select>
+            <button type="submit" class="add-btn">Add</button>
+        </form>
+
+        <div class="calm-toast" id="calm-toast"></div>
+
+        <div class="task-list" id="task-list"></div>
+    </main>
+
+    <!-- Supabase Auth SDK & Shared Auth Helper -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth.js"></script>
+    <script>
+        let currentUser = null;
+        let currentFilter = 'all';
+        let focusTopThree = false;
+        let tasks = [];
+
+        const ENERGY_LABELS = {
+            low: '🪫 Low battery',
+            steady: '⚡ Steady flow',
+            peak: '🚀 Deep focus'
+        };
+
+        function getStorageKey() {
+            return currentUser ? `epact_tasks_${currentUser.id}` : 'epact_tasks_guest';
+        }
+
+        function loadTasks() {
+            const saved = localStorage.getItem(getStorageKey());
+            if (saved) {
+                tasks = JSON.parse(saved);
+            } else {
+                tasks = [
+                    { id: Date.now() + 1, text: 'Pick your current energy level on the left', energy: 'low', done: false, rolled: false },
+                    { id: Date.now() + 2, text: 'Add one realistic task you want to finish today', energy: 'steady', done: false, rolled: false },
+                    { id: Date.now() + 3, text: 'Plan deep focus work for your highest-energy window', energy: 'peak', done: false, rolled: false }
+                ];
+                saveTasks();
+            }
+        }
+
+        function saveTasks() {
+            localStorage.setItem(getStorageKey(), JSON.stringify(tasks));
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('calm-toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3500);
+        }
+
+        function updateCounts() {
+            const openTasks = tasks.filter(t => !t.done);
+            document.getElementById('count-all').textContent = openTasks.length;
+            document.getElementById('count-low').textContent = openTasks.filter(t => t.energy === 'low').length;
+            document.getElementById('count-steady').textContent = openTasks.filter(t => t.energy === 'steady').length;
+            document.getElementById('count-peak').textContent = openTasks.filter(t => t.energy === 'peak').length;
+        }
+
+        function renderTasks() {
+            updateCounts();
+            const listEl = document.getElementById('task-list');
+
+            let visible = tasks.filter(task => {
+                if (currentFilter === 'all') return true;
+                return task.energy === currentFilter;
+            });
+
+            if (focusTopThree) {
+                const openOnly = visible.filter(t => !t.done).slice(0, 3);
+                const doneOnly = visible.filter(t => t.done);
+                visible = [...openOnly, ...doneOnly];
+            }
+
+            if (visible.length === 0) {
+                listEl.innerHTML = `
+                    <div class="empty-state">
+                        <span>🌿</span>
+                        <p>Nothing waiting in this energy window. Enjoy the calm or add a task above.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = visible.map(task => `
+                <div class="task-item ${task.done ? 'done' : ''}" data-id="${task.id}">
+                    <button type="button" class="task-check ${task.done ? 'checked' : ''}" aria-label="Toggle task">
+                        ${task.done ? '✓' : ''}
+                    </button>
+                    <span class="task-text">${escapeHtml(task.text)}</span>
+                    ${task.rolled && !task.done ? '<span class="rolled-badge">🌿 Rolled gently</span>' : ''}
+                    <span class="task-badge">${ENERGY_LABELS[task.energy]}</span>
+                    <button type="button" class="delete-btn" aria-label="Delete task">✕</button>
+                </div>
+            `).join('');
+
+            listEl.querySelectorAll('.task-item').forEach(row => {
+                const id = Number(row.getAttribute('data-id'));
+
+                row.querySelector('.task-check').addEventListener('click', () => {
+                    const target = tasks.find(t => t.id === id);
+                    if (target) {
+                        target.done = !target.done;
+                        saveTasks();
+                        renderTasks();
+                    }
+                });
+
+                row.querySelector('.delete-btn').addEventListener('click', () => {
+                    tasks = tasks.filter(t => t.id !== id);
+                    saveTasks();
+                    renderTasks();
+                });
+            });
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Initialize Auth Guard & Workspace
+        (async () => {
+            currentUser = await requireAuth();
+            if (!currentUser) return;
+
+            const firstName = currentUser.user_metadata?.first_name || currentUser.email.split('@')[0];
+            document.getElementById('workspace-greeting').textContent = `Welcome back, ${firstName} 🌿`;
+            document.getElementById('user-display-name').textContent = firstName;
+            document.getElementById('user-display-email').textContent = currentUser.email;
+            document.getElementById('user-avatar').textContent = firstName.charAt(0).toUpperCase();
+
+            const today = new Date();
+            document.getElementById('today-date').textContent = today.toLocaleDateString('en-GB', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            loadTasks();
+            renderTasks();
+            document.body.classList.add('ready');
+        })();
+
+        // Add new task
+        document.getElementById('capture-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('task-input');
+            const energy = document.getElementById('task-energy').value;
+            const text = input.value.trim();
+            if (!text) return;
+
+            tasks.unshift({
+                id: Date.now(),
+                text,
+                energy,
+                done: false,
+                rolled: false
+            });
+
+            input.value = '';
+            saveTasks();
+            renderTasks();
+        });
+
+        // Energy filter buttons
+        document.querySelectorAll('.energy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.energy-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-filter');
+
+                if (currentFilter !== 'all') {
+                    document.getElementById('task-energy').value = currentFilter;
+                }
+                renderTasks();
+            });
+        });
+
+        // Calm Focus Queue toggle
+        document.getElementById('focus-mode-toggle').addEventListener('change', (e) => {
+            focusTopThree = e.target.checked;
+            renderTasks();
+        });
+
+        // Gentle Wind-Down rollover (zero red overdue badges)
+        document.getElementById('wind-down-btn').addEventListener('click', () => {
+            const openCount = tasks.filter(t => !t.done).length;
+            tasks = tasks.filter(t => !t.done).map(t => ({ ...t, rolled: true }));
+            saveTasks();
+            renderTasks();
+
+            if (openCount > 0) {
+                showToast(`🕊️ Completed tasks cleared. ${openCount} open task${openCount === 1 ? '' : 's'} rolled forward gently—zero guilt.`);
+            } else {
+                showToast('🌿 All clear! Enjoy your rest.');
+            }
+        });
+
+        // Log out
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            signOutUser();
+        });
+    </script>
+</body>
+</html>

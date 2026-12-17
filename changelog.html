@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="welcome.css">
+    <title>Changelog — Epact</title>
+    <style>
+        /* Safety fallback so content is always visible */
+        .changelog-page .reveal {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: logFadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes logFadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .changelog-page {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem 6rem;
+        }
+
+        .changelog-hero {
+            padding-bottom: 2.5rem;
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid #E6E6E4;
+        }
+
+        .changelog-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3rem);
+            font-weight: 750;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
+            margin-bottom: 0.85rem;
+        }
+
+        .changelog-hero p {
+            font-size: 1.12rem;
+            color: #5A5A5A;
+            line-height: 1.6;
+        }
+
+        /* Release Timeline */
+        .release-entry {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 2rem;
+            padding-bottom: 3.5rem;
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid #E6E6E4;
+        }
+
+        .release-entry:last-of-type {
+            border-bottom: none;
+            margin-bottom: 1rem;
+        }
+
+        .release-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: #191919;
+            color: #FFFFFF;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+        }
+
+        .version-badge.upcoming {
+            background: #EBF3EE;
+            color: #2E6449;
+        }
+
+        .release-date {
+            font-size: 0.85rem;
+            color: #888884;
+        }
+
+        .release-body h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .release-body p {
+            font-size: 1rem;
+            color: #2E2E2E;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+
+        .change-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .change-list li {
+            font-size: 0.96rem;
+            color: #2E2E2E;
+            line-height: 1.6;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+        }
+
+        .change-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.18rem 0.5rem;
+            border-radius: 5px;
+            background: #F5F5F4;
+            color: #5A5A5A;
+            flex-shrink: 0;
+            margin-top: 0.18rem;
+        }
+
+        .change-tag.new {
+            background: #EBF3EE;
+            color: #2E6449;
+        }
+
+        @media (max-width: 680px) {
+            .release-entry {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Top Navigation -->
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">🌿 Epact</a>
+            <nav>
+                <a href="about.html" class="nav-link"><span aria-hidden="true">💡</span> About</a>
+                <a href="features.html" class="nav-link"><span aria-hidden="true">✨</span> Features</a>
+                <a href="pricing.html" class="nav-link"><span aria-hidden="true">🏷️</span> Pricing</a>
+                <div class="divider"></div>
+                <button class="nav-link">Log in</button>
+                <button class="nav-btn">Get Epact free</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="changelog-page">
+        <!-- Header -->
+        <section class="changelog-hero reveal">
+            <span class="eyebrow">📜 Changelog</span>
+            <h1>What’s new in Epact</h1>
+            <p>
+                Updates, improvements, and calm refinements shipped by Aerjet.
+            </p>
+        </section>
+
+        <!-- Release 1: v1.0 Initial Launch -->
+        <article class="release-entry reveal">
+            <div class="release-meta">
+                <span class="version-badge">v1.0.0</span>
+                <span class="release-date">December 2026</span>
+            </div>
+            <div class="release-body">
+                <h2>Introducing Epact v1 — Calm, energy-aware productivity</h2>
+                <p>
+                    The very first public release of Epact is live. Built from scratch to eliminate red overdue badges, cluttered backlogs, and streak guilt.
+                </p>
+                <ul class="change-list">
+                    <li>
+                        <span class="change-tag new">New</span>
+                        <span><strong>Live Battery Check-In:</strong> Switch between Low Battery, Steady Flow, and Deep Focus to filter your workspace instantly.</span>
+                    </li>
+                    <li>
+                        <span class="change-tag new">New</span>
+                        <span><strong>Calm Focus Queue:</strong> Narrow your view down to your top 3 realistic tasks so you can start without decision fatigue.</span>
+                    </li>
+                    <li>
+                        <span class="change-tag new">New</span>
+                        <span><strong>🕊️ Gentle Wind-Down Rollover:</strong> Roll unfinished tasks forward softly without overdue warnings or broken streaks.</span>
+                    </li>
+                    <li>
+                        <span class="change-tag new">New</span>
+                        <span><strong>Local-First Workspace:</strong> Tasks save automatically in your browser for instant, zero-latency access.</span>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Release 2: Up Next / Roadmap -->
+        <article class="release-entry reveal">
+            <div class="release-meta">
+                <span class="version-badge upcoming">Up next</span>
+                <span class="release-date">In progress</span>
+            </div>
+            <div class="release-body">
+                <h2>What we’re exploring for v1.1 & Air</h2>
+                <p>
+                    Following v1’s launch, work is underway on small quality-of-life upgrades while keeping the core interface quiet and fast.
+                </p>
+                <ul class="change-list">
+                    <li>
+                        <span class="change-tag">Planned</span>
+                        <span><strong>Keyboard shortcuts:</strong> Quick navigation and instant capture shortcuts across the workspace.</span>
+                    </li>
+                    <li>
+                        <span class="change-tag">Planned</span>
+                        <span><strong>Cloud sync & shared spaces:</strong> Seamless multi-device syncing and lightweight collaboration for Epact Air.</span>
+                    </li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">🌿 Epact</a>
+                <p>Calm, energy-aware productivity for everyday life.</p>
+                <span class="copyright">© 2026 Epact · Created by Aerjet</span>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h5>Product</h5>
+                    <a href="index.html#how-it-works">How it works</a>
+                    <a href="features.html">Features</a>
+                    <a href="pricing.html">Pricing</a>
+                    <a href="changelog.html">Changelog</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <a href="about.html">About</a>
+                    <a href="manifesto.html">Manifesto</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Legal</h5>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="security.html">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="welcome.js"></script>
+</body>
+</html>
