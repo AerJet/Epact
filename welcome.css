@@ -736,9 +736,15 @@ body.cinematic-ready .hero .app-mockup {
     animation: heroMockup 1s cubic-bezier(0.16, 1, 0.3, 1) 360ms backwards;
 }
 
-body.cinematic-ready .app-mockup {
-    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-    transition: transform 160ms ease-out;
+body.cinematic-ready [data-tilt] {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--tilt-lift, 0px)) scale(var(--tilt-scale, 1));
+    transition: transform 160ms ease-out, box-shadow 200ms ease;
+    transform-style: preserve-3d;
+}
+
+body.cinematic-ready [data-tilt]:hover {
+    --tilt-lift: -6px;
+    box-shadow: 0 18px 40px rgba(25, 25, 25, 0.08);
 }
 
 .motion-tap {
@@ -814,6 +820,8 @@ body.cinematic-ready .app-mockup {
     body.cinematic-ready .hero .subtitle,
     body.cinematic-ready .hero .actions,
     body.cinematic-ready .app-mockup,
+    body.cinematic-ready [data-tilt],
+    body.cinematic-ready [data-tilt]:hover,
     body.cinematic-ready .reveal,
     body.cinematic-ready main,
     body.cinematic-ready .feature-card,
