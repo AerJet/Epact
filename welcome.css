@@ -562,26 +562,31 @@ body.cinematic-ready .cinematic-ambient {
 
 body.cinematic-ready .reveal {
     opacity: 0;
-    transform: translate3d(0, 32px, 0);
-    transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translate3d(0, 64px, 0) scale(0.96);
+    clip-path: inset(0 0 14% 0);
+    transition: opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+        clip-path 1000ms cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: var(--reveal-delay, 0ms);
 }
 
 body.cinematic-ready .reveal.visible {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0);
 }
 
 body.cinematic-ready[data-cinematic="minimal"] .reveal {
-    clip-path: inset(0 0 8% 0);
-    transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
-        clip-path 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translate3d(0, 48px, 0) scale(0.98);
+    clip-path: inset(0 0 16% 0);
+    transition: opacity 850ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 850ms cubic-bezier(0.16, 1, 0.3, 1),
+        clip-path 850ms cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: var(--reveal-delay, 0ms);
 }
 
 body.cinematic-ready[data-cinematic="minimal"] .reveal.visible {
+    transform: translate3d(0, 0, 0) scale(1);
     clip-path: inset(0);
 }
 
@@ -659,18 +664,18 @@ body.cinematic-ready .auth-header {
 }
 
 @keyframes cardMotion {
-    from { opacity: 0; transform: translateY(20px); clip-path: inset(0 0 10% 0); }
-    to { opacity: 1; transform: translateY(0); clip-path: inset(0); }
+    from { opacity: 0; transform: translateY(42px) scale(0.94); clip-path: inset(0 0 18% 0); }
+    to { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0); }
 }
 
 @keyframes lineMotion {
-    from { opacity: 0; transform: translateX(-14px); }
-    to { opacity: 1; transform: translateX(0); }
+    from { opacity: 0; transform: translateX(-28px) scale(0.98); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
 }
 
 @keyframes authMotion {
-    from { opacity: 0; transform: translateY(20px) scale(0.99); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { opacity: 0; transform: perspective(900px) translateY(42px) rotateX(7deg) scale(0.94); }
+    to { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg) scale(1); }
 }
 
 @keyframes authHeaderMotion {
@@ -708,6 +713,128 @@ body.cinematic-ready .auth-header {
         clip-path: none;
         animation: none;
         transition: none;
+    }
+
+    body.cinematic-ready [data-parallax] {
+        translate: none;
+    }
+}
+
+body.cinematic-ready .hero h1 {
+    animation: heroHeadline 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+body.cinematic-ready .hero .subtitle {
+    animation: heroFadeUp 800ms cubic-bezier(0.16, 1, 0.3, 1) 160ms backwards;
+}
+
+body.cinematic-ready .hero .actions {
+    animation: heroFadeUp 800ms cubic-bezier(0.16, 1, 0.3, 1) 280ms backwards;
+}
+
+body.cinematic-ready .hero .app-mockup {
+    animation: heroMockup 1s cubic-bezier(0.16, 1, 0.3, 1) 360ms backwards;
+}
+
+body.cinematic-ready .app-mockup {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 160ms ease-out;
+}
+
+.motion-tap {
+    animation: tapPulse 360ms ease;
+}
+
+.motion-filter-in {
+    animation: filterPop 450ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: var(--filter-delay, 0ms);
+}
+
+.motion-spark {
+    position: fixed;
+    z-index: 1000;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-main);
+    pointer-events: none;
+    animation: sparkBurst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.motion-spark:nth-child(3n) {
+    border-radius: 2px;
+    background: var(--btn-hover);
+}
+
+@keyframes heroHeadline {
+    from { opacity: 0; transform: translateY(70px) scale(0.94); clip-path: inset(0 0 100% 0); }
+    to { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0); }
+}
+
+@keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(36px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroMockup {
+    from { opacity: 0; transform: perspective(1000px) translateY(80px) rotateX(10deg) scale(0.92); clip-path: inset(0 0 20% 0); }
+    to { opacity: 1; transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1); clip-path: inset(0); }
+}
+
+@keyframes tapPulse {
+    0% { scale: 1; }
+    45% { scale: 1.08; }
+    100% { scale: 1; }
+}
+
+@keyframes filterPop {
+    from { opacity: 0; transform: translateY(14px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sparkBurst {
+    from { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    to { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) rotate(var(--spark-rotate)) scale(0.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cinematic-ambient,
+    .motion-spark {
+        display: none;
+    }
+
+    .motion-tap,
+    .motion-filter-in,
+    .auth-card,
+    .auth-header {
+        animation: none;
+    }
+
+    body.cinematic-ready .hero h1,
+    body.cinematic-ready .hero .subtitle,
+    body.cinematic-ready .hero .actions,
+    body.cinematic-ready .app-mockup,
+    body.cinematic-ready .reveal,
+    body.cinematic-ready main,
+    body.cinematic-ready .feature-card,
+    body.cinematic-ready .bento-card,
+    body.cinematic-ready .post-card,
+    body.cinematic-ready .plan-card,
+    body.cinematic-ready .principle-list li,
+    body.cinematic-ready .tenet-block,
+    body.cinematic-ready .form-group,
+    body.cinematic-ready .auth-card,
+    body.cinematic-ready .auth-header,
+    body.cinematic-ready .feature-card:hover,
+    body.cinematic-ready .plan-card:hover,
+    body.cinematic-ready .bento-card:hover,
+    body.cinematic-ready .post-card:hover {
+        opacity: 1;
+        transform: none;
+        clip-path: none;
+        animation: none;
+        transition: none;
+        scale: none;
     }
 
     body.cinematic-ready [data-parallax] {
