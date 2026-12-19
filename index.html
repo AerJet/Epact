@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="welcome.css">
     <title>Epact — A productivity tool that actually works</title>
 </head>
-<body>
+<body data-cinematic>
     <!-- Sticky Top Navigation -->
     <header>
         <div class="header-inner">
@@ -190,6 +190,7 @@
             </div>
         </div>
     </footer>
+    <script src="welcome.js"></script>
     <script>
 document.addEventListener('DOMContentLoaded', () => {
     /* ==========================================================================
@@ -249,20 +250,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     });
-
-    /* ==========================================================================
-       3. Smooth Scroll-Reveal Animations
-       ========================================================================== */
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
     /* ==========================================================================
        4. Sticky Header Shadow on Scroll
