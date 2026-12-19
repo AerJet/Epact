@@ -134,7 +134,7 @@
             if (motionPreference.matches) return;
 
             const elements = Array.from(document.querySelectorAll(
-                '.app-mockup, .step-visual, .sandbox-card, .maker-box, .signature-box'
+                '.hero-reel, .step-visual, .sandbox-card, .maker-box, .signature-box, .feature-card'
             ));
             if (!elements.length) return;
 
@@ -150,7 +150,9 @@
                     if (rect.bottom < -120 || rect.top > viewport + 120) return;
 
                     const progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
-                    const distance = element.classList.contains('app-mockup') ? 22 : 12;
+                    const distance = element.classList.contains('hero-reel')
+                        ? 22
+                        : element.classList.contains('feature-card') ? 8 : 12;
                     element.style.setProperty('--parallax-y', `${(-progress * distance).toFixed(2)}px`);
                 });
             };

@@ -649,3 +649,207 @@ body.cinematic-ready main {
     vertical-align: middle;
     margin-right: 0.45rem;
 }
+
+.hero {
+    padding: 6rem 0;
+}
+
+.hero h1 {
+    max-width: 1000px;
+    font-size: clamp(2.75rem, 8vw, 6.5rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.98;
+}
+
+.hero-eyebrow {
+    color: var(--btn-bg);
+    margin-bottom: 1.25rem;
+}
+
+.hero .subtitle {
+    max-width: 680px;
+    font-size: 1.2rem;
+}
+
+.hero-reel {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    padding: 0 1rem 1rem;
+}
+
+.hero-reel::before {
+    content: "";
+    position: absolute;
+    inset: 10% 0 -5%;
+    z-index: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(30, 77, 59, 0.16), rgba(249, 247, 242, 0) 65%);
+    filter: blur(24px);
+    pointer-events: none;
+}
+
+.hero-reel > * {
+    position: relative;
+    z-index: 1;
+}
+
+.reel-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    color: var(--btn-bg);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero-reel .app-mockup {
+    max-width: none;
+    border-radius: 18px;
+}
+
+.hero-reel .window-body {
+    padding: 1.75rem;
+}
+
+.reel-progress {
+    height: 2px;
+    margin-top: 1rem;
+    overflow: hidden;
+    background: var(--hover-bg);
+}
+
+.reel-progress span {
+    display: block;
+    width: 30%;
+    height: 100%;
+    background: var(--btn-bg);
+    animation: reelProgress 14s linear infinite;
+}
+
+@keyframes reelProgress {
+    from { transform: translateX(-110%); }
+    to { transform: translateX(340%); }
+}
+
+.section-header h2 {
+    font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+}
+
+.step-num {
+    color: var(--btn-bg);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+}
+
+.feature-grid {
+    align-items: start;
+}
+
+.feature-card {
+    position: relative;
+    min-height: 230px;
+    padding: 2rem;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.feature-card::after {
+    content: "";
+    position: absolute;
+    right: -4rem;
+    bottom: -4rem;
+    width: 10rem;
+    height: 10rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    opacity: 0;
+    transition: opacity 400ms ease;
+}
+
+.feature-card:hover::after {
+    opacity: 1;
+}
+
+.feature-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.feature-number {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    color: var(--btn-bg);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.feature-card:nth-child(2) {
+    margin-top: 1.5rem;
+}
+
+.feature-card:nth-child(3) {
+    margin-top: 3rem;
+}
+
+.cta-banner .eyebrow {
+    color: var(--btn-bg);
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 4rem 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.75rem, 12vw, 4.5rem);
+    }
+
+    .hero-reel {
+        padding: 0;
+    }
+
+    .hero-reel .window-body {
+        padding: 1rem;
+    }
+
+    .feature-card {
+        min-height: 0;
+    }
+
+    .feature-card:nth-child(2),
+    .feature-card:nth-child(3) {
+        margin-top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reel-progress span {
+        animation: none;
+    }
+}
+
+.features-page .bento-grid {
+    counter-reset: feature;
+}
+
+.features-page .bento-card {
+    position: relative;
+    counter-increment: feature;
+}
+
+.features-page .bento-card::before {
+    content: counter(feature, decimal-leading-zero);
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    color: var(--btn-bg);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
