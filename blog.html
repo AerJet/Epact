@@ -6,18 +6,6 @@
     <link rel="stylesheet" href="welcome.css">
     <title>Blog — Epact</title>
     <style>
-        /* Safety fallback so content is always visible */
-        .blog-page .reveal {
-            opacity: 1 !important;
-            transform: none !important;
-            animation: blogFadeIn 0.6s ease-out forwards;
-        }
-
-        @keyframes blogFadeIn {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         .blog-page {
             max-width: 780px;
             margin: 0 auto;
@@ -171,7 +159,7 @@
         }
     </style>
 </head>
-<body>
+<body data-cinematic="minimal">
     <!-- Sticky Top Navigation -->
     <header>
         <div class="header-inner">

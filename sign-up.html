@@ -24,12 +24,6 @@
         .auth-card {
             width: 100%;
             max-width: 380px;
-            animation: authFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes authFadeIn {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .auth-header {
@@ -192,7 +186,7 @@
         }
     </style>
 </head>
-<body>
+<body data-cinematic="minimal">
     <header>
         <div class="header-inner">
             <a href="index.html" class="logo"><img src="assets/epact-mark.png" alt="" class="logo-mark" width="32" height="35"> Epact</a>

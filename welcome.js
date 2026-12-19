@@ -6,6 +6,7 @@
         const motionPreference = window.matchMedia
             ? window.matchMedia('(prefers-reduced-motion: reduce)')
             : { matches: false };
+        const hasAmbient = page.getAttribute('data-cinematic') !== 'minimal';
         const reveals = Array.from(document.querySelectorAll('.reveal'));
 
         const showReveals = () => {
@@ -190,7 +191,7 @@
         initReveals();
         initHeader();
 
-        if (!motionPreference.matches) {
+        if (!motionPreference.matches && hasAmbient) {
             createAmbient();
             initParallax();
         }
