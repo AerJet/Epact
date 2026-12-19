@@ -29,7 +29,7 @@
             const groups = new Map();
             reveals.forEach((element) => {
                 const position = groups.get(element.parentElement) || 0;
-                element.style.setProperty('--reveal-delay', `${Math.min(position, 4) * 70}ms`);
+                element.style.setProperty('--reveal-delay', `${Math.min(position, 4) * 80}ms`);
                 groups.set(element.parentElement, position + 1);
             });
 
@@ -66,11 +66,11 @@
             }
 
             const orbs = [
-                { x: 0.14, y: 0.18, radius: 0.46, speed: 0.22, color: 'rgba(30, 77, 59, 0.16)' },
-                { x: 0.88, y: 0.32, radius: 0.42, speed: 0.16, color: 'rgba(20, 31, 28, 0.10)' },
-                { x: 0.48, y: 0.92, radius: 0.52, speed: 0.13, color: 'rgba(30, 77, 59, 0.10)' }
+                { x: 0.15, y: 0.20, radius: 0.50, speed: 0.22, color: 'rgba(25, 25, 25, 0.055)' },
+                { x: 0.85, y: 0.30, radius: 0.45, speed: 0.16, color: 'rgba(90, 90, 90, 0.05)' },
+                { x: 0.50, y: 0.90, radius: 0.55, speed: 0.13, color: 'rgba(25, 25, 25, 0.045)' }
             ];
-            const motes = Array.from({ length: 30 }, (_, index) => ({
+            const motes = Array.from({ length: 24 }, (_, index) => ({
                 x: ((index * 37) % 100) / 100,
                 y: ((index * 61) % 100) / 100,
                 size: 1 + (index % 3) * 0.5,
@@ -81,6 +81,8 @@
             let height = 0;
             let frame = 0;
             let lastTime = 0;
+            let pointerX = -1000;
+            let pointerY = -1000;
 
             const resize = () => {
                 const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -91,9 +93,17 @@
                 context.setTransform(ratio, 0, 0, ratio, 0, 0);
             };
 
+            const pointerMove = (event) => {
+                pointerX = event.clientX;
+                pointerY = event.clientY;
+            };
+
+            const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+            if (finePointer) window.addEventListener('pointermove', pointerMove, { passive: true });
+
             const draw = (time) => {
                 frame = window.requestAnimationFrame(draw);
-                if (document.hidden || time - lastTime < 33) return;
+                if (document.hidden || time - lastTime < 32) return;
                 lastTime = time;
 
                 const seconds = time * 0.001;
@@ -101,8 +111,8 @@
 
                 context.save();
                 context.translate(width / 2, height / 2);
-                context.rotate(seconds * 0.04);
-                context.strokeStyle = 'rgba(30, 77, 59, 0.10)';
+                context.rotate(seconds * 0.08);
+                context.strokeStyle = 'rgba(25, 25, 25, 0.08)';
                 context.lineWidth = 1;
                 context.beginPath();
                 context.ellipse(0, 0, width * 0.38, height * 0.20, 0, 0, Math.PI * 2);
@@ -111,8 +121,8 @@
 
                 context.save();
                 context.translate(width / 2, height / 2);
-                context.rotate(-seconds * 0.03);
-                context.strokeStyle = 'rgba(20, 31, 28, 0.07)';
+                context.rotate(-seconds * 0.05);
+                context.strokeStyle = 'rgba(90, 90, 90, 0.06)';
                 context.beginPath();
                 context.ellipse(0, 0, width * 0.28, height * 0.34, 0, 0, Math.PI * 2);
                 context.stroke();
@@ -124,15 +134,23 @@
                     const radius = Math.max(width, height) * orb.radius;
                     const gradient = context.createRadialGradient(x, y, 0, x, y, radius);
                     gradient.addColorStop(0, orb.color);
-                    gradient.addColorStop(1, 'rgba(249, 247, 242, 0)');
+                    gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
                     context.fillStyle = gradient;
                     context.fillRect(0, 0, width, height);
                 });
 
-                context.fillStyle = 'rgba(30, 77, 59, 0.16)';
+                if (pointerX >= 0) {
+                    const spotlight = context.createRadialGradient(pointerX, pointerY, 0, pointerX, pointerY, 180);
+                    spotlight.addColorStop(0, 'rgba(25, 25, 25, 0.07)');
+                    spotlight.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                    context.fillStyle = spotlight;
+                    context.fillRect(0, 0, width, height);
+                }
+
+                context.fillStyle = 'rgba(25, 25, 25, 0.14)';
                 motes.forEach((mote, index) => {
-                    const x = mote.x * width + Math.sin(seconds * mote.speed + index) * 32;
-                    const y = mote.y * height + Math.cos(seconds * mote.speed * 0.7 + index) * 42;
+                    const x = mote.x * width + Math.sin(seconds * mote.speed + index) * 24;
+                    const y = mote.y * height + Math.cos(seconds * mote.speed * 0.7 + index) * 30;
                     context.beginPath();
                     context.arc(x, y, mote.size, 0, Math.PI * 2);
                     context.fill();
@@ -146,15 +164,16 @@
             return () => {
                 window.cancelAnimationFrame(frame);
                 window.removeEventListener('resize', resize);
+                window.removeEventListener('pointermove', pointerMove);
                 canvas.remove();
             };
         };
 
         const initParallax = () => {
-            if (motionPreference.matches) return;
+            if (!hasAmbient || motionPreference.matches) return;
 
             const elements = Array.from(document.querySelectorAll(
-                '.hero-reel, .step-visual, .sandbox-card, .maker-box, .signature-box, .feature-card'
+                '.app-mockup, .step-visual, .sandbox-card, .maker-box, .signature-box, .feature-card'
             ));
             if (!elements.length) return;
 
@@ -170,9 +189,9 @@
                     if (rect.bottom < -120 || rect.top > viewport + 120) return;
 
                     const progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
-                    const distance = element.classList.contains('hero-reel')
+                    const distance = element.classList.contains('app-mockup')
                         ? 34
-                        : element.classList.contains('feature-card') ? 14 : 18;
+                        : element.classList.contains('feature-card') ? 16 : 20;
                     element.style.setProperty('--parallax-y', `${(-progress * distance).toFixed(2)}px`);
                 });
             };
@@ -188,12 +207,95 @@
             window.addEventListener('resize', requestUpdate);
         };
 
+        const initTilt = () => {
+            const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+            if (!hasAmbient || motionPreference.matches || !finePointer) return;
+
+            const mockup = document.querySelector('.app-mockup');
+            if (!mockup) return;
+
+            const move = (event) => {
+                const rect = mockup.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                mockup.style.setProperty('--tilt-x', `${(-y * 8).toFixed(2)}deg`);
+                mockup.style.setProperty('--tilt-y', `${(x * 10).toFixed(2)}deg`);
+            };
+
+            const leave = () => {
+                mockup.style.setProperty('--tilt-x', '0deg');
+                mockup.style.setProperty('--tilt-y', '0deg');
+            };
+
+            mockup.addEventListener('pointermove', move);
+            mockup.addEventListener('pointerleave', leave);
+        };
+
+        const burst = (event) => {
+            if (motionPreference.matches) return;
+
+            const x = event.clientX || window.innerWidth / 2;
+            const y = event.clientY || window.innerHeight / 2;
+
+            for (let index = 0; index < 8; index += 1) {
+                const spark = document.createElement('span');
+                const angle = (Math.PI * 2 * index / 8) + Math.random() * 0.35;
+                const distance = 45 + Math.random() * 55;
+                spark.className = 'motion-spark';
+                spark.setAttribute('aria-hidden', 'true');
+                spark.style.left = `${x}px`;
+                spark.style.top = `${y}px`;
+                spark.style.setProperty('--spark-x', `${Math.cos(angle) * distance}px`);
+                spark.style.setProperty('--spark-y', `${Math.sin(angle) * distance}px`);
+                spark.style.setProperty('--spark-rotate', `${Math.random() * 240 - 120}deg`);
+                document.body.appendChild(spark);
+                setTimeout(() => spark.remove(), 700);
+            }
+        };
+
+        const animateGroup = (selector) => {
+            document.querySelectorAll(selector).forEach((item, index) => {
+                item.classList.remove('motion-filter-in');
+                item.style.setProperty('--filter-delay', `${index * 35}ms`);
+                void item.offsetWidth;
+                item.classList.add('motion-filter-in');
+                setTimeout(() => item.classList.remove('motion-filter-in'), 500 + index * 35);
+            });
+        };
+
+        const initInteractions = () => {
+            if (motionPreference.matches) return;
+
+            document.addEventListener('click', (event) => {
+                const target = event.target;
+                if (!target || typeof target.closest !== 'function') return;
+
+                const interactive = target.closest('.mock-row, .mini-pill, .filter-tab, .toggle-btn, .blog-pill, .energy-btn');
+                if (!interactive) return;
+
+                burst(event);
+                interactive.classList.remove('motion-tap');
+                void interactive.offsetWidth;
+                interactive.classList.add('motion-tap');
+                setTimeout(() => interactive.classList.remove('motion-tap'), 400);
+
+                if (interactive.classList.contains('mini-pill')) {
+                    setTimeout(() => animateGroup('.mock-row'), 200);
+                }
+                if (interactive.classList.contains('filter-tab')) animateGroup('.sandbox-item');
+                if (interactive.classList.contains('blog-pill')) animateGroup('.post-card');
+                if (interactive.classList.contains('toggle-btn')) animateGroup('.price-amount');
+            });
+        };
+
         initReveals();
         initHeader();
+        initInteractions();
 
         if (!motionPreference.matches && hasAmbient) {
             createAmbient();
             initParallax();
+            initTilt();
         }
     };
 

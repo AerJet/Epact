@@ -1,14 +1,12 @@
 :root {
-    --bg: #F9F7F2;
-    --subtle-bg: #F9F7F2;
-    --text-main: #141F1C;
-    --text-muted: #141F1C;
-    --btn-bg: #1E4D3B;
-    --btn-hover: #141F1C;
-    --border: #141F1C;
-    --hover-bg: rgba(30, 77, 59, 0.08);
-    --accent: #1E4D3B;
-    --accent-soft: rgba(30, 77, 59, 0.10);
+    --bg: #FFFFFF;
+    --subtle-bg: #FBFBFA;
+    --text-main: #191919;
+    --text-muted: #5A5A5A;
+    --btn-bg: #191919;
+    --btn-hover: #333333;
+    --border: #E6E6E4;
+    --hover-bg: #F5F5F4;
 }
 
 * {
@@ -45,7 +43,7 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(249, 247, 242, 0.9);
+    background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid transparent;
 }
@@ -61,7 +59,7 @@ header {
 
 .logo {
     font-weight: 700;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     letter-spacing: -0.02em;
     color: var(--text-main);
     text-decoration: none;
@@ -99,7 +97,7 @@ nav {
 
 .nav-btn {
     background: var(--btn-bg);
-    color: #F9F7F2;
+    color: #FFFFFF;
     border: none;
     font-size: 0.9rem;
     font-weight: 500;
@@ -154,7 +152,7 @@ h1 {
 
 .primary-btn {
     background: var(--btn-bg);
-    color: #F9F7F2;
+    color: #FFFFFF;
     border: none;
     font-size: 1rem;
     font-weight: 500;
@@ -192,7 +190,7 @@ h1 {
     border: 1px solid var(--border);
     border-radius: 12px;
     background: var(--bg);
-    box-shadow: 0 16px 40px rgba(20, 31, 28, 0.05);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.05);
     text-align: left;
     overflow: hidden;
 }
@@ -210,7 +208,7 @@ h1 {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #141F1C;
+    background: #DCDCDC;
 }
 
 .window-title {
@@ -244,7 +242,7 @@ h1 {
 .checkbox {
     width: 18px;
     height: 18px;
-    border: 1.5px solid #141F1C;
+    border: 1.5px solid #C4C4C0;
     border-radius: 5px;
     display: inline-flex;
     align-items: center;
@@ -253,9 +251,9 @@ h1 {
 }
 
 .checkbox.checked {
-    background: var(--btn-bg);
-    border-color: var(--btn-bg);
-    color: #F9F7F2;
+    background: var(--text-main);
+    border-color: var(--text-main);
+    color: #FFF;
 }
 
 .task-name {
@@ -355,7 +353,7 @@ h2 {
     padding: 1.25rem 1.5rem;
     width: 100%;
     max-width: 340px;
-    box-shadow: 0 6px 20px rgba(20, 31, 28, 0.03);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
 }
 
 .mini-label {
@@ -381,9 +379,9 @@ h2 {
 }
 
 .mini-pill.active {
-    background: var(--btn-bg);
-    color: #F9F7F2;
-    border-color: var(--btn-bg);
+    background: var(--text-main);
+    color: #FFF;
+    border-color: var(--text-main);
     font-weight: 500;
 }
 
@@ -430,7 +428,7 @@ h2 {
 
 .feature-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(20, 31, 28, 0.04);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
 }
 
 .feature-icon {
@@ -495,7 +493,7 @@ footer {
 
 .copyright {
     font-size: 0.8rem;
-    color: #141F1C;
+    color: #888884;
 }
 
 .footer-links {
@@ -540,13 +538,6 @@ footer {
     }
 }
 
-body[data-cinematic]:not([data-cinematic="minimal"]) {
-    background:
-        radial-gradient(circle at 12% 8%, rgba(30, 77, 59, 0.14), rgba(249, 247, 242, 0) 32rem),
-        radial-gradient(circle at 88% 28%, rgba(20, 31, 28, 0.08), rgba(249, 247, 242, 0) 30rem),
-        #F9F7F2;
-}
-
 body[data-cinematic] main,
 body[data-cinematic] footer {
     position: relative;
@@ -562,7 +553,7 @@ body[data-cinematic] footer {
     height: 100%;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 1.2s ease;
+    transition: opacity 1s ease;
 }
 
 body.cinematic-ready .cinematic-ambient {
@@ -571,45 +562,31 @@ body.cinematic-ready .cinematic-ambient {
 
 body.cinematic-ready .reveal {
     opacity: 0;
-    transform: translate3d(0, 52px, 0) scale(0.98);
-    transition: opacity 1100ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translate3d(0, 64px, 0) scale(0.96);
+    clip-path: inset(0 0 14% 0);
+    transition: opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+        clip-path 1000ms cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: var(--reveal-delay, 0ms);
-    will-change: opacity, transform;
 }
 
 body.cinematic-ready .reveal.visible {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    will-change: auto;
-}
-
-body.cinematic-ready .step-row.reverse.reveal {
-    transform: translate3d(0, 52px, 0) scale(0.98);
-    transition-duration: 1300ms;
-}
-
-body.cinematic-ready .step-row.reverse.reveal.visible {
-    transform: translate3d(0, 0, 0) scale(1);
-}
-
-body.cinematic-ready .feature-card.reveal {
-    transform: translate3d(0, 52px, 0) scale(0.94);
-}
-
-body.cinematic-ready .feature-card.reveal.visible {
-    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0);
 }
 
 body.cinematic-ready[data-cinematic="minimal"] .reveal {
-    clip-path: inset(0 0 10% 0);
-    transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
-        clip-path 900ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translate3d(0, 48px, 0) scale(0.98);
+    clip-path: inset(0 0 16% 0);
+    transition: opacity 850ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 850ms cubic-bezier(0.16, 1, 0.3, 1),
+        clip-path 850ms cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: var(--reveal-delay, 0ms);
 }
 
 body.cinematic-ready[data-cinematic="minimal"] .reveal.visible {
+    transform: translate3d(0, 0, 0) scale(1);
     clip-path: inset(0);
 }
 
@@ -623,34 +600,87 @@ body.cinematic-ready header {
 
 body.cinematic-ready header.is-scrolled {
     border-bottom-color: var(--border);
-    background: rgba(249, 247, 242, 0.88);
-    box-shadow: 0 8px 30px rgba(20, 31, 28, 0.04);
+    box-shadow: 0 4px 20px rgba(25, 25, 25, 0.04);
 }
 
-body.cinematic-ready .app-mockup {
-    box-shadow: 0 28px 70px rgba(20, 31, 28, 0.07);
+body.cinematic-ready main {
+    animation: motionPageIn 600ms ease-out both;
 }
 
-body.cinematic-ready .feature-card,
-body.cinematic-ready .plan-card,
-body.cinematic-ready .bento-card {
-    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 400ms ease;
+body.cinematic-ready .features-section.reveal.visible .feature-card,
+body.cinematic-ready .features-page section.reveal.visible .bento-card,
+body.cinematic-ready .blog-page .post-list.visible .post-card,
+body.cinematic-ready .pricing-page .plans-grid.visible .plan-card {
+    animation: cardMotion 650ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-body.cinematic-ready .feature-card:hover,
-body.cinematic-ready .plan-card:hover,
-body.cinematic-ready .bento-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 24px 50px rgba(20, 31, 28, 0.08);
+body.cinematic-ready .features-section.reveal.visible .feature-card:nth-child(2),
+body.cinematic-ready .features-page section.reveal.visible .bento-card:nth-child(2),
+body.cinematic-ready .blog-page .post-list.visible .post-card:nth-child(2),
+body.cinematic-ready .pricing-page .plans-grid.visible .plan-card:nth-child(2) {
+    animation-delay: 70ms;
 }
 
-@keyframes cinematicPageIn {
+body.cinematic-ready .features-section.reveal.visible .feature-card:nth-child(3),
+body.cinematic-ready .features-page section.reveal.visible .bento-card:nth-child(3),
+body.cinematic-ready .blog-page .post-list.visible .post-card:nth-child(3),
+body.cinematic-ready .pricing-page .plans-grid.visible .plan-card:nth-child(3) {
+    animation-delay: 140ms;
+}
+
+body.cinematic-ready .features-page section.reveal.visible .bento-card:nth-child(4) {
+    animation-delay: 210ms;
+}
+
+body.cinematic-ready .about-body.visible .principle-list li,
+body.cinematic-ready .manifesto-essay.visible .tenet-block,
+body.cinematic-ready .contact-page .contact-grid.visible .form-group {
+    animation: lineMotion 600ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+body.cinematic-ready .about-body.visible .principle-list li:nth-child(2),
+body.cinematic-ready .manifesto-essay.visible .tenet-block:nth-child(2),
+body.cinematic-ready .contact-page .contact-grid.visible .form-group:nth-child(2) {
+    animation-delay: 70ms;
+}
+
+body.cinematic-ready .about-body.visible .principle-list li:nth-child(3),
+body.cinematic-ready .manifesto-essay.visible .tenet-block:nth-child(3),
+body.cinematic-ready .contact-page .contact-grid.visible .form-group:nth-child(3) {
+    animation-delay: 140ms;
+}
+
+body.cinematic-ready .auth-card {
+    animation: authMotion 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+body.cinematic-ready .auth-header {
+    animation: authHeaderMotion 550ms cubic-bezier(0.16, 1, 0.3, 1) 100ms backwards;
+}
+
+@keyframes motionPageIn {
     from { opacity: 0; }
     to { opacity: 1; }
 }
 
-body.cinematic-ready main {
-    animation: cinematicPageIn 800ms ease-out both;
+@keyframes cardMotion {
+    from { opacity: 0; transform: translateY(42px) scale(0.94); clip-path: inset(0 0 18% 0); }
+    to { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0); }
+}
+
+@keyframes lineMotion {
+    from { opacity: 0; transform: translateX(-28px) scale(0.98); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes authMotion {
+    from { opacity: 0; transform: perspective(900px) translateY(42px) rotateX(7deg) scale(0.94); }
+    to { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg) scale(1); }
+}
+
+@keyframes authHeaderMotion {
+    from { opacity: 0; clip-path: inset(0 0 100% 0); }
+    to { opacity: 1; clip-path: inset(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -658,10 +688,29 @@ body.cinematic-ready main {
         display: none;
     }
 
+    .auth-card,
+    .auth-header {
+        animation: none;
+    }
+
     body.cinematic-ready .reveal,
-    body.cinematic-ready main {
+    body.cinematic-ready main,
+    body.cinematic-ready .feature-card,
+    body.cinematic-ready .bento-card,
+    body.cinematic-ready .post-card,
+    body.cinematic-ready .plan-card,
+    body.cinematic-ready .principle-list li,
+    body.cinematic-ready .tenet-block,
+    body.cinematic-ready .form-group,
+    body.cinematic-ready .auth-card,
+    body.cinematic-ready .auth-header,
+    body.cinematic-ready .feature-card:hover,
+    body.cinematic-ready .plan-card:hover,
+    body.cinematic-ready .bento-card:hover,
+    body.cinematic-ready .post-card:hover {
         opacity: 1;
         transform: none;
+        clip-path: none;
         animation: none;
         transition: none;
     }
@@ -671,407 +720,124 @@ body.cinematic-ready main {
     }
 }
 
-.logo-mark {
-    width: 32px;
-    height: 35px;
-    object-fit: contain;
-    vertical-align: middle;
-    margin-right: 0.45rem;
-}
-
-.hero {
-    padding: 6rem 0;
-}
-
-.hero h1 {
-    max-width: 1000px;
-    font-size: clamp(2.75rem, 8vw, 6.5rem);
-    font-weight: 800;
-    letter-spacing: -0.055em;
-    line-height: 0.98;
-}
-
-.hero-eyebrow {
-    color: var(--btn-bg);
-    margin-bottom: 1.25rem;
-}
-
-.hero .subtitle {
-    max-width: 680px;
-    font-size: 1.2rem;
-}
-
-.hero-reel {
-    position: relative;
-    width: 100%;
-    max-width: 900px;
-    padding: 0 1rem 1rem;
-}
-
-.hero-reel::before {
-    content: "";
-    position: absolute;
-    inset: 10% 0 -5%;
-    z-index: 0;
-    background: radial-gradient(circle at 30% 40%, rgba(30, 77, 59, 0.16), rgba(249, 247, 242, 0) 65%);
-    filter: blur(24px);
-    pointer-events: none;
-}
-
-.hero-reel > * {
-    position: relative;
-    z-index: 1;
-}
-
-.reel-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 0.75rem;
-    color: var(--btn-bg);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.hero-reel .app-mockup {
-    max-width: none;
-    border-radius: 18px;
-}
-
-.hero-reel .window-body {
-    padding: 1.75rem;
-}
-
-.reel-progress {
-    height: 2px;
-    margin-top: 1rem;
-    overflow: hidden;
-    background: var(--hover-bg);
-}
-
-.reel-progress span {
-    display: block;
-    width: 30%;
-    height: 100%;
-    background: var(--btn-bg);
-    animation: reelProgress 7s linear infinite;
-}
-
-@keyframes reelProgress {
-    from { transform: translateX(-110%); }
-    to { transform: translateX(340%); }
-}
-
-.section-header h2 {
-    font-size: clamp(2.1rem, 4.5vw, 3.25rem);
-}
-
-.step-num {
-    color: var(--btn-bg);
-    font-size: 1rem;
-    letter-spacing: 0.08em;
-}
-
-.feature-grid {
-    align-items: start;
-}
-
-.feature-card {
-    position: relative;
-    min-height: 230px;
-    padding: 2rem;
-    overflow: hidden;
-    background: var(--bg);
-}
-
-.feature-card::after {
-    content: "";
-    position: absolute;
-    right: -4rem;
-    bottom: -4rem;
-    width: 10rem;
-    height: 10rem;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    opacity: 0;
-    transition: opacity 400ms ease;
-}
-
-.feature-card:hover::after {
-    opacity: 1;
-}
-
-.feature-card > * {
-    position: relative;
-    z-index: 1;
-}
-
-.feature-number {
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    color: var(--btn-bg);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-}
-
-.feature-card:nth-child(2) {
-    margin-top: 1.5rem;
-}
-
-.feature-card:nth-child(3) {
-    margin-top: 3rem;
-}
-
-.cta-banner .eyebrow {
-    color: var(--btn-bg);
-}
-
-@media (max-width: 768px) {
-    .hero {
-        padding: 4rem 0;
-    }
-
-    .hero h1 {
-        font-size: clamp(2.75rem, 12vw, 4.5rem);
-    }
-
-    .hero-reel {
-        padding: 0;
-    }
-
-    .hero-reel .window-body {
-        padding: 1rem;
-    }
-
-    .feature-card {
-        min-height: 0;
-    }
-
-    .feature-card:nth-child(2),
-    .feature-card:nth-child(3) {
-        margin-top: 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .reel-progress span {
-        animation: none;
-    }
-}
-
-.features-page .bento-grid {
-    counter-reset: feature;
-}
-
-.features-page .bento-card {
-    position: relative;
-    counter-increment: feature;
-}
-
-.features-page .bento-card::before {
-    content: counter(feature, decimal-leading-zero);
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    color: var(--btn-bg);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-}
-
-.hero-line {
-    display: block;
-}
-
-body.cinematic-ready .hero-eyebrow,
-body.cinematic-ready .hero-line,
-body.cinematic-ready .hero .subtitle,
-body.cinematic-ready .hero .actions {
-    animation: heroRise 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-
-body.cinematic-ready .hero-eyebrow {
-    animation-delay: 80ms;
-}
-
-body.cinematic-ready .hero-line:nth-child(1) {
-    animation-delay: 160ms;
-}
-
-body.cinematic-ready .hero-line:nth-child(2) {
-    animation-delay: 280ms;
+body.cinematic-ready .hero h1 {
+    animation: heroHeadline 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 body.cinematic-ready .hero .subtitle {
-    animation-delay: 400ms;
+    animation: heroFadeUp 800ms cubic-bezier(0.16, 1, 0.3, 1) 160ms backwards;
 }
 
 body.cinematic-ready .hero .actions {
-    animation-delay: 500ms;
+    animation: heroFadeUp 800ms cubic-bezier(0.16, 1, 0.3, 1) 280ms backwards;
 }
 
-body.cinematic-ready .hero-reel {
-    transform-origin: center bottom;
-    animation: reelEnter 1.25s cubic-bezier(0.16, 1, 0.3, 1) 600ms backwards;
+body.cinematic-ready .hero .app-mockup {
+    animation: heroMockup 1s cubic-bezier(0.16, 1, 0.3, 1) 360ms backwards;
 }
 
-body.cinematic-ready .hero-reel::before {
-    animation: reelAurora 8s ease-in-out infinite alternate;
+body.cinematic-ready .app-mockup {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 160ms ease-out;
 }
 
-body.cinematic-ready .primary-btn:hover {
-    transform: translateY(-3px) scale(1.02);
+.motion-tap {
+    animation: tapPulse 360ms ease;
 }
 
-@keyframes heroRise {
-    from { opacity: 0; transform: translate3d(0, 42px, 0); }
-    to { opacity: 1; transform: translate3d(0, 0, 0); }
+.motion-filter-in {
+    animation: filterPop 450ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: var(--filter-delay, 0ms);
 }
 
-@keyframes reelEnter {
-    from { opacity: 0; transform: perspective(1200px) translate3d(0, 80px, 0) rotateX(9deg) scale(0.92); }
-    to { opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1); }
+.motion-spark {
+    position: fixed;
+    z-index: 1000;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-main);
+    pointer-events: none;
+    animation: sparkBurst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes reelAurora {
-    from { opacity: 0.45; transform: translate3d(-3%, -2%, 0) scale(1) rotate(-2deg); }
-    to { opacity: 0.85; transform: translate3d(4%, 3%, 0) scale(1.12) rotate(2deg); }
+.motion-spark:nth-child(3n) {
+    border-radius: 2px;
+    background: var(--btn-hover);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    body.cinematic-ready .hero-eyebrow,
-    body.cinematic-ready .hero-line,
-    body.cinematic-ready .hero .subtitle,
-    body.cinematic-ready .hero .actions,
-    body.cinematic-ready .hero-reel,
-    body.cinematic-ready .hero-reel::before,
-    body.cinematic-ready .reveal,
-    body.cinematic-ready .feature-card.reveal,
-    body.cinematic-ready .step-row.reverse.reveal {
-        opacity: 1;
-        transform: none;
-        animation: none;
-        transition: none;
-    }
-
-    body.cinematic-ready .primary-btn:hover {
-        transform: none;
-    }
-
-    .reel-progress span {
-        animation: none;
-    }
+@keyframes heroHeadline {
+    from { opacity: 0; transform: translateY(70px) scale(0.94); clip-path: inset(0 0 100% 0); }
+    to { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0); }
 }
 
-body.cinematic-ready .pricing-page .plan-card.reveal {
-    transition-duration: 800ms;
+@keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(36px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-body.cinematic-ready .feature-card.reveal.visible:hover,
-body.cinematic-ready .pricing-page .plan-card.reveal.visible:hover {
-    transform: translateY(-8px) scale(1);
+@keyframes heroMockup {
+    from { opacity: 0; transform: perspective(1000px) translateY(80px) rotateX(10deg) scale(0.92); clip-path: inset(0 0 20% 0); }
+    to { opacity: 1; transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1); clip-path: inset(0); }
 }
 
-body.cinematic-ready .features-page section.reveal.visible .bento-card,
-body.cinematic-ready .blog-page .post-list.visible .post-card {
-    animation: editorialCardIn 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+@keyframes tapPulse {
+    0% { scale: 1; }
+    45% { scale: 1.08; }
+    100% { scale: 1; }
 }
 
-body.cinematic-ready .features-page section.reveal.visible .bento-card:nth-child(2),
-body.cinematic-ready .blog-page .post-list.visible .post-card:nth-child(2) {
-    animation-delay: 70ms;
-}
-
-body.cinematic-ready .features-page section.reveal.visible .bento-card:nth-child(3),
-body.cinematic-ready .blog-page .post-list.visible .post-card:nth-child(3) {
-    animation-delay: 140ms;
-}
-
-body.cinematic-ready .features-page section.reveal.visible .bento-card:nth-child(4) {
-    animation-delay: 210ms;
-}
-
-body.cinematic-ready .features-page section.reveal.visible .bento-card:nth-child(5) {
-    animation-delay: 280ms;
-}
-
-body.cinematic-ready .features-page section.reveal.visible .bento-card:nth-child(6) {
-    animation-delay: 350ms;
-}
-
-body.cinematic-ready .about-body.visible .principle-list li,
-body.cinematic-ready .manifesto-essay.visible .tenet-block {
-    animation: editorialLineIn 650ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-
-body.cinematic-ready .about-body.visible .principle-list li:nth-child(2),
-body.cinematic-ready .manifesto-essay.visible .tenet-block:nth-child(2) {
-    animation-delay: 70ms;
-}
-
-body.cinematic-ready .about-body.visible .principle-list li:nth-child(3),
-body.cinematic-ready .manifesto-essay.visible .tenet-block:nth-child(3) {
-    animation-delay: 140ms;
-}
-
-body.cinematic-ready .about-body.visible .principle-list li:nth-child(4),
-body.cinematic-ready .manifesto-essay.visible .tenet-block:nth-child(4) {
-    animation-delay: 210ms;
-}
-
-body.cinematic-ready .auth-card {
-    animation: authCardIn 850ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-
-body.cinematic-ready .auth-header {
-    animation: authHeaderIn 650ms cubic-bezier(0.16, 1, 0.3, 1) 120ms backwards;
-}
-
-@keyframes editorialCardIn {
-    from { opacity: 0; transform: translateY(24px); clip-path: inset(0 0 12% 0); }
-    to { opacity: 1; transform: translateY(0); clip-path: inset(0); }
-}
-
-@keyframes editorialLineIn {
-    from { opacity: 0; transform: translateX(-18px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes authCardIn {
-    from { opacity: 0; transform: translateY(28px) scale(0.98); }
+@keyframes filterPop {
+    from { opacity: 0; transform: translateY(14px) scale(0.96); }
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes authHeaderIn {
-    from { opacity: 0; clip-path: inset(0 0 100% 0); }
-    to { opacity: 1; clip-path: inset(0); }
+@keyframes sparkBurst {
+    from { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    to { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) rotate(var(--spark-rotate)) scale(0.2); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body.cinematic-ready[data-cinematic="minimal"] .reveal,
-    body.cinematic-ready .pricing-page .plan-card.reveal,
-    body.cinematic-ready .features-page section.reveal.visible .bento-card,
-    body.cinematic-ready .blog-page .post-list.visible .post-card,
-    body.cinematic-ready .about-body.visible .principle-list li,
-    body.cinematic-ready .manifesto-essay.visible .tenet-block,
+    .cinematic-ambient,
+    .motion-spark {
+        display: none;
+    }
+
+    .motion-tap,
+    .motion-filter-in,
+    .auth-card,
+    .auth-header {
+        animation: none;
+    }
+
+    body.cinematic-ready .hero h1,
+    body.cinematic-ready .hero .subtitle,
+    body.cinematic-ready .hero .actions,
+    body.cinematic-ready .app-mockup,
+    body.cinematic-ready .reveal,
+    body.cinematic-ready main,
+    body.cinematic-ready .feature-card,
+    body.cinematic-ready .bento-card,
+    body.cinematic-ready .post-card,
+    body.cinematic-ready .plan-card,
+    body.cinematic-ready .principle-list li,
+    body.cinematic-ready .tenet-block,
+    body.cinematic-ready .form-group,
     body.cinematic-ready .auth-card,
-    body.cinematic-ready .auth-header {
+    body.cinematic-ready .auth-header,
+    body.cinematic-ready .feature-card:hover,
+    body.cinematic-ready .plan-card:hover,
+    body.cinematic-ready .bento-card:hover,
+    body.cinematic-ready .post-card:hover {
         opacity: 1;
         transform: none;
         clip-path: none;
         animation: none;
         transition: none;
+        scale: none;
     }
 
-    body.cinematic-ready .feature-card:hover,
-    body.cinematic-ready .plan-card:hover,
-    body.cinematic-ready .bento-card:hover,
-    body.cinematic-ready .feature-card.reveal.visible:hover,
-    body.cinematic-ready .pricing-page .plan-card.reveal.visible:hover {
-        transform: none;
+    body.cinematic-ready [data-parallax] {
+        translate: none;
     }
 }
