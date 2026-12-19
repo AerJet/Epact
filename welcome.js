@@ -209,26 +209,35 @@
 
         const initTilt = () => {
             const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-            if (!hasAmbient || motionPreference.matches || !finePointer) return;
+            if (motionPreference.matches || !finePointer) return;
 
-            const mockup = document.querySelector('.app-mockup');
-            if (!mockup) return;
+            const elements = Array.from(document.querySelectorAll(
+                '.app-mockup, .step-visual, .feature-card, .sandbox-list, .bento-card, .plan-card, .post-card, .maker-box, .info-card, .release-body, .signature-box'
+            )).filter((element) => !element.classList.contains('reveal'));
 
-            const move = (event) => {
-                const rect = mockup.getBoundingClientRect();
-                const x = (event.clientX - rect.left) / rect.width - 0.5;
-                const y = (event.clientY - rect.top) / rect.height - 0.5;
-                mockup.style.setProperty('--tilt-x', `${(-y * 8).toFixed(2)}deg`);
-                mockup.style.setProperty('--tilt-y', `${(x * 10).toFixed(2)}deg`);
-            };
+            elements.forEach((element) => {
+                const strength = element.classList.contains('app-mockup') ? 10 : 6;
+                element.setAttribute('data-tilt', '');
 
-            const leave = () => {
-                mockup.style.setProperty('--tilt-x', '0deg');
-                mockup.style.setProperty('--tilt-y', '0deg');
-            };
+                const move = (event) => {
+                    const rect = element.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const x = (event.clientX - rect.left) / rect.width - 0.5;
+                    const y = (event.clientY - rect.top) / rect.height - 0.5;
+                    element.style.setProperty('--tilt-x', `${(-y * strength).toFixed(2)}deg`);
+                    element.style.setProperty('--tilt-y', `${(x * strength).toFixed(2)}deg`);
+                    element.style.setProperty('--tilt-scale', '1.02');
+                };
 
-            mockup.addEventListener('pointermove', move);
-            mockup.addEventListener('pointerleave', leave);
+                const leave = () => {
+                    element.style.setProperty('--tilt-x', '0deg');
+                    element.style.setProperty('--tilt-y', '0deg');
+                    element.style.setProperty('--tilt-scale', '1');
+                };
+
+                element.addEventListener('pointermove', move);
+                element.addEventListener('pointerleave', leave);
+            });
         };
 
         const burst = (event) => {
@@ -292,10 +301,12 @@
         initHeader();
         initInteractions();
 
-        if (!motionPreference.matches && hasAmbient) {
-            createAmbient();
-            initParallax();
+        if (!motionPreference.matches) {
             initTilt();
+            if (hasAmbient) {
+                createAmbient();
+                initParallax();
+            }
         }
     };
 

@@ -364,6 +364,12 @@
 
         .task-item:hover {
             background: var(--sidebar-bg);
+            --tilt-lift: -3px;
+        }
+
+        .task-item {
+            transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--tilt-lift, 0px)) scale(var(--tilt-scale, 1));
+            transform-style: preserve-3d;
         }
 
         .task-check {
@@ -501,6 +507,7 @@
             body.ready .task-list,
             body.ready .task-item {
                 animation: none;
+                transform: none;
             }
         }
     </style>
@@ -784,6 +791,43 @@
         document.getElementById('logout-btn').addEventListener('click', () => {
             signOutUser();
         });
+    </script>
+    <script>
+    (() => {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+        const list = document.getElementById('task-list');
+        if (reduced || !finePointer || !list) return;
+
+        const reset = (item) => {
+            item.style.setProperty('--tilt-x', '0deg');
+            item.style.setProperty('--tilt-y', '0deg');
+            item.style.setProperty('--tilt-scale', '1');
+        };
+
+        list.addEventListener('pointermove', (event) => {
+            const target = event.target;
+            if (!target || typeof target.closest !== 'function') return;
+            const item = target.closest('.task-item');
+            if (!item) return;
+
+            list.querySelectorAll('.task-item').forEach((other) => {
+                if (other !== item) reset(other);
+            });
+
+            const rect = item.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            item.style.setProperty('--tilt-x', `${(-y * 5).toFixed(2)}deg`);
+            item.style.setProperty('--tilt-y', `${(x * 6).toFixed(2)}deg`);
+            item.style.setProperty('--tilt-scale', '1.01');
+        });
+
+        list.addEventListener('pointerleave', () => {
+            list.querySelectorAll('.task-item').forEach(reset);
+        });
+    })();
     </script>
 </body>
 </html>
