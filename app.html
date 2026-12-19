@@ -6,15 +6,17 @@
     <title>Workspace — Epact</title>
     <style>
         :root {
-            --bg: #FFFFFF;
-            --sidebar-bg: #FBFBFA;
-            --text-main: #191919;
-            --text-muted: #5A5A5A;
-            --text-light: #888884;
-            --border: #E6E6E4;
-            --hover-bg: #F3F3F1;
-            --accent-bg: #EBF3EE;
-            --accent-text: #2E6449;
+            --bg: #F9F7F2;
+            --sidebar-bg: #F9F7F2;
+            --text-main: #141F1C;
+            --text-muted: #141F1C;
+            --text-light: #141F1C;
+            --border: #141F1C;
+            --hover-bg: rgba(30, 77, 59, 0.08);
+            --btn-bg: #1E4D3B;
+            --btn-hover: #141F1C;
+            --accent-bg: rgba(30, 77, 59, 0.10);
+            --accent-text: #1E4D3B;
         }
 
         * {
@@ -116,7 +118,7 @@
 
         .energy-btn.active {
             background: var(--hover-bg);
-            color: var(--text-main);
+            color: var(--btn-bg);
             font-weight: 600;
         }
 
@@ -175,7 +177,7 @@
             height: 28px;
             border-radius: 50%;
             background: var(--text-main);
-            color: #FFFFFF;
+            color: #F9F7F2;
             font-size: 0.8rem;
             font-weight: 700;
             display: flex;
@@ -291,9 +293,9 @@
         }
 
         .capture-form:focus-within {
-            border-color: var(--text-main);
+            border-color: var(--btn-bg);
             background: var(--bg);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 4px 16px rgba(20, 31, 28, 0.04);
         }
 
         .capture-input {
@@ -318,8 +320,8 @@
         }
 
         .add-btn {
-            background: var(--text-main);
-            color: #FFFFFF;
+            background: var(--btn-bg);
+            color: #F9F7F2;
             border: none;
             border-radius: 7px;
             padding: 0.5rem 1rem;
@@ -330,7 +332,7 @@
         }
 
         .add-btn:hover {
-            background: #333333;
+            background: var(--btn-hover);
         }
 
         /* Calm Status Toast */
@@ -369,7 +371,7 @@
         .task-check {
             width: 18px;
             height: 18px;
-            border: 1.5px solid #C4C4C0;
+            border: 1.5px solid #141F1C;
             border-radius: 5px;
             display: inline-flex;
             align-items: center;
@@ -377,13 +379,13 @@
             font-size: 0.75rem;
             cursor: pointer;
             flex-shrink: 0;
-            background: #FFFFFF;
+            background: #F9F7F2;
         }
 
         .task-check.checked {
-            background: var(--text-main);
-            border-color: var(--text-main);
-            color: #FFFFFF;
+            background: var(--btn-bg);
+            border-color: var(--btn-bg);
+            color: #F9F7F2;
         }
 
         .task-text {
@@ -471,6 +473,14 @@
                 opacity: 1;
             }
         }
+
+        .logo-mark {
+            width: 24px;
+            height: 26px;
+            object-fit: contain;
+            vertical-align: middle;
+            margin-right: 0.45rem;
+        }
     </style>
 </head>
 <body>
@@ -478,7 +488,7 @@
     <aside class="sidebar">
         <div>
             <div class="brand-row">
-                <a href="index.html" class="logo">🌿 Epact</a>
+                <a href="index.html" class="logo"><img src="assets/epact-mark.png" alt="" class="logo-mark" width="24" height="26"> Epact</a>
                 <span class="version-badge">v1</span>
             </div>
 

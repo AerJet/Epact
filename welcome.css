@@ -1,12 +1,14 @@
 :root {
-    --bg: #FFFFFF;
-    --subtle-bg: #FBFBFA;
-    --text-main: #191919;
-    --text-muted: #5A5A5A;
-    --btn-bg: #191919;
-    --btn-hover: #333333;
-    --border: #E6E6E4;
-    --hover-bg: #F5F5F4;
+    --bg: #F9F7F2;
+    --subtle-bg: #F9F7F2;
+    --text-main: #141F1C;
+    --text-muted: #141F1C;
+    --btn-bg: #1E4D3B;
+    --btn-hover: #141F1C;
+    --border: #141F1C;
+    --hover-bg: rgba(30, 77, 59, 0.08);
+    --accent: #1E4D3B;
+    --accent-soft: rgba(30, 77, 59, 0.10);
 }
 
 * {
@@ -43,7 +45,7 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(249, 247, 242, 0.9);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid transparent;
 }
@@ -97,7 +99,7 @@ nav {
 
 .nav-btn {
     background: var(--btn-bg);
-    color: #FFFFFF;
+    color: #F9F7F2;
     border: none;
     font-size: 0.9rem;
     font-weight: 500;
@@ -152,7 +154,7 @@ h1 {
 
 .primary-btn {
     background: var(--btn-bg);
-    color: #FFFFFF;
+    color: #F9F7F2;
     border: none;
     font-size: 1rem;
     font-weight: 500;
@@ -190,7 +192,7 @@ h1 {
     border: 1px solid var(--border);
     border-radius: 12px;
     background: var(--bg);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 16px 40px rgba(20, 31, 28, 0.05);
     text-align: left;
     overflow: hidden;
 }
@@ -208,7 +210,7 @@ h1 {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #DCDCDC;
+    background: #141F1C;
 }
 
 .window-title {
@@ -242,7 +244,7 @@ h1 {
 .checkbox {
     width: 18px;
     height: 18px;
-    border: 1.5px solid #C4C4C0;
+    border: 1.5px solid #141F1C;
     border-radius: 5px;
     display: inline-flex;
     align-items: center;
@@ -251,9 +253,9 @@ h1 {
 }
 
 .checkbox.checked {
-    background: var(--text-main);
-    border-color: var(--text-main);
-    color: #FFF;
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: #F9F7F2;
 }
 
 .task-name {
@@ -353,7 +355,7 @@ h2 {
     padding: 1.25rem 1.5rem;
     width: 100%;
     max-width: 340px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 6px 20px rgba(20, 31, 28, 0.03);
 }
 
 .mini-label {
@@ -379,9 +381,9 @@ h2 {
 }
 
 .mini-pill.active {
-    background: var(--text-main);
-    color: #FFF;
-    border-color: var(--text-main);
+    background: var(--btn-bg);
+    color: #F9F7F2;
+    border-color: var(--btn-bg);
     font-weight: 500;
 }
 
@@ -428,7 +430,7 @@ h2 {
 
 .feature-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 10px 24px rgba(20, 31, 28, 0.04);
 }
 
 .feature-icon {
@@ -493,7 +495,7 @@ footer {
 
 .copyright {
     font-size: 0.8rem;
-    color: #888884;
+    color: #141F1C;
 }
 
 .footer-links {
@@ -540,9 +542,9 @@ footer {
 
 body[data-cinematic] {
     background:
-        radial-gradient(circle at 12% 8%, rgba(210, 228, 214, 0.28), transparent 32rem),
-        radial-gradient(circle at 88% 28%, rgba(230, 222, 204, 0.18), transparent 30rem),
-        #FBFBFA;
+        radial-gradient(circle at 12% 8%, rgba(30, 77, 59, 0.14), rgba(249, 247, 242, 0) 32rem),
+        radial-gradient(circle at 88% 28%, rgba(20, 31, 28, 0.08), rgba(249, 247, 242, 0) 30rem),
+        #F9F7F2;
 }
 
 body[data-cinematic] main,
@@ -592,12 +594,12 @@ body.cinematic-ready header {
 
 body.cinematic-ready header.is-scrolled {
     border-bottom-color: var(--border);
-    background: rgba(251, 251, 250, 0.82);
-    box-shadow: 0 8px 30px rgba(25, 25, 25, 0.04);
+    background: rgba(249, 247, 242, 0.88);
+    box-shadow: 0 8px 30px rgba(20, 31, 28, 0.04);
 }
 
 body.cinematic-ready .app-mockup {
-    box-shadow: 0 28px 70px rgba(25, 25, 25, 0.07);
+    box-shadow: 0 28px 70px rgba(20, 31, 28, 0.07);
 }
 
 body.cinematic-ready .feature-card,
@@ -610,7 +612,7 @@ body.cinematic-ready .feature-card:hover,
 body.cinematic-ready .plan-card:hover,
 body.cinematic-ready .bento-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 18px 40px rgba(25, 25, 25, 0.06);
+    box-shadow: 0 18px 40px rgba(20, 31, 28, 0.06);
 }
 
 @keyframes cinematicPageIn {
@@ -638,4 +640,12 @@ body.cinematic-ready main {
     body.cinematic-ready [data-parallax] {
         translate: none;
     }
+}
+
+.logo-mark {
+    width: 24px;
+    height: 26px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 0.45rem;
 }

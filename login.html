@@ -10,7 +10,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background-color: #FFFFFF;
+            background-color: #F9F7F2;
         }
         .auth-wrapper {
             flex: 1;
@@ -35,7 +35,7 @@
         }
         .auth-header p {
             font-size: 0.95rem;
-            color: #5A5A5A;
+            color: #141F1C;
         }
         .oauth-btn {
             width: 100%;
@@ -43,22 +43,22 @@
             align-items: center;
             justify-content: center;
             gap: 0.6rem;
-            background: #FFFFFF;
-            border: 1px solid #E6E6E4;
+            background: #F9F7F2;
+            border: 1px solid #141F1C;
             border-radius: 8px;
             padding: 0.7rem 1rem;
             font-size: 0.95rem;
             font-weight: 500;
-            color: #191919;
+            color: #141F1C;
             cursor: pointer;
         }
-        .oauth-btn:hover { background: #F5F5F4; }
+        .oauth-btn:hover { background: rgba(30, 77, 59, 0.08); }
         .auth-divider {
             display: flex;
             align-items: center;
             gap: 0.75rem;
             margin: 1.5rem 0;
-            color: #888884;
+            color: #141F1C;
             font-size: 0.8rem;
         }
         .auth-divider::before,
@@ -66,7 +66,7 @@
             content: "";
             flex: 1;
             height: 1px;
-            background: #E6E6E4;
+            background: #141F1C;
         }
         .auth-form {
             display: flex;
@@ -86,27 +86,27 @@
         .form-group label {
             font-size: 0.85rem;
             font-weight: 500;
-            color: #191919;
+            color: #141F1C;
         }
         .forgot-link {
             font-size: 0.82rem;
-            color: #5A5A5A;
+            color: #141F1C;
             text-decoration: none;
         }
         .form-input {
             width: 100%;
             padding: 0.7rem 0.9rem;
-            border: 1px solid #E6E6E4;
+            border: 1px solid #141F1C;
             border-radius: 8px;
             font-size: 0.95rem;
             outline: none;
         }
-        .form-input:focus { border-color: #191919; }
+        .form-input:focus { border-color: var(--btn-bg); }
         .submit-btn {
             width: 100%;
             margin-top: 0.35rem;
-            background: #191919;
-            color: #FFFFFF;
+            background: var(--btn-bg);
+            color: #F9F7F2;
             border: none;
             padding: 0.75rem 1rem;
             border-radius: 8px;
@@ -114,16 +114,16 @@
             font-weight: 500;
             cursor: pointer;
         }
-        .submit-btn:hover { background: #333333; }
+        .submit-btn:hover { background: var(--btn-hover); }
         .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
         .auth-footer {
             text-align: center;
             margin-top: 1.75rem;
             font-size: 0.9rem;
-            color: #5A5A5A;
+            color: #141F1C;
         }
         .auth-footer a {
-            color: #191919;
+            color: #141F1C;
             font-weight: 600;
             text-decoration: none;
         }
@@ -140,7 +140,7 @@
 <body>
     <header>
         <div class="header-inner">
-            <a href="index.html" class="logo">🌿 Epact</a>
+            <a href="index.html" class="logo"><img src="assets/epact-mark.png" alt="" class="logo-mark" width="24" height="26"> Epact</a>
             <nav>
                 <a href="index.html" class="nav-link">← Back to home</a>
             </nav>
@@ -194,8 +194,8 @@
 
         function showStatus(msg, isError = false) {
             loginStatus.style.display = 'block';
-            loginStatus.style.background = isError ? '#FDECEC' : '#EBF3EE';
-            loginStatus.style.color = isError ? '#B42318' : '#2E6449';
+            loginStatus.style.background = isError ? '#FDECEC' : 'rgba(30, 77, 59, 0.10)';
+            loginStatus.style.color = isError ? '#B42318' : '#1E4D3B';
             loginStatus.textContent = msg;
         }
 

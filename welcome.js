@@ -65,9 +65,9 @@
             }
 
             const orbs = [
-                { x: 0.14, y: 0.18, radius: 0.46, speed: 0.11, color: 'rgba(157, 193, 169, 0.16)' },
-                { x: 0.88, y: 0.32, radius: 0.42, speed: 0.08, color: 'rgba(220, 199, 163, 0.13)' },
-                { x: 0.48, y: 0.92, radius: 0.52, speed: 0.07, color: 'rgba(172, 198, 211, 0.12)' }
+                { x: 0.14, y: 0.18, radius: 0.46, speed: 0.11, color: 'rgba(30, 77, 59, 0.16)' },
+                { x: 0.88, y: 0.32, radius: 0.42, speed: 0.08, color: 'rgba(20, 31, 28, 0.10)' },
+                { x: 0.48, y: 0.92, radius: 0.52, speed: 0.07, color: 'rgba(30, 77, 59, 0.10)' }
             ];
             const motes = Array.from({ length: 18 }, (_, index) => ({
                 x: ((index * 37) % 100) / 100,
@@ -104,12 +104,12 @@
                     const radius = Math.max(width, height) * orb.radius;
                     const gradient = context.createRadialGradient(x, y, 0, x, y, radius);
                     gradient.addColorStop(0, orb.color);
-                    gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                    gradient.addColorStop(1, 'rgba(249, 247, 242, 0)');
                     context.fillStyle = gradient;
                     context.fillRect(0, 0, width, height);
                 });
 
-                context.fillStyle = 'rgba(70, 110, 88, 0.10)';
+                context.fillStyle = 'rgba(30, 77, 59, 0.10)';
                 motes.forEach((mote, index) => {
                     const x = mote.x * width + Math.sin(seconds * mote.speed + index) * 18;
                     const y = mote.y * height + Math.cos(seconds * mote.speed * 0.7 + index) * 24;

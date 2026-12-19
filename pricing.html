@@ -28,7 +28,7 @@
 
         .pricing-hero p {
             font-size: 1.15rem;
-            color: #5A5A5A;
+            color: #141F1C;
             line-height: 1.6;
         }
 
@@ -36,8 +36,8 @@
         .billing-toggle {
             display: inline-flex;
             align-items: center;
-            background: #F5F5F4;
-            border: 1px solid #E6E6E4;
+            background: rgba(30, 77, 59, 0.08);
+            border: 1px solid #141F1C;
             padding: 0.3rem;
             border-radius: 10px;
             margin-top: 1.75rem;
@@ -51,21 +51,21 @@
             border-radius: 7px;
             font-size: 0.9rem;
             font-weight: 500;
-            color: #5A5A5A;
+            color: #141F1C;
             cursor: pointer;
             transition: all 0.15s ease;
         }
 
         .toggle-btn.active {
-            background: #FFFFFF;
-            color: #191919;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+            background: #F9F7F2;
+            color: var(--btn-bg);
+            box-shadow: 0 2px 6px rgba(20, 31, 28, 0.06);
         }
 
         .save-badge {
             font-size: 0.75rem;
-            background: #EBF3EE;
-            color: #2E6449;
+            background: rgba(30, 77, 59, 0.10);
+            color: #1E4D3B;
             padding: 0.15rem 0.5rem;
             border-radius: 999px;
             margin-left: 0.35rem;
@@ -82,8 +82,8 @@
         }
 
         .plan-card {
-            background: #FFFFFF;
-            border: 1px solid #E6E6E4;
+            background: #F9F7F2;
+            border: 1px solid #141F1C;
             border-radius: 14px;
             padding: 2.25rem 2rem;
             display: flex;
@@ -94,20 +94,20 @@
 
         .plan-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 14px 32px rgba(20, 31, 28, 0.05);
         }
 
         .plan-card.featured {
-            border: 2px solid #191919;
-            background: #FBFBFA;
+            border: 2px solid var(--btn-bg);
+            background: #F9F7F2;
         }
 
         .popular-pill {
             position: absolute;
             top: -13px;
             right: 1.5rem;
-            background: #191919;
-            color: #FFFFFF;
+            background: var(--btn-bg);
+            color: #F9F7F2;
             font-size: 0.75rem;
             font-weight: 600;
             padding: 0.25rem 0.75rem;
@@ -118,7 +118,7 @@
         .plan-header {
             margin-bottom: 1.5rem;
             padding-bottom: 1.5rem;
-            border-bottom: 1px solid #E6E6E4;
+            border-bottom: 1px solid #141F1C;
         }
 
         .plan-name {
@@ -132,7 +132,7 @@
 
         .plan-desc {
             font-size: 0.92rem;
-            color: #5A5A5A;
+            color: #141F1C;
             line-height: 1.5;
             min-height: 2.8rem;
         }
@@ -153,7 +153,7 @@
 
         .price-period {
             font-size: 0.9rem;
-            color: #5A5A5A;
+            color: #141F1C;
         }
 
         .plan-features {
@@ -167,7 +167,7 @@
 
         .plan-features li {
             font-size: 0.95rem;
-            color: #2E2E2E;
+            color: #141F1C;
             display: flex;
             align-items: flex-start;
             gap: 0.65rem;
@@ -175,7 +175,7 @@
         }
 
         .check-icon {
-            color: #191919;
+            color: #141F1C;
             font-weight: 700;
             flex-shrink: 0;
         }
@@ -193,31 +193,31 @@
         }
 
         .plan-btn-outline {
-            background: #FFFFFF;
-            color: #191919;
-            border: 1px solid #E6E6E4;
+            background: #F9F7F2;
+            color: #141F1C;
+            border: 1px solid #141F1C;
         }
 
         .plan-btn-outline:hover {
-            background: #F5F5F4;
-            border-color: #191919;
+            background: rgba(30, 77, 59, 0.08);
+            border-color: var(--btn-bg);
         }
 
         .plan-btn-solid {
-            background: #191919;
-            color: #FFFFFF;
-            border: 1px solid #191919;
+            background: var(--btn-bg);
+            color: #F9F7F2;
+            border: 1px solid var(--btn-bg);
         }
 
         .plan-btn-solid:hover {
-            background: #333333;
+            background: var(--btn-hover);
         }
 
         /* Simple FAQ Section */
         .faq-section {
             max-width: 720px;
             margin: 0 auto;
-            border-top: 1px solid #E6E6E4;
+            border-top: 1px solid #141F1C;
             padding-top: 4rem;
         }
 
@@ -238,7 +238,7 @@
 
         .faq-item p {
             font-size: 0.95rem;
-            color: #5A5A5A;
+            color: #141F1C;
             line-height: 1.65;
         }
 
@@ -255,7 +255,7 @@
 <body data-cinematic>
     <header>
         <div class="header-inner">
-            <a href="index.html" class="logo">🌿 Epact</a>
+            <a href="index.html" class="logo"><img src="assets/epact-mark.png" alt="" class="logo-mark" width="24" height="26"> Epact</a>
             <nav>
                 <a href="about.html" class="nav-link"><span aria-hidden="true">💡</span> About</a>
                 <a href="features.html" class="nav-link"><span aria-hidden="true">✨</span> Features</a>
@@ -373,7 +373,7 @@
     <footer>
         <div class="footer-inner">
             <div class="footer-brand">
-                <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">🌿 Epact</a>
+                <a href="index.html" class="logo" style="text-decoration: none; color: inherit;"><img src="assets/epact-mark.png" alt="" class="logo-mark" width="24" height="26"> Epact</a>
                 <p>Calm, energy-aware productivity for everyday life.</p>
                 <span class="copyright">© 2026 Epact · Created by Aerjet</span>
             </div>
