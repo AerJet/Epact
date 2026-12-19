@@ -29,7 +29,7 @@
             const groups = new Map();
             reveals.forEach((element) => {
                 const position = groups.get(element.parentElement) || 0;
-                element.style.setProperty('--reveal-delay', `${Math.min(position, 4) * 70}ms`);
+                element.style.setProperty('--reveal-delay', `${Math.min(position, 4) * 60}ms`);
                 groups.set(element.parentElement, position + 1);
             });
 
@@ -66,15 +66,15 @@
             }
 
             const orbs = [
-                { x: 0.14, y: 0.18, radius: 0.46, speed: 0.22, color: 'rgba(30, 77, 59, 0.16)' },
-                { x: 0.88, y: 0.32, radius: 0.42, speed: 0.16, color: 'rgba(20, 31, 28, 0.10)' },
-                { x: 0.48, y: 0.92, radius: 0.52, speed: 0.13, color: 'rgba(30, 77, 59, 0.10)' }
+                { x: 0.15, y: 0.20, radius: 0.50, speed: 0.12, color: 'rgba(25, 25, 25, 0.045)' },
+                { x: 0.85, y: 0.30, radius: 0.45, speed: 0.09, color: 'rgba(90, 90, 90, 0.04)' },
+                { x: 0.50, y: 0.90, radius: 0.55, speed: 0.07, color: 'rgba(25, 25, 25, 0.035)' }
             ];
-            const motes = Array.from({ length: 30 }, (_, index) => ({
+            const motes = Array.from({ length: 16 }, (_, index) => ({
                 x: ((index * 37) % 100) / 100,
                 y: ((index * 61) % 100) / 100,
                 size: 1 + (index % 3) * 0.5,
-                speed: 0.16 + (index % 5) * 0.025
+                speed: 0.08 + (index % 5) * 0.015
             }));
 
             let width = 0;
@@ -93,46 +93,27 @@
 
             const draw = (time) => {
                 frame = window.requestAnimationFrame(draw);
-                if (document.hidden || time - lastTime < 33) return;
+                if (document.hidden || time - lastTime < 40) return;
                 lastTime = time;
 
                 const seconds = time * 0.001;
                 context.clearRect(0, 0, width, height);
 
-                context.save();
-                context.translate(width / 2, height / 2);
-                context.rotate(seconds * 0.04);
-                context.strokeStyle = 'rgba(30, 77, 59, 0.10)';
-                context.lineWidth = 1;
-                context.beginPath();
-                context.ellipse(0, 0, width * 0.38, height * 0.20, 0, 0, Math.PI * 2);
-                context.stroke();
-                context.restore();
-
-                context.save();
-                context.translate(width / 2, height / 2);
-                context.rotate(-seconds * 0.03);
-                context.strokeStyle = 'rgba(20, 31, 28, 0.07)';
-                context.beginPath();
-                context.ellipse(0, 0, width * 0.28, height * 0.34, 0, 0, Math.PI * 2);
-                context.stroke();
-                context.restore();
-
                 orbs.forEach((orb, index) => {
-                    const x = orb.x * width + Math.sin(seconds * orb.speed + index) * width * 0.08;
-                    const y = orb.y * height + Math.cos(seconds * orb.speed * 0.8 + index) * height * 0.09;
+                    const x = orb.x * width + Math.sin(seconds * orb.speed + index) * width * 0.04;
+                    const y = orb.y * height + Math.cos(seconds * orb.speed * 0.8 + index) * height * 0.05;
                     const radius = Math.max(width, height) * orb.radius;
                     const gradient = context.createRadialGradient(x, y, 0, x, y, radius);
                     gradient.addColorStop(0, orb.color);
-                    gradient.addColorStop(1, 'rgba(249, 247, 242, 0)');
+                    gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
                     context.fillStyle = gradient;
                     context.fillRect(0, 0, width, height);
                 });
 
-                context.fillStyle = 'rgba(30, 77, 59, 0.16)';
+                context.fillStyle = 'rgba(25, 25, 25, 0.10)';
                 motes.forEach((mote, index) => {
-                    const x = mote.x * width + Math.sin(seconds * mote.speed + index) * 32;
-                    const y = mote.y * height + Math.cos(seconds * mote.speed * 0.7 + index) * 42;
+                    const x = mote.x * width + Math.sin(seconds * mote.speed + index) * 14;
+                    const y = mote.y * height + Math.cos(seconds * mote.speed * 0.7 + index) * 18;
                     context.beginPath();
                     context.arc(x, y, mote.size, 0, Math.PI * 2);
                     context.fill();
@@ -151,10 +132,10 @@
         };
 
         const initParallax = () => {
-            if (motionPreference.matches) return;
+            if (!hasAmbient || motionPreference.matches) return;
 
             const elements = Array.from(document.querySelectorAll(
-                '.hero-reel, .step-visual, .sandbox-card, .maker-box, .signature-box, .feature-card'
+                '.app-mockup, .step-visual, .sandbox-card, .maker-box, .signature-box, .feature-card'
             ));
             if (!elements.length) return;
 
@@ -170,9 +151,9 @@
                     if (rect.bottom < -120 || rect.top > viewport + 120) return;
 
                     const progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
-                    const distance = element.classList.contains('hero-reel')
-                        ? 34
-                        : element.classList.contains('feature-card') ? 14 : 18;
+                    const distance = element.classList.contains('app-mockup')
+                        ? 22
+                        : element.classList.contains('feature-card') ? 10 : 14;
                     element.style.setProperty('--parallax-y', `${(-progress * distance).toFixed(2)}px`);
                 });
             };

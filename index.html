@@ -10,7 +10,7 @@
     <!-- Sticky Top Navigation -->
     <header>
         <div class="header-inner">
-            <a href="#" class="logo"><img src="assets/epact-mark.png" alt="" class="logo-mark" width="32" height="35"> Epact</a>
+            <a href="#" class="logo">🌿 Epact</a>
             <nav>
                 <a href="#how-it-works" class="nav-link"><span aria-hidden="true">💡</span> About</a>
                 <a href="#features" class="nav-link"><span aria-hidden="true">✨</span> Features</a>
@@ -24,9 +24,8 @@
 
     <main>
         <!-- 1. Hero Section -->
-        <section class="hero">
-            <span class="eyebrow hero-eyebrow">Energy-aware productivity</span>
-            <h1><span class="hero-line">A productivity tool</span> <span class="hero-line">that actually works.</span></h1>
+        <section class="hero reveal">
+            <h1>A productivity tool<br>that actually works.</h1>
             <p class="subtitle">
                 Epact is a calm, energy-aware workspace that aligns your daily tasks with your real energy levels—eliminating guilt, red overdue badges, and cluttered to-do lists so you can flow at your own pace.
             </p>
@@ -36,37 +35,30 @@
             </div>
 
             <!-- Minimal App Window Preview -->
-            <div class="hero-reel">
-                <div class="reel-meta" aria-hidden="true">
-                    <span>Epact / Daily rhythm</span>
-                    <span>01 — 03</span>
+            <div class="app-mockup">
+                <div class="window-bar">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="window-title">Today — Steady Flow ⚡</span>
                 </div>
-                <div class="app-mockup">
-                    <div class="window-bar">
-                        <span class="dot"></span>
-                        <span class="dot"></span>
-                        <span class="dot"></span>
-                        <span class="window-title">Today — Steady Flow ⚡</span>
+                <div class="window-body">
+                    <div class="mock-row">
+                        <span class="checkbox"></span>
+                        <span class="task-name">Outline project kickoff notes</span>
+                        <span class="tag tag-low">🪫 Low effort</span>
                     </div>
-                    <div class="window-body">
-                        <div class="mock-row">
-                            <span class="checkbox"></span>
-                            <span class="task-name">Outline project kickoff notes</span>
-                            <span class="tag tag-low">🪫 Low effort</span>
-                        </div>
-                        <div class="mock-row">
-                            <span class="checkbox"></span>
-                            <span class="task-name">Review design system feedback</span>
-                            <span class="tag tag-med">⚡ Steady flow</span>
-                        </div>
-                        <div class="mock-row muted-row">
-                            <span class="checkbox checked">✓</span>
-                            <span class="task-name">Clear morning inbox</span>
-                            <span class="tag tag-done">Done at your pace</span>
-                        </div>
+                    <div class="mock-row">
+                        <span class="checkbox"></span>
+                        <span class="task-name">Review design system feedback</span>
+                        <span class="tag tag-med">⚡ Steady flow</span>
+                    </div>
+                    <div class="mock-row muted-row">
+                        <span class="checkbox checked">✓</span>
+                        <span class="task-name">Clear morning inbox</span>
+                        <span class="tag tag-done">Done at your pace</span>
                     </div>
                 </div>
-                <div class="reel-progress" aria-hidden="true"><span></span></div>
             </div>
         </section>
 
@@ -132,27 +124,24 @@
         </section>
 
         <!-- 3. Core Features Grid -->
-        <section id="features" class="features-section">
-            <div class="section-header reveal">
+        <section id="features" class="features-section reveal">
+            <div class="section-header">
                 <span class="eyebrow">Why Epact</span>
                 <h2>Everything you need. Nothing that stresses you out.</h2>
             </div>
 
             <div class="feature-grid">
-                <div class="feature-card reveal">
-                    <span class="feature-number" aria-hidden="true">01</span>
+                <div class="feature-card">
                     <div class="feature-icon">🔋</div>
                     <h4>Energy Tagging</h4>
                     <p>Tag tasks by mental effort instead of arbitrary priority levels.</p>
                 </div>
-                <div class="feature-card reveal">
-                    <span class="feature-number" aria-hidden="true">02</span>
+                <div class="feature-card">
                     <div class="feature-icon">🫧</div>
                     <h4>Clutter-Free Views</h4>
                     <p>Clean, distraction-free lists that adapt as your energy shifts through the day.</p>
                 </div>
-                <div class="feature-card reveal">
-                    <span class="feature-number" aria-hidden="true">03</span>
+                <div class="feature-card">
                     <div class="feature-icon">🕊️</div>
                     <h4>Guilt-Free Rollover</h4>
                     <p>Tasks never expire or scold you when plans change unexpectedly.</p>
@@ -162,7 +151,6 @@
 
         <!-- 4. Closing Call to Action -->
         <section id="pricing" class="cta-banner reveal">
-            <span class="eyebrow">Your next steady flow</span>
             <h2>Ready to work at your own pace?</h2>
             <p>Free for individuals. No credit card required.</p>
             <button class="primary-btn">Get Epact free →</button>
@@ -173,7 +161,7 @@
     <footer>
         <div class="footer-inner">
             <div class="footer-brand">
-                <div class="logo"><img src="assets/epact-mark.png" alt="" class="logo-mark" width="32" height="35"> Epact</div>
+                <div class="logo">🌿 Epact</div>
                 <p>Calm, energy-aware productivity for everyday life.</p>
                 <span class="copyright">© 2026 Epact. All rights reserved.</span>
             </div>
@@ -271,8 +259,8 @@ document.addEventListener('DOMContentLoaded', () => {
         header.style.transition = 'border-color 0.25s ease, box-shadow 0.25s ease';
         window.addEventListener('scroll', () => {
             if (window.scrollY > 12) {
-                header.style.borderBottomColor = '#141F1C';
-                header.style.boxShadow = '0 4px 20px rgba(20, 31, 28, 0.03)';
+                header.style.borderBottomColor = '#E6E6E4';
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.03)';
             } else {
                 header.style.borderBottomColor = 'transparent';
                 header.style.boxShadow = 'none';

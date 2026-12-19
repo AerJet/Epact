@@ -10,7 +10,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background-color: #F9F7F2;
+            background-color: #FFFFFF;
         }
 
         .auth-wrapper {
@@ -24,6 +24,12 @@
         .auth-card {
             width: 100%;
             max-width: 380px;
+            animation: authFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes authFadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .auth-header {
@@ -40,7 +46,7 @@
 
         .auth-header p {
             font-size: 0.95rem;
-            color: #141F1C;
+            color: #5A5A5A;
         }
 
         .oauth-btn {
@@ -49,20 +55,20 @@
             align-items: center;
             justify-content: center;
             gap: 0.6rem;
-            background: #F9F7F2;
-            border: 1px solid #141F1C;
+            background: #FFFFFF;
+            border: 1px solid #E6E6E4;
             border-radius: 8px;
             padding: 0.7rem 1rem;
             font-size: 0.95rem;
             font-weight: 500;
-            color: #141F1C;
+            color: #191919;
             cursor: pointer;
             transition: background 0.15s ease, border-color 0.15s ease;
         }
 
         .oauth-btn:hover {
-            background: rgba(30, 77, 59, 0.08);
-            border-color: var(--btn-bg);
+            background: #F5F5F4;
+            border-color: #D4D4D0;
         }
 
         .auth-divider {
@@ -70,7 +76,7 @@
             align-items: center;
             gap: 0.75rem;
             margin: 1.5rem 0;
-            color: #141F1C;
+            color: #888884;
             font-size: 0.8rem;
         }
 
@@ -79,7 +85,7 @@
             content: "";
             flex: 1;
             height: 1px;
-            background: #141F1C;
+            background: #E6E6E4;
         }
 
         .auth-form {
@@ -103,42 +109,42 @@
         .form-group label {
             font-size: 0.85rem;
             font-weight: 500;
-            color: #141F1C;
+            color: #191919;
         }
 
         .forgot-link {
             font-size: 0.82rem;
-            color: #141F1C;
+            color: #5A5A5A;
             text-decoration: none;
         }
 
         .forgot-link:hover {
-            color: #141F1C;
+            color: #191919;
             text-decoration: underline;
         }
 
         .form-input {
             width: 100%;
             padding: 0.7rem 0.9rem;
-            border: 1px solid #141F1C;
+            border: 1px solid #E6E6E4;
             border-radius: 8px;
             font-size: 0.95rem;
-            color: #141F1C;
-            background: #F9F7F2;
+            color: #191919;
+            background: #FFFFFF;
             outline: none;
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
         .form-input:focus {
-            border-color: var(--btn-bg);
-            box-shadow: 0 0 0 3px rgba(20, 31, 28, 0.06);
+            border-color: #191919;
+            box-shadow: 0 0 0 3px rgba(25, 25, 25, 0.06);
         }
 
         .submit-btn {
             width: 100%;
             margin-top: 0.35rem;
-            background: var(--btn-bg);
-            color: #F9F7F2;
+            background: #191919;
+            color: #FFFFFF;
             border: none;
             padding: 0.75rem 1rem;
             border-radius: 8px;
@@ -149,7 +155,7 @@
         }
 
         .submit-btn:hover {
-            background: var(--btn-hover);
+            background: #333333;
         }
 
         .submit-btn:disabled {
@@ -161,11 +167,11 @@
             text-align: center;
             margin-top: 1.75rem;
             font-size: 0.9rem;
-            color: #141F1C;
+            color: #5A5A5A;
         }
 
         .auth-footer a {
-            color: #141F1C;
+            color: #191919;
             font-weight: 600;
             text-decoration: none;
         }
@@ -179,8 +185,8 @@
             margin-top: 1rem;
             padding: 0.8rem 1rem;
             border-radius: 8px;
-            background: rgba(30, 77, 59, 0.10);
-            color: #1E4D3B;
+            background: #EBF3EE;
+            color: #2E6449;
             font-size: 0.9rem;
             text-align: center;
         }
@@ -189,7 +195,7 @@
 <body data-cinematic="minimal">
     <header>
         <div class="header-inner">
-            <a href="index.html" class="logo"><img src="assets/epact-mark.png" alt="" class="logo-mark" width="32" height="35"> Epact</a>
+            <a href="index.html" class="logo">🌿 Epact</a>
             <nav>
                 <a href="index.html" class="nav-link">← Back to home</a>
             </nav>
@@ -245,8 +251,8 @@
 
         function showStatus(msg, isError = false) {
             signupStatus.style.display = 'block';
-            signupStatus.style.background = isError ? '#FDECEC' : 'rgba(30, 77, 59, 0.10)';
-            signupStatus.style.color = isError ? '#B42318' : '#1E4D3B';
+            signupStatus.style.background = isError ? '#FDECEC' : '#EBF3EE';
+            signupStatus.style.color = isError ? '#B42318' : '#2E6449';
             signupStatus.textContent = msg;
         }
 
