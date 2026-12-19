@@ -6,6 +6,7 @@
         const motionPreference = window.matchMedia
             ? window.matchMedia('(prefers-reduced-motion: reduce)')
             : { matches: false };
+        const hasAmbient = page.getAttribute('data-cinematic') !== 'minimal';
         const reveals = Array.from(document.querySelectorAll('.reveal'));
 
         const showReveals = () => {
@@ -65,15 +66,15 @@
             }
 
             const orbs = [
-                { x: 0.14, y: 0.18, radius: 0.46, speed: 0.11, color: 'rgba(30, 77, 59, 0.16)' },
-                { x: 0.88, y: 0.32, radius: 0.42, speed: 0.08, color: 'rgba(20, 31, 28, 0.10)' },
-                { x: 0.48, y: 0.92, radius: 0.52, speed: 0.07, color: 'rgba(30, 77, 59, 0.10)' }
+                { x: 0.14, y: 0.18, radius: 0.46, speed: 0.22, color: 'rgba(30, 77, 59, 0.16)' },
+                { x: 0.88, y: 0.32, radius: 0.42, speed: 0.16, color: 'rgba(20, 31, 28, 0.10)' },
+                { x: 0.48, y: 0.92, radius: 0.52, speed: 0.13, color: 'rgba(30, 77, 59, 0.10)' }
             ];
-            const motes = Array.from({ length: 18 }, (_, index) => ({
+            const motes = Array.from({ length: 30 }, (_, index) => ({
                 x: ((index * 37) % 100) / 100,
                 y: ((index * 61) % 100) / 100,
                 size: 1 + (index % 3) * 0.5,
-                speed: 0.08 + (index % 5) * 0.015
+                speed: 0.16 + (index % 5) * 0.025
             }));
 
             let width = 0;
@@ -98,9 +99,28 @@
                 const seconds = time * 0.001;
                 context.clearRect(0, 0, width, height);
 
+                context.save();
+                context.translate(width / 2, height / 2);
+                context.rotate(seconds * 0.04);
+                context.strokeStyle = 'rgba(30, 77, 59, 0.10)';
+                context.lineWidth = 1;
+                context.beginPath();
+                context.ellipse(0, 0, width * 0.38, height * 0.20, 0, 0, Math.PI * 2);
+                context.stroke();
+                context.restore();
+
+                context.save();
+                context.translate(width / 2, height / 2);
+                context.rotate(-seconds * 0.03);
+                context.strokeStyle = 'rgba(20, 31, 28, 0.07)';
+                context.beginPath();
+                context.ellipse(0, 0, width * 0.28, height * 0.34, 0, 0, Math.PI * 2);
+                context.stroke();
+                context.restore();
+
                 orbs.forEach((orb, index) => {
-                    const x = orb.x * width + Math.sin(seconds * orb.speed + index) * width * 0.045;
-                    const y = orb.y * height + Math.cos(seconds * orb.speed * 0.8 + index) * height * 0.055;
+                    const x = orb.x * width + Math.sin(seconds * orb.speed + index) * width * 0.08;
+                    const y = orb.y * height + Math.cos(seconds * orb.speed * 0.8 + index) * height * 0.09;
                     const radius = Math.max(width, height) * orb.radius;
                     const gradient = context.createRadialGradient(x, y, 0, x, y, radius);
                     gradient.addColorStop(0, orb.color);
@@ -109,10 +129,10 @@
                     context.fillRect(0, 0, width, height);
                 });
 
-                context.fillStyle = 'rgba(30, 77, 59, 0.10)';
+                context.fillStyle = 'rgba(30, 77, 59, 0.16)';
                 motes.forEach((mote, index) => {
-                    const x = mote.x * width + Math.sin(seconds * mote.speed + index) * 18;
-                    const y = mote.y * height + Math.cos(seconds * mote.speed * 0.7 + index) * 24;
+                    const x = mote.x * width + Math.sin(seconds * mote.speed + index) * 32;
+                    const y = mote.y * height + Math.cos(seconds * mote.speed * 0.7 + index) * 42;
                     context.beginPath();
                     context.arc(x, y, mote.size, 0, Math.PI * 2);
                     context.fill();
@@ -151,8 +171,8 @@
 
                     const progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
                     const distance = element.classList.contains('hero-reel')
-                        ? 22
-                        : element.classList.contains('feature-card') ? 8 : 12;
+                        ? 34
+                        : element.classList.contains('feature-card') ? 14 : 18;
                     element.style.setProperty('--parallax-y', `${(-progress * distance).toFixed(2)}px`);
                 });
             };
@@ -171,7 +191,7 @@
         initReveals();
         initHeader();
 
-        if (!motionPreference.matches) {
+        if (!motionPreference.matches && hasAmbient) {
             createAmbient();
             initParallax();
         }
