@@ -1,833 +1,1555 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workspace — Epact</title>
-    <style>
-        :root {
-            --bg: #FFFFFF;
-            --sidebar-bg: #FBFBFA;
-            --text-main: #191919;
-            --text-muted: #5A5A5A;
-            --text-light: #888884;
-            --border: #E6E6E4;
-            --hover-bg: #F3F3F1;
-            --accent-bg: #EBF3EE;
-            --accent-text: #2E6449;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace — Epact</title>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --sidebar-bg: #FBFBFA;
+      --text-main: #191919;
+      --text-muted: #5A5A5A;
+      --text-light: #888884;
+      --border: #E6E6E4;
+      --hover-bg: #F3F3F1;
+      --accent-bg: #EBF3EE;
+      --accent-text: #2E6449;
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
-            -webkit-font-smoothing: antialiased;
-            display: flex;
-            min-height: 100vh;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      min-height: 100vh;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      overflow-x: hidden;
+    }
 
-        body.ready {
-            opacity: 1;
-        }
+    body.ready {
+      opacity: 1;
+    }
 
-        /* Sidebar */
-        .sidebar {
-            width: 250px;
-            background: var(--sidebar-bg);
-            border-right: 1px solid var(--border);
-            padding: 1.25rem 1rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            flex-shrink: 0;
-        }
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 1.25rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
 
-        .brand-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.35rem 0.6rem;
-            margin-bottom: 1.5rem;
-        }
+    body.ready .sidebar > div:first-child {
+      animation: slideRightIn 500ms var(--ease-out-expo) backwards;
+    }
 
-        .logo {
-            font-weight: 700;
-            font-size: 1.05rem;
-            letter-spacing: -0.02em;
-            color: var(--text-main);
-            text-decoration: none;
-        }
+    body.ready .sidebar-footer {
+      animation: slideUpIn 500ms var(--ease-out-expo) 120ms backwards;
+    }
 
-        .version-badge {
-            font-size: 0.72rem;
-            font-weight: 600;
-            background: var(--hover-bg);
-            color: var(--text-muted);
-            padding: 0.15rem 0.45rem;
-            border-radius: 5px;
-        }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.35rem 0.6rem;
+      margin-bottom: 1.5rem;
+    }
 
-        .nav-section-label {
-            font-size: 0.74rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-light);
-            padding: 0 0.6rem;
-            margin-bottom: 0.45rem;
-        }
+    .logo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
 
-        .energy-nav {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-            margin-bottom: 1.75rem;
-        }
+    .logo-leaf {
+      display: inline-block;
+      transition: transform 0.4s var(--ease-spring);
+    }
 
-        .energy-btn {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            background: transparent;
-            border: none;
-            padding: 0.55rem 0.65rem;
-            border-radius: 7px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            cursor: pointer;
-            text-align: left;
-            transition: background 0.15s ease, color 0.15s ease;
-        }
+    .logo:hover .logo-leaf {
+      transform: rotate(18deg) scale(1.15);
+    }
 
-        .energy-btn:hover {
-            background: var(--hover-bg);
-            color: var(--text-main);
-        }
+    .version-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--hover-bg);
+      color: var(--text-muted);
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+    }
 
-        .energy-btn.active {
-            background: var(--hover-bg);
-            color: var(--text-main);
-            font-weight: 600;
-        }
+    .nav-section-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      padding: 0 0.6rem;
+      margin-bottom: 0.45rem;
+    }
 
-        .count-pill {
-            font-size: 0.78rem;
-            color: var(--text-light);
-            font-weight: 500;
-        }
+    .energy-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 1.75rem;
+    }
 
-        .focus-toggle-card {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            padding: 0.85rem;
-            margin-bottom: 1rem;
-        }
+    .energy-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0.55rem 0.65rem;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.2s var(--ease-out-expo);
+    }
 
-        .focus-toggle-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            cursor: pointer;
-        }
+    .energy-btn:hover {
+      background: var(--hover-bg);
+      color: var(--text-main);
+      transform: translateX(3px);
+    }
 
-        .focus-toggle-row span {
-            font-size: 0.86rem;
-            font-weight: 600;
-        }
+    .energy-btn:active {
+      transform: scale(0.98);
+    }
 
-        .focus-desc {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            margin-top: 0.35rem;
-            line-height: 1.45;
-        }
+    .energy-btn.active {
+      background: var(--hover-bg);
+      color: var(--text-main);
+      font-weight: 600;
+    }
 
-        /* User & Logout Footer in Sidebar */
-        .sidebar-footer {
-            border-top: 1px solid var(--border);
-            padding-top: 0.9rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-        }
+    .energy-btn.celebrate-glow {
+      animation: navCelebrateGlow 1400ms var(--ease-out-expo);
+    }
 
-        .user-chip {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.35rem 0.5rem;
-        }
+    .count-pill {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      font-weight: 500;
+      display: inline-block;
+      transition: transform 0.25s var(--ease-spring), color 0.2s ease;
+    }
 
-        .user-avatar {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: var(--text-main);
-            color: #FFFFFF;
-            font-size: 0.8rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
+    .count-pill.bump {
+      transform: scale(1.3);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
 
-        .user-meta {
-            overflow: hidden;
-        }
+    .focus-toggle-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.85rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
 
-        .user-name {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+    .focus-toggle-card:hover {
+      border-color: #D2D2CE;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.02);
+    }
 
-        .user-email {
-            display: block;
-            font-size: 0.75rem;
-            color: var(--text-light);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+    .focus-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
 
-        .sidebar-actions {
-            display: flex;
-            gap: 0.4rem;
-        }
+    .focus-toggle-row span {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
 
-        .ghost-btn {
-            flex: 1;
-            background: transparent;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 0.42rem 0.6rem;
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            cursor: pointer;
-            text-align: center;
-            text-decoration: none;
-            transition: background 0.15s ease, color 0.15s ease;
-        }
+    /* Animated Custom Switch */
+    .switch-input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 34px;
+      height: 20px;
+      background: #E0E0DC;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+      transition: background 0.25s ease;
+    }
 
-        .ghost-btn:hover {
-            background: var(--hover-bg);
-            color: var(--text-main);
-        }
+    .switch-input::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+      transition: transform 0.28s var(--ease-spring);
+    }
 
-        /* Main Workspace Area */
-        .workspace {
-            flex: 1;
-            max-width: 740px;
-            margin: 0 auto;
-            padding: 3.5rem 2rem 5rem;
-            width: 100%;
-        }
+    .switch-input:checked {
+      background: var(--accent-text);
+    }
 
-        .workspace-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-        }
+    .switch-input:checked::after {
+      transform: translateX(14px);
+    }
 
-        .date-label {
-            font-size: 0.82rem;
-            color: var(--text-light);
-            margin-bottom: 0.35rem;
-        }
+    .focus-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      line-height: 1.45;
+    }
 
-        .workspace-top h1 {
-            font-size: 1.9rem;
-            font-weight: 750;
-            letter-spacing: -0.03em;
-            line-height: 1.15;
-        }
+    /* User & Logout Footer in Sidebar */
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
 
-        .wind-down-btn {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            padding: 0.5rem 0.9rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--text-main);
-            cursor: pointer;
-            transition: background 0.15s ease;
-        }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.35rem 0.5rem;
+    }
 
-        .wind-down-btn:hover {
-            background: var(--hover-bg);
-        }
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--text-main);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease-spring);
+    }
 
-        /* Quick Capture Bar */
-        .capture-form {
-            display: flex;
-            gap: 0.5rem;
-            background: var(--sidebar-bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.5rem;
-            margin-bottom: 1.75rem;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
-        }
+    .user-chip:hover .user-avatar {
+      transform: scale(1.08);
+    }
 
-        .capture-form:focus-within {
-            border-color: var(--text-main);
-            background: var(--bg);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-        }
+    .user-meta {
+      overflow: hidden;
+    }
 
-        .capture-input {
-            flex: 1;
-            border: none;
-            background: transparent;
-            padding: 0.5rem 0.65rem;
-            font-size: 0.95rem;
-            color: var(--text-main);
-            outline: none;
-        }
+    .user-name {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-        .energy-select {
-            border: 1px solid var(--border);
-            background: var(--bg);
-            border-radius: 7px;
-            padding: 0.45rem 0.65rem;
-            font-size: 0.84rem;
-            color: var(--text-main);
-            cursor: pointer;
-            outline: none;
-        }
+    .user-email {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-        .add-btn {
-            background: var(--text-main);
-            color: #FFFFFF;
-            border: none;
-            border-radius: 7px;
-            padding: 0.5rem 1rem;
-            font-size: 0.88rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.15s ease;
-        }
+    .sidebar-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
 
-        .add-btn:hover {
-            background: #333333;
-        }
+    .ghost-btn {
+      flex: 1;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
 
-        /* Calm Status Toast */
-        .calm-toast {
-            display: none;
-            background: var(--accent-bg);
-            color: var(--accent-text);
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            margin-bottom: 1.25rem;
-        }
+    .ghost-btn:hover {
+      background: var(--hover-bg);
+      color: var(--text-main);
+    }
 
-        /* Task List */
-        .task-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-        }
+    .ghost-btn:active {
+      transform: scale(0.97);
+    }
 
-        .task-item {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            padding: 0.85rem 1rem;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            background: var(--bg);
-            transition: transform 0.15s ease, background 0.15s ease;
-        }
+    /* Main Workspace Area */
+    .workspace {
+      flex: 1;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 5rem;
+      width: 100%;
+    }
 
-        .task-item:hover {
-            background: var(--sidebar-bg);
-            --tilt-lift: -3px;
-        }
+    .workspace-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
 
-        .task-item {
-            transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--tilt-lift, 0px)) scale(var(--tilt-scale, 1));
-            transform-style: preserve-3d;
-        }
+    body.ready .workspace-top {
+      animation: slideUpIn 500ms var(--ease-out-expo) 60ms backwards;
+    }
 
-        .task-check {
-            width: 18px;
-            height: 18px;
-            border: 1.5px solid #C4C4C0;
-            border-radius: 5px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.75rem;
-            cursor: pointer;
-            flex-shrink: 0;
-            background: #FFFFFF;
-        }
+    .date-label {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-bottom: 0.35rem;
+    }
 
-        .task-check.checked {
-            background: var(--text-main);
-            border-color: var(--text-main);
-            color: #FFFFFF;
-        }
+    .workspace-top h1 {
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
 
-        .task-text {
-            flex: 1;
-            font-size: 0.95rem;
-            line-height: 1.4;
-        }
+    .wind-down-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+    }
 
-        .task-item.done .task-text {
-            text-decoration: line-through;
-            color: var(--text-light);
-        }
+    .wind-down-btn:hover {
+      background: var(--hover-bg);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
 
-        .task-badge {
-            font-size: 0.78rem;
-            padding: 0.22rem 0.6rem;
-            border-radius: 6px;
-            background: var(--hover-bg);
-            color: var(--text-muted);
-            font-weight: 500;
-            white-space: nowrap;
-        }
+    .wind-down-btn:active {
+      transform: scale(0.97);
+    }
 
-        .rolled-badge {
-            font-size: 0.75rem;
-            padding: 0.2rem 0.55rem;
-            border-radius: 6px;
-            background: var(--accent-bg);
-            color: var(--accent-text);
-            font-weight: 500;
-        }
+    /* Quick Capture Bar */
+    .capture-form {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--sidebar-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem;
+      margin-bottom: 1.75rem;
+      transition: border-color 0.2s ease, box-shadow 0.25s ease, background 0.2s ease, transform 0.25s var(--ease-out-expo);
+    }
 
-        .delete-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-light);
-            cursor: pointer;
-            font-size: 0.9rem;
-            padding: 0.2rem 0.4rem;
-            border-radius: 5px;
-            opacity: 0;
-            transition: opacity 0.15s ease, color 0.15s ease;
-        }
+    body.ready .capture-form {
+      animation: slideUpIn 500ms var(--ease-out-expo) 120ms backwards;
+    }
 
-        .task-item:hover .delete-btn {
-            opacity: 1;
-        }
+    .capture-form:focus-within {
+      border-color: var(--text-main);
+      background: var(--bg);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      transform: translateY(-1px);
+    }
 
-        .delete-btn:hover {
-            color: #B42318;
-            background: #FDECEC;
-        }
+    .capture-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+    }
 
-        .empty-state {
-            text-align: center;
-            padding: 3.5rem 1.5rem;
-            border: 1px dashed var(--border);
-            border-radius: 12px;
-            color: var(--text-muted);
-        }
+    .energy-select {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 7px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
 
-        .empty-state span {
-            font-size: 1.75rem;
-            display: block;
-            margin-bottom: 0.5rem;
-        }
+    .energy-select:hover {
+      border-color: #C4C4C0;
+    }
 
-        @media (max-width: 768px) {
-            body {
-                flex-direction: column;
-            }
-            .sidebar {
-                width: 100%;
-                border-right: none;
-                border-bottom: 1px solid var(--border);
-            }
-            .energy-nav {
-                flex-direction: row;
-                flex-wrap: wrap;
-            }
-            .energy-btn {
-                width: auto;
-            }
-            .delete-btn {
-                opacity: 1;
-            }
-        }
-        body.ready .task-list {
-            animation: workspaceListIn 550ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-        }
+    .add-btn {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 7px;
+      padding: 0.5rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.2s var(--ease-spring);
+    }
 
-        @keyframes workspaceListIn {
-            from { opacity: 0; transform: translateY(16px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .add-btn:hover {
+      background: #333333;
+      transform: translateY(-1px);
+    }
 
-        body.ready .task-item {
-            animation: taskPop 450ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-        }
+    .add-btn:active {
+      transform: scale(0.95);
+    }
 
-        body.ready .task-item:nth-child(2) {
-            animation-delay: 60ms;
-        }
+    /* Animated Calm Status Toast */
+    .calm-toast {
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      padding: 0 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      max-height: 0;
+      opacity: 0;
+      margin-bottom: 0;
+      overflow: hidden;
+      transform: translateY(-6px);
+      transition: max-height 0.35s var(--ease-out-expo), opacity 0.25s ease, margin-bottom 0.35s var(--ease-out-expo), padding 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+    }
 
-        body.ready .task-item:nth-child(3) {
-            animation-delay: 120ms;
-        }
+    .calm-toast.visible {
+      max-height: 80px;
+      opacity: 1;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      transform: translateY(0);
+    }
 
-        @keyframes taskPop {
-            from { opacity: 0; transform: translateY(14px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
+    /* Task List & Drag-and-Drop */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      position: relative;
+    }
 
-        @media (prefers-reduced-motion: reduce) {
-            body.ready .task-list,
-            body.ready .task-item {
-                animation: none;
-                transform: none;
-            }
-        }
-    </style>
+    .task-list.is-dragging {
+      user-select: none;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+      transition: transform 0.18s ease, background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.2s ease;
+      transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--tilt-lift, 0px)) scale(var(--tilt-scale, 1));
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .task-item:hover {
+      background: var(--sidebar-bg);
+      border-color: #D8D8D4;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      --tilt-lift: -3px;
+    }
+
+    .task-item.celebrate-row {
+      animation: rowGentlePulse 900ms var(--ease-out-expo);
+    }
+
+    /* Drag Handle */
+    .drag-handle {
+      background: transparent;
+      border: none;
+      color: #C4C4C0;
+      cursor: grab;
+      padding: 0.2rem 0.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      flex-shrink: 0;
+      touch-action: none;
+      opacity: 0.55;
+      transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .task-item:hover .drag-handle,
+    .drag-handle:focus-visible {
+      opacity: 1;
+      color: var(--text-muted);
+    }
+
+    .drag-handle:hover {
+      background: var(--hover-bg);
+      color: var(--text-main);
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+
+    /* Placeholder slot left behind during drag */
+    .task-item.drag-placeholder {
+      background: var(--sidebar-bg);
+      border: 1.5px dashed #C8C8C4;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    .task-item.drag-placeholder > * {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Floating clone following pointer */
+    .task-drag-clone {
+      position: fixed;
+      z-index: 9999;
+      margin: 0;
+      pointer-events: none;
+      background: var(--bg);
+      border: 1px solid #C8C8C4;
+      border-radius: 9px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.05);
+      transform: scale(1.018);
+      transition: transform 0.15s var(--ease-out-expo), box-shadow 0.15s ease;
+      cursor: grabbing;
+    }
+
+    .task-drag-clone .drag-handle {
+      opacity: 1;
+      color: var(--text-main);
+    }
+
+    /* Task Enter & Exit Animations */
+    .task-item.task-new {
+      animation: taskSlideInsert 420ms var(--ease-out-expo) backwards;
+    }
+
+    .task-item.task-removing {
+      animation: taskSlideRemove 260ms var(--ease-out-expo) forwards;
+      pointer-events: none;
+    }
+
+    .task-check {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #C4C4C0;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .task-check:hover {
+      border-color: var(--text-main);
+      transform: scale(1.1);
+    }
+
+    .task-check:active {
+      transform: scale(0.9);
+    }
+
+    .task-check.checked {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #FFFFFF;
+    }
+
+    .task-check.just-checked {
+      animation: checkPop 360ms var(--ease-spring);
+    }
+
+    .task-text {
+      flex: 1;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .task-item.done {
+      background: #FCFCFB;
+      border-color: #EFEFED;
+    }
+
+    .task-item.done .task-text {
+      text-decoration: line-through;
+      color: var(--text-light);
+      opacity: 0.75;
+    }
+
+    .task-badge {
+      font-size: 0.78rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: var(--hover-bg);
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      transition: opacity 0.25s ease;
+    }
+
+    .task-item.done .task-badge {
+      opacity: 0.7;
+    }
+
+    .rolled-badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      font-weight: 500;
+      animation: badgeFadeIn 400ms var(--ease-out-expo);
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0.2rem 0.4rem;
+      border-radius: 5px;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .task-item:hover .delete-btn {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .delete-btn:hover {
+      color: #B42318;
+      background: #FDECEC;
+      transform: scale(1.1);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--text-muted);
+      animation: taskPop 450ms var(--ease-out-expo) backwards;
+    }
+
+    .empty-state span {
+      font-size: 1.75rem;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      animation: gentleFloat 3.5s ease-in-out infinite;
+    }
+
+    /* Gentle Leaf & Sparkle Celebration Particles */
+    .calm-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      font-size: 1rem;
+      line-height: 1;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: calmParticleFloat var(--dur, 1100ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes calmParticleFloat {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+      }
+      18% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--dx, 0px), var(--dy, -56px), 0) scale(var(--scale, 1)) rotate(var(--rot, 25deg));
+      }
+    }
+
+    @keyframes navCelebrateGlow {
+      0% {
+        background-color: var(--accent-bg);
+        color: var(--accent-text);
+        box-shadow: 0 0 0 0 rgba(46, 100, 73, 0.25);
+      }
+      35% {
+        background-color: var(--accent-bg);
+        color: var(--accent-text);
+        box-shadow: 0 0 0 6px rgba(46, 100, 73, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(46, 100, 73, 0);
+      }
+    }
+
+    @keyframes rowGentlePulse {
+      0% {
+        background-color: var(--accent-bg);
+        border-color: #B8D8C6;
+      }
+      100% {
+        background-color: #FCFCFB;
+        border-color: #EFEFED;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .energy-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .energy-btn {
+        width: auto;
+      }
+      .delete-btn,
+      .drag-handle {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Keyframes */
+    body.ready .task-list {
+      animation: workspaceListIn 550ms var(--ease-out-expo) 150ms backwards;
+    }
+
+    @keyframes workspaceListIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    body.ready .task-item.initial-load {
+      animation: taskPop 450ms var(--ease-out-expo) backwards;
+    }
+
+    body.ready .task-item.initial-load:nth-child(1) { animation-delay: 160ms; }
+    body.ready .task-item.initial-load:nth-child(2) { animation-delay: 220ms; }
+    body.ready .task-item.initial-load:nth-child(3) { animation-delay: 280ms; }
+    body.ready .task-item.initial-load:nth-child(n+4) { animation-delay: 320ms; }
+
+    @keyframes taskPop {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes taskSlideInsert {
+      from {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes taskSlideRemove {
+      to {
+        opacity: 0;
+        transform: translateX(18px) scale(0.96);
+      }
+    }
+
+    @keyframes checkPop {
+      0% { transform: scale(0.8); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes slideUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideRightIn {
+      from {
+        opacity: 0;
+        transform: translateX(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes badgeFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(4deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .task-item {
+        transform: none !important;
+      }
+      .calm-particle {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <div>
-            <div class="brand-row">
-                <a href="index.html" class="logo">🌿 Epact</a>
-                <span class="version-badge">v1</span>
-            </div>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand-row">
+        <a href="index.html" class="logo"><span class="logo-leaf">🌿</span> Epact</a>
+        <span class="version-badge">v1</span>
+      </div>
+      <div class="nav-section-label">Your battery today</div>
+      <div class="energy-nav" id="energy-filters">
+        <button class="energy-btn active" data-filter="all">
+          <span>🫧 All tasks</span>
+          <span class="count-pill" id="count-all">0</span>
+        </button>
+        <button class="energy-btn" data-filter="low">
+          <span>🪫 Low battery</span>
+          <span class="count-pill" id="count-low">0</span>
+        </button>
+        <button class="energy-btn" data-filter="steady">
+          <span>⚡ Steady flow</span>
+          <span class="count-pill" id="count-steady">0</span>
+        </button>
+        <button class="energy-btn" data-filter="peak">
+          <span>🚀 Deep focus</span>
+          <span class="count-pill" id="count-peak">0</span>
+        </button>
+      </div>
+      <div class="focus-toggle-card">
+        <label class="focus-toggle-row">
+          <span>🎯 Calm Focus (Top 3)</span>
+          <input type="checkbox" class="switch-input" id="focus-mode-toggle">
+        </label>
+        <p class="focus-desc">Hide extra tasks and show only 3 realistic items at a time.</p>
+      </div>
+    </div>
 
-            <div class="nav-section-label">Your battery today</div>
-            <div class="energy-nav" id="energy-filters">
-                <button class="energy-btn active" data-filter="all">
-                    <span>🫧 All tasks</span>
-                    <span class="count-pill" id="count-all">0</span>
-                </button>
-                <button class="energy-btn" data-filter="low">
-                    <span>🪫 Low battery</span>
-                    <span class="count-pill" id="count-low">0</span>
-                </button>
-                <button class="energy-btn" data-filter="steady">
-                    <span>⚡ Steady flow</span>
-                    <span class="count-pill" id="count-steady">0</span>
-                </button>
-                <button class="energy-btn" data-filter="peak">
-                    <span>🚀 Deep focus</span>
-                    <span class="count-pill" id="count-peak">0</span>
-                </button>
-            </div>
-
-            <div class="focus-toggle-card">
-                <label class="focus-toggle-row">
-                    <span>🎯 Calm Focus (Top 3)</span>
-                    <input type="checkbox" id="focus-mode-toggle">
-                </label>
-                <p class="focus-desc">Hide extra tasks and show only 3 realistic items at a time.</p>
-            </div>
+    <!-- Signed-in User Profile & Log Out -->
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-meta">
+          <span class="user-name" id="user-display-name">Loading...</span>
+          <span class="user-email" id="user-display-email"></span>
         </div>
+      </div>
+      <div class="sidebar-actions">
+        <a href="index.html" class="ghost-btn">Home</a>
+        <button type="button" id="logout-btn" class="ghost-btn">Log out</button>
+      </div>
+    </div>
+  </aside>
 
-        <!-- Signed-in User Profile & Log Out -->
-        <div class="sidebar-footer">
-            <div class="user-chip">
-                <div class="user-avatar" id="user-avatar">A</div>
-                <div class="user-meta">
-                    <span class="user-name" id="user-display-name">Loading...</span>
-                    <span class="user-email" id="user-display-email"></span>
-                </div>
-            </div>
-            <div class="sidebar-actions">
-                <a href="index.html" class="ghost-btn">Home</a>
-                <button type="button" id="logout-btn" class="ghost-btn">Log out</button>
-            </div>
-        </div>
-    </aside>
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <div class="workspace-top">
+      <div>
+        <div class="date-label" id="today-date"></div>
+        <h1 id="workspace-greeting">Welcome back 🌿</h1>
+      </div>
+      <button type="button" class="wind-down-btn" id="wind-down-btn">🕊️ Gentle Wind-Down</button>
+    </div>
 
-    <!-- Main Workspace -->
-    <main class="workspace">
-        <div class="workspace-top">
-            <div>
-                <div class="date-label" id="today-date"></div>
-                <h1 id="workspace-greeting">Welcome back 🌿</h1>
-            </div>
-            <button type="button" class="wind-down-btn" id="wind-down-btn">🕊️ Gentle Wind-Down</button>
-        </div>
+    <form class="capture-form" id="capture-form">
+      <input type="text" id="task-input" class="capture-input" placeholder="Add a task without a deadline..." required>
+      <select id="task-energy" class="energy-select" aria-label="Task energy level">
+        <option value="low">🪫 Low battery</option>
+        <option value="steady" selected>⚡ Steady flow</option>
+        <option value="peak">🚀 Deep focus</option>
+      </select>
+      <button type="submit" class="add-btn">Add</button>
+    </form>
 
-        <form class="capture-form" id="capture-form">
-            <input type="text" id="task-input" class="capture-input" placeholder="Add a task without a deadline..." required>
-            <select id="task-energy" class="energy-select" aria-label="Task energy level">
-                <option value="low">🪫 Low battery</option>
-                <option value="steady" selected>⚡ Steady flow</option>
-                <option value="peak">🚀 Deep focus</option>
-            </select>
-            <button type="submit" class="add-btn">Add</button>
-        </form>
+    <div class="calm-toast" id="calm-toast"></div>
+    <div class="task-list" id="task-list"></div>
+  </main>
 
-        <div class="calm-toast" id="calm-toast"></div>
+  <!-- Supabase Auth SDK & Shared Auth Helper -->
+  <script src="https://jsdelivr.net"></script>
+  <script src="auth.js"></script>
+  <script>
+    let currentUser = null;
+    let currentFilter = 'all';
+    let focusTopThree = false;
+    let tasks = [];
+    let isFirstRender = true;
+    let newlyAddedId = null;
+    let justCheckedId = null;
+    let celebratedId = null;
+    let toastTimer = null;
+    let isDraggingTask = false;
 
-        <div class="task-list" id="task-list"></div>
-    </main>
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    <!-- Supabase Auth SDK & Shared Auth Helper -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="auth.js"></script>
-    <script>
-        let currentUser = null;
-        let currentFilter = 'all';
-        let focusTopThree = false;
-        let tasks = [];
+    const ENERGY_LABELS = {
+      low: '🪫 Low battery',
+      steady: '⚡ Steady flow',
+      peak: '🚀 Deep focus'
+    };
 
-        const ENERGY_LABELS = {
-            low: '🪫 Low battery',
-            steady: '⚡ Steady flow',
-            peak: '🚀 Deep focus'
-        };
+    const ENERGY_NAMES = {
+      low: 'Low battery',
+      steady: 'Steady flow',
+      peak: 'Deep focus'
+    };
 
-        function getStorageKey() {
-            return currentUser ? `epact_tasks_${currentUser.id}` : 'epact_tasks_guest';
+    function getStorageKey() {
+      return currentUser ? `epact_tasks_${currentUser.id}` : 'epact_tasks_guest';
+    }
+
+    function sortTasksByCompletion(list) {
+      return [
+        ...list.filter(t => !t.done),
+        ...list.filter(t => t.done)
+      ];
+    }
+
+    function loadTasks() {
+      const saved = localStorage.getItem(getStorageKey());
+      if (saved) {
+        tasks = sortTasksByCompletion(JSON.parse(saved));
+      } else {
+        tasks = [
+          { id: Date.now() + 1, text: 'Pick your current energy level on the left', energy: 'low', done: false, rolled: false },
+          { id: Date.now() + 2, text: 'Add one realistic task you want to finish today', energy: 'steady', done: false, rolled: false },
+          { id: Date.now() + 3, text: 'Plan deep focus work for your highest-energy window', energy: 'peak', done: false, rolled: false }
+        ];
+        saveTasks();
+      }
+    }
+
+    function saveTasks() {
+      localStorage.setItem(getStorageKey(), JSON.stringify(tasks));
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('calm-toast');
+      toast.textContent = message;
+      toast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('visible');
+      }, 3800);
+    }
+
+    function setPillValue(id, value) {
+      const el = document.getElementById(id);
+      if (el.textContent !== String(value)) {
+        el.textContent = value;
+        el.classList.remove('bump');
+        void el.offsetWidth;
+        el.classList.add('bump');
+        setTimeout(() => el.classList.remove('bump'), 300);
+      }
+    }
+
+    function updateCounts() {
+      const openTasks = tasks.filter(t => !t.done);
+      setPillValue('count-all', openTasks.length);
+      setPillValue('count-low', openTasks.filter(t => t.energy === 'low').length);
+      setPillValue('count-steady', openTasks.filter(t => t.energy === 'steady').length);
+      setPillValue('count-peak', openTasks.filter(t => t.energy === 'peak').length);
+    }
+
+    // Gentle Botanical Celebration when finishing the last open task in an energy level
+    function triggerGentleCelebration(originEl, energyKey, allCleared) {
+      // 1. Highlight sidebar energy button(s)
+      const filterTargets = allCleared ? ['all', energyKey] : [energyKey];
+      filterTargets.forEach(filterName => {
+        const navBtn = document.querySelector(`.energy-btn[data-filter="${filterName}"]`);
+        if (navBtn) {
+          navBtn.classList.remove('celebrate-glow');
+          void navBtn.offsetWidth;
+          navBtn.classList.add('celebrate-glow');
+          setTimeout(() => navBtn.classList.remove('celebrate-glow'), 1450);
         }
+      });
 
-        function loadTasks() {
-            const saved = localStorage.getItem(getStorageKey());
-            if (saved) {
-                tasks = JSON.parse(saved);
-            } else {
-                tasks = [
-                    { id: Date.now() + 1, text: 'Pick your current energy level on the left', energy: 'low', done: false, rolled: false },
-                    { id: Date.now() + 2, text: 'Add one realistic task you want to finish today', energy: 'steady', done: false, rolled: false },
-                    { id: Date.now() + 3, text: 'Plan deep focus work for your highest-energy window', energy: 'peak', done: false, rolled: false }
-                ];
-                saveTasks();
+      // 2. Show calm celebratory toast
+      if (allCleared) {
+        showToast('🌿 Every task for today is complete. Rest well.');
+      } else {
+        showToast(`🌿 All ${ENERGY_NAMES[energyKey]} tasks complete. Take a quiet breath.`);
+      }
+
+      if (reducedMotion || !originEl) return;
+
+      // 3. Emit gentle floating leaf & sparkle particles from the checkbox
+      const rect = originEl.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+      const glyphs = ['🌿', '🍃', '✨', '🌱', '🫧'];
+      const count = allCleared ? 14 : 9;
+
+      for (let i = 0; i < count; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'calm-particle';
+        particle.textContent = glyphs[i % glyphs.length];
+
+        // Fan upward in a gentle arc (-145 deg to -35 deg)
+        const angle = (-Math.PI * 0.82) + (Math.PI * 0.64) * (i / Math.max(1, count - 1)) + (Math.random() - 0.5) * 0.25;
+        const distance = 36 + Math.random() * 44;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance - 10;
+        const rot = (Math.random() - 0.5) * 70;
+        const scale = 0.8 + Math.random() * 0.45;
+        const dur = 950 + Math.random() * 400;
+
+        particle.style.left = `${originX}px`;
+        particle.style.top = `${originY}px`;
+        particle.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+        particle.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+        particle.style.setProperty('--rot', `${rot.toFixed(1)}deg`);
+        particle.style.setProperty('--scale', scale.toFixed(2));
+        particle.style.setProperty('--dur', `${dur.toFixed(0)}ms`);
+
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), dur + 60);
+      }
+    }
+
+    // Shared FLIP layout animation helper keyed by task data-id
+    function animateListFlip(mutateDOM, { duration = 360, easing = 'cubic-bezier(0.22, 1, 0.36, 1)', highlightId = null } = {}) {
+      const listEl = document.getElementById('task-list');
+      if (!listEl) {
+        mutateDOM();
+        return;
+      }
+
+      // 1. FIRST: Record positions before DOM mutation
+      const firstRects = new Map();
+      listEl.querySelectorAll('.task-item[data-id]').forEach(el => {
+        firstRects.set(el.getAttribute('data-id'), el.getBoundingClientRect());
+      });
+
+      // Perform DOM update
+      mutateDOM();
+
+      if (reducedMotion || firstRects.size === 0) return;
+
+      // 2. LAST & 3. INVERT
+      const movedElements = [];
+      listEl.querySelectorAll('.task-item[data-id]').forEach(el => {
+        const id = el.getAttribute('data-id');
+        const first = firstRects.get(id);
+        const last = el.getBoundingClientRect();
+        if (!first || !last) return;
+
+        const dy = first.top - last.top;
+        if (Math.abs(dy) < 0.5) return;
+
+        el.style.transition = 'none';
+        el.style.transform = `translate3d(0, ${dy}px, 0)`;
+        if (highlightId && id === String(highlightId)) {
+          el.style.zIndex = '2';
+        }
+        movedElements.push(el);
+      });
+
+      if (movedElements.length === 0) return;
+
+      // Force single reflow across all inverted elements
+      void listEl.offsetHeight;
+
+      // 4. PLAY
+      requestAnimationFrame(() => {
+        movedElements.forEach(el => {
+          el.style.transition = `transform ${duration}ms ${easing}`;
+          el.style.transform = '';
+
+          const cleanup = (event) => {
+            if (event && event.propertyName !== 'transform') return;
+            el.style.transition = '';
+            el.style.zIndex = '';
+            el.removeEventListener('transitionend', cleanup);
+          };
+          el.addEventListener('transitionend', cleanup);
+        });
+      });
+    }
+
+    function renderTasks() {
+      updateCounts();
+      const listEl = document.getElementById('task-list');
+      let visible = tasks.filter(task => {
+        if (currentFilter === 'all') return true;
+        return task.energy === currentFilter;
+      });
+
+      const openOnly = visible.filter(t => !t.done);
+      const doneOnly = visible.filter(t => t.done);
+      visible = [
+        ...(focusTopThree ? openOnly.slice(0, 3) : openOnly),
+        ...doneOnly
+      ];
+
+      if (visible.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <span>🌿</span>
+            <p>Nothing waiting in this energy window. Enjoy the calm or add a task above.</p>
+          </div>
+        `;
+        isFirstRender = false;
+        return;
+      }
+
+      listEl.innerHTML = visible.map(task => {
+        const animClass = isFirstRender
+          ? 'initial-load'
+          : (task.id === newlyAddedId ? 'task-new' : '');
+        const checkPopClass = task.id === justCheckedId ? 'just-checked' : '';
+        const celebrateRowClass = task.id === celebratedId ? 'celebrate-row' : '';
+
+        return `
+          <div class="task-item ${task.done ? 'done' : ''} ${animClass} ${celebrateRowClass}" data-id="${task.id}">
+            <button type="button" class="drag-handle" aria-label="Reorder task" title="Drag to reorder">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <circle cx="5.5" cy="3.5" r="1.25"/>
+                <circle cx="10.5" cy="3.5" r="1.25"/>
+                <circle cx="5.5" cy="8" r="1.25"/>
+                <circle cx="10.5" cy="8" r="1.25"/>
+                <circle cx="5.5" cy="12.5" r="1.25"/>
+                <circle cx="10.5" cy="12.5" r="1.25"/>
+              </svg>
+            </button>
+            <button type="button" class="task-check ${task.done ? 'checked' : ''} ${checkPopClass}" aria-label="Toggle task">
+              ${task.done ? '✓' : ''}
+            </button>
+            <span class="task-text">${escapeHtml(task.text)}</span>
+            ${task.rolled && !task.done ? '<span class="rolled-badge">🌿 Rolled gently</span>' : ''}
+            <span class="task-badge">${ENERGY_LABELS[task.energy]}</span>
+            <button type="button" class="delete-btn" aria-label="Delete task">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      isFirstRender = false;
+      newlyAddedId = null;
+      justCheckedId = null;
+      celebratedId = null;
+
+      listEl.querySelectorAll('.task-item').forEach(row => {
+        const id = Number(row.getAttribute('data-id'));
+        const checkBtn = row.querySelector('.task-check');
+
+        checkBtn.addEventListener('click', () => {
+          const target = tasks.find(t => t.id === id);
+          if (!target) return;
+
+          const wasDone = target.done;
+          target.done = !wasDone;
+
+          let shouldCelebrate = false;
+          let allCleared = false;
+
+          if (!wasDone && target.done) {
+            justCheckedId = id;
+            const remainingInEnergy = tasks.filter(t => !t.done && t.energy === target.energy).length;
+            const remainingTotal = tasks.filter(t => !t.done).length;
+            if (remainingInEnergy === 0) {
+              shouldCelebrate = true;
+              allCleared = remainingTotal === 0;
+              celebratedId = id;
             }
-        }
+          }
 
-        function saveTasks() {
-            localStorage.setItem(getStorageKey(), JSON.stringify(tasks));
-        }
+          // Reorder: move toggled task to top of completed section (if done) or bottom of open section (if unchecked)
+          const remaining = tasks.filter(t => t.id !== id);
+          const openTasks = remaining.filter(t => !t.done);
+          const doneTasks = remaining.filter(t => t.done);
 
-        function showToast(message) {
-            const toast = document.getElementById('calm-toast');
-            toast.textContent = message;
-            toast.style.display = 'block';
-            setTimeout(() => {
-                toast.style.display = 'none';
-            }, 3500);
-        }
+          tasks = target.done
+            ? [...openTasks, target, ...doneTasks]
+            : [...openTasks, target, ...doneTasks];
 
-        function updateCounts() {
-            const openTasks = tasks.filter(t => !t.done);
-            document.getElementById('count-all').textContent = openTasks.length;
-            document.getElementById('count-low').textContent = openTasks.filter(t => t.energy === 'low').length;
-            document.getElementById('count-steady').textContent = openTasks.filter(t => t.energy === 'steady').length;
-            document.getElementById('count-peak').textContent = openTasks.filter(t => t.energy === 'peak').length;
-        }
+          saveTasks();
 
-        function renderTasks() {
-            updateCounts();
-            const listEl = document.getElementById('task-list');
+          if (shouldCelebrate) {
+            triggerGentleCelebration(checkBtn, target.energy, allCleared);
+          }
 
-            let visible = tasks.filter(task => {
-                if (currentFilter === 'all') return true;
-                return task.energy === currentFilter;
-            });
-
-            if (focusTopThree) {
-                const openOnly = visible.filter(t => !t.done).slice(0, 3);
-                const doneOnly = visible.filter(t => t.done);
-                visible = [...openOnly, ...doneOnly];
-            }
-
-            if (visible.length === 0) {
-                listEl.innerHTML = `
-                    <div class="empty-state">
-                        <span>🌿</span>
-                        <p>Nothing waiting in this energy window. Enjoy the calm or add a task above.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            listEl.innerHTML = visible.map(task => `
-                <div class="task-item ${task.done ? 'done' : ''}" data-id="${task.id}">
-                    <button type="button" class="task-check ${task.done ? 'checked' : ''}" aria-label="Toggle task">
-                        ${task.done ? '✓' : ''}
-                    </button>
-                    <span class="task-text">${escapeHtml(task.text)}</span>
-                    ${task.rolled && !task.done ? '<span class="rolled-badge">🌿 Rolled gently</span>' : ''}
-                    <span class="task-badge">${ENERGY_LABELS[task.energy]}</span>
-                    <button type="button" class="delete-btn" aria-label="Delete task">✕</button>
-                </div>
-            `).join('');
-
-            listEl.querySelectorAll('.task-item').forEach(row => {
-                const id = Number(row.getAttribute('data-id'));
-
-                row.querySelector('.task-check').addEventListener('click', () => {
-                    const target = tasks.find(t => t.id === id);
-                    if (target) {
-                        target.done = !target.done;
-                        saveTasks();
-                        renderTasks();
-                    }
-                });
-
-                row.querySelector('.delete-btn').addEventListener('click', () => {
-                    tasks = tasks.filter(t => t.id !== id);
-                    saveTasks();
-                    renderTasks();
-                });
-            });
-        }
-
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
-
-        // Initialize Auth Guard & Workspace
-        (async () => {
-            currentUser = await requireAuth();
-            if (!currentUser) return;
-
-            const firstName = currentUser.user_metadata?.first_name || currentUser.email.split('@')[0];
-            document.getElementById('workspace-greeting').textContent = `Welcome back, ${firstName} 🌿`;
-            document.getElementById('user-display-name').textContent = firstName;
-            document.getElementById('user-display-email').textContent = currentUser.email;
-            document.getElementById('user-avatar').textContent = firstName.charAt(0).toUpperCase();
-
-            const today = new Date();
-            document.getElementById('today-date').textContent = today.toLocaleDateString('en-GB', {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric'
-            });
-
-            loadTasks();
+          animateListFlip(() => {
             renderTasks();
-            document.body.classList.add('ready');
-        })();
+          }, {
+            duration: 400,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            highlightId: id
+          });
+        });
 
-        // Add new task
-        document.getElementById('capture-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const input = document.getElementById('task-input');
-            const energy = document.getElementById('task-energy').value;
-            const text = input.value.trim();
-            if (!text) return;
-
-            tasks.unshift({
-                id: Date.now(),
-                text,
-                energy,
-                done: false,
-                rolled: false
-            });
-
-            input.value = '';
+        row.querySelector('.delete-btn').addEventListener('click', () => {
+          row.classList.add('task-removing');
+          setTimeout(() => {
+            tasks = tasks.filter(t => t.id !== id);
             saveTasks();
-            renderTasks();
+            animateListFlip(() => renderTasks(), { duration: 280 });
+          }, 240);
         });
+      });
+    }
 
-        // Energy filter buttons
-        document.querySelectorAll('.energy-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.energy-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentFilter = btn.getAttribute('data-filter');
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
 
-                if (currentFilter !== 'all') {
-                    document.getElementById('task-energy').value = currentFilter;
-                }
-                renderTasks();
-            });
-        });
+    // Reorder underlying tasks array to match DOM order after drag-and-drop
+    function syncTaskOrderFromDOM(orderedVisibleIds) {
+      const visibleSet = new Set(orderedVisibleIds);
+      const idToTask = new Map(tasks.map(t => [t.id, t]));
+      let visibleIndex = 0;
 
-        // Calm Focus Queue toggle
-        document.getElementById('focus-mode-toggle').addEventListener('change', (e) => {
-            focusTopThree = e.target.checked;
-            renderTasks();
-        });
+      const updated = tasks.map(task => {
+        if (visibleSet.has(task.id)) {
+          const nextId = orderedVisibleIds[visibleIndex++];
+          return idToTask.get(nextId);
+        }
+        return task;
+      });
 
-        // Gentle Wind-Down rollover (zero red overdue badges)
-        document.getElementById('wind-down-btn').addEventListener('click', () => {
-            const openCount = tasks.filter(t => !t.done).length;
-            tasks = tasks.filter(t => !t.done).map(t => ({ ...t, rolled: true }));
-            saveTasks();
-            renderTasks();
+      // Keep open tasks above completed tasks
+      tasks = sortTasksByCompletion(updated);
+      saveTasks();
+    }
 
-            if (openCount > 0) {
-                showToast(`🕊️ Completed tasks cleared. ${openCount} open task${openCount === 1 ? '' : 's'} rolled forward gently—zero guilt.`);
-            } else {
-                showToast('🌿 All clear! Enjoy your rest.');
-            }
-        });
+    // Initialize Auth Guard & Workspace
+    (async () => {
+      currentUser = await requireAuth();
+      if (!currentUser) return;
 
-        // Log out
-        document.getElementById('logout-btn').addEventListener('click', () => {
-            signOutUser();
-        });
-    </script>
-    <script>
-    (() => {
-        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-        const list = document.getElementById('task-list');
-        if (reduced || !finePointer || !list) return;
+      const firstName = currentUser.user_metadata?.first_name || currentUser.email.split('@')[0];
+      document.getElementById('workspace-greeting').textContent = `Welcome back, ${firstName} 🌿`;
+      document.getElementById('user-display-name').textContent = firstName;
+      document.getElementById('user-display-email').textContent = currentUser.email;
+      document.getElementById('user-avatar').textContent = firstName.charAt(0).toUpperCase();
 
-        const reset = (item) => {
-            item.style.setProperty('--tilt-x', '0deg');
-            item.style.setProperty('--tilt-y', '0deg');
-            item.style.setProperty('--tilt-scale', '1');
-        };
+      const today = new Date();
+      document.getElementById('today-date').textContent = today.toLocaleDateString('en-GB', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
 
-        list.addEventListener('pointermove', (event) => {
-            const target = event.target;
-            if (!target || typeof target.closest !== 'function') return;
-            const item = target.closest('.task-item');
-            if (!item) return;
-
-            list.querySelectorAll('.task-item').forEach((other) => {
-                if (other !== item) reset(other);
-            });
-
-            const rect = item.getBoundingClientRect();
-            if (!rect.width || !rect.height) return;
-            const x = (event.clientX - rect.left) / rect.width - 0.5;
-            const y = (event.clientY - rect.top) / rect.height - 0.5;
-            item.style.setProperty('--tilt-x', `${(-y * 5).toFixed(2)}deg`);
-            item.style.setProperty('--tilt-y', `${(x * 6).toFixed(2)}deg`);
-            item.style.setProperty('--tilt-scale', '1.01');
-        });
-
-        list.addEventListener('pointerleave', () => {
-            list.querySelectorAll('.task-item').forEach(reset);
-        });
+      loadTasks();
+      renderTasks();
+      document.body.classList.add('ready');
     })();
-    </script>
+
+    // Add new task
+    document.getElementById('capture-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('task-input');
+      const energy = document.getElementById('task-energy').value;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const newId = Date.now();
+      newlyAddedId = newId;
+      tasks.unshift({ id: newId, text, energy, done: false, rolled: false });
+      input.value = '';
+      saveTasks();
+      animateListFlip(() => renderTasks(), { duration: 300 });
+    });
+
+    // Energy filter buttons
+    document.querySelectorAll('.energy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.energy-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        if (currentFilter !== 'all') {
+          document.getElementById('task-energy').value = currentFilter;
+        }
+        renderTasks();
+      });
+    });
+
+    // Calm Focus Queue toggle
+    document.getElementById('focus-mode-toggle').addEventListener('change', (e) => {
+      focusTopThree = e.target.checked;
+      animateListFlip(() => renderTasks(), { duration: 320 });
+    });
+
+    // Gentle Wind-Down rollover (zero red overdue badges)
+    document.getElementById('wind-down-btn').addEventListener('click', () => {
+      const openCount = tasks.filter(t => !t.done).length;
+      tasks = tasks.filter(t => !t.done).map(t => ({ ...t, rolled: true }));
+      saveTasks();
+      renderTasks();
+      if (openCount > 0) {
+        showToast(`🕊️ Completed tasks cleared. ${openCount} open task${openCount === 1 ? '' : 's'} rolled forward gently—zero guilt.`);
+      } else {
+        showToast('🌿 All clear! Enjoy your rest.');
+      }
+    });
+
+    // Log out
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      signOutUser();
+    });
+
+    // FLIP Drag-and-Drop Reordering
+    (() => {
+      const list = document.getElementById('task-list');
+      if (!list) return;
+
+      let activeItem = null;
+      let clone = null;
+      let offsetY = 0;
+      let pointerId = null;
+
+      list.addEventListener('pointerdown', (e) => {
+        const handle = e.target.closest('.drag-handle');
+        if (!handle || (e.button !== 0 && e.pointerType === 'mouse')) return;
+
+        const item = handle.closest('.task-item');
+        if (!item) return;
+
+        e.preventDefault();
+        isDraggingTask = true;
+        activeItem = item;
+        pointerId = e.pointerId;
+        handle.setPointerCapture(pointerId);
+
+        // Clear any leftover entrance animation or hover tilt
+        list.querySelectorAll('.task-item').forEach(el => {
+          el.classList.remove('initial-load', 'task-new', 'celebrate-row');
+          el.style.setProperty('--tilt-x', '0deg');
+          el.style.setProperty('--tilt-y', '0deg');
+          el.style.setProperty('--tilt-lift', '0px');
+          el.style.setProperty('--tilt-scale', '1');
+        });
+
+        const rect = item.getBoundingClientRect();
+        offsetY = e.clientY - rect.top;
+
+        // Create floating clone
+        clone = item.cloneNode(true);
+        clone.classList.add('task-drag-clone');
+        clone.style.width = `${rect.width}px`;
+        clone.style.height = `${rect.height}px`;
+        clone.style.left = `${rect.left}px`;
+        clone.style.top = `${rect.top}px`;
+        document.body.appendChild(clone);
+
+        // Turn original item into dashed placeholder
+        item.classList.add('drag-placeholder');
+        list.classList.add('is-dragging');
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!activeItem || !clone || e.pointerId !== pointerId) return;
+
+        const currentTop = e.clientY - offsetY;
+        clone.style.top = `${currentTop}px`;
+
+        const siblings = Array.from(list.querySelectorAll('.task-item:not(.drag-placeholder)'));
+        let targetEl = null;
+        let insertBefore = false;
+
+        for (const sibling of siblings) {
+          const box = sibling.getBoundingClientRect();
+          const midY = box.top + box.height / 2;
+          if (e.clientY < midY) {
+            targetEl = sibling;
+            insertBefore = true;
+            break;
+          }
+        }
+
+        if (insertBefore && targetEl && activeItem.nextElementSibling !== targetEl) {
+          animateListFlip(() => list.insertBefore(activeItem, targetEl), { duration: 260 });
+        } else if (!insertBefore && list.lastElementChild !== activeItem) {
+          animateListFlip(() => list.appendChild(activeItem), { duration: 260 });
+        }
+      });
+
+      function endDrag(e) {
+        if (!activeItem || (e && e.pointerId !== undefined && e.pointerId !== pointerId)) return;
+
+        const item = activeItem;
+        const floatingClone = clone;
+        activeItem = null;
+        clone = null;
+        pointerId = null;
+
+        const newOrderIds = Array.from(list.querySelectorAll('.task-item')).map(el => Number(el.getAttribute('data-id')));
+        syncTaskOrderFromDOM(newOrderIds);
+
+        // Snap DOM cleanly if an open task was dropped below a completed task
+        animateListFlip(() => renderTasks(), { duration: 260 });
+
+        const targetEl = list.querySelector(`.task-item[data-id="${item.getAttribute('data-id')}"]`) || item;
+        const targetRect = targetEl.getBoundingClientRect();
+
+        if (floatingClone && !reducedMotion) {
+          floatingClone.style.transition = 'top 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease';
+          floatingClone.style.top = `${targetRect.top}px`;
+          floatingClone.style.transform = 'scale(1)';
+          floatingClone.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.04)';
+
+          setTimeout(() => {
+            floatingClone.remove();
+            targetEl.classList.remove('drag-placeholder');
+            list.classList.remove('is-dragging');
+            isDraggingTask = false;
+          }, 220);
+        } else {
+          if (floatingClone) floatingClone.remove();
+          targetEl.classList.remove('drag-placeholder');
+          list.classList.remove('is-dragging');
+          isDraggingTask = false;
+        }
+      }
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      const list = document.getElementById('task-list');
+      if (reducedMotion || !finePointer || !list) return;
+
+      const reset = (item) => {
+        item.style.setProperty('--tilt-x', '0deg');
+        item.style.setProperty('--tilt-y', '0deg');
+        item.style.setProperty('--tilt-scale', '1');
+      };
+
+      list.addEventListener('pointermove', (event) => {
+        if (typeof isDraggingTask !== 'undefined' && isDraggingTask) return;
+        const target = event.target;
+        if (!target || typeof target.closest !== 'function') return;
+        const item = target.closest('.task-item');
+        if (!item) return;
+
+        list.querySelectorAll('.task-item').forEach((other) => {
+          if (other !== item) reset(other);
+        });
+
+        const rect = item.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+        item.style.setProperty('--tilt-x', `${(-y * 5).toFixed(2)}deg`);
+        item.style.setProperty('--tilt-y', `${(x * 6).toFixed(2)}deg`);
+        item.style.setProperty('--tilt-scale', '1.01');
+      });
+
+      list.addEventListener('pointerleave', () => {
+        list.querySelectorAll('.task-item').forEach(reset);
+      });
+    })();
+  </script>
 </body>
 </html>
