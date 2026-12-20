@@ -6,145 +6,464 @@
   <title>Workspace — Epact</title>
   <link rel="stylesheet" href="./welcome.css" />
   <style>
-    /* Minimal interactive extensions on top of welcome.css */
-    .workspace-wrap {
-      padding: 3rem 0 5rem;
-    }
-
-    .workspace-intro {
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto 2.5rem;
-    }
-
-    .workspace-intro h1 {
-      font-size: clamp(2rem, 4.5vw, 2.75rem);
-      margin-bottom: 0.5rem;
-    }
-
-    .workspace-intro .subtitle {
-      margin: 0 auto;
-    }
-
-    .workspace-window {
-      margin: 0 auto;
-    }
-
-    .window-bar {
-      justify-content: space-between;
-    }
-
-    .window-bar-left {
+    /* Notion-style workspace layout built on welcome.css variables */
+    body {
+      min-height: 100vh;
       display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .calm-bar-btn {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text-main);
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      overflow-x: hidden;
     }
 
-    .calm-bar-btn.active {
+    /* Left Notion Sidebar */
+    .notion-sidebar {
+      width: 240px;
+      background: var(--subtle-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.75rem 0.6rem;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      user-select: none;
+    }
+
+    .workspace-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.45rem 0.55rem;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.12s ease;
+    }
+
+    .workspace-switcher:hover {
+      background: var(--hover-bg);
+    }
+
+    .switcher-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .ws-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--btn-bg);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ws-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ws-badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--hover-bg);
+      border: 1px solid var(--border);
+      padding: 0.05rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    .sidebar-section {
+      margin-top: 1.15rem;
+    }
+
+    .sidebar-heading {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0.25rem 0.55rem;
+      letter-spacing: 0.02em;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 0.2rem;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.42rem 0.55rem;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .sidebar-item:hover {
+      background: var(--hover-bg);
+      color: var(--text-main);
+    }
+
+    .sidebar-item.active {
+      background: var(--hover-bg);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .sidebar-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .sidebar-count {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Calm Focus Notion Toggle */
+    .calm-sidebar-box {
+      margin-top: 1.15rem;
+      padding: 0.65rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .calm-sidebar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .notion-switch {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      padding: 0.12rem 0.42rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--subtle-bg);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .notion-switch.active {
       background: var(--btn-bg);
       border-color: var(--btn-bg);
       color: #FFFFFF;
     }
 
-    .toolbar {
+    .calm-sidebar-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .sidebar-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 0.55rem;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      padding-bottom: 1.1rem;
-      border-bottom: 1px solid var(--border);
+      gap: 2px;
     }
 
-    .toolbar .pill-row {
-      flex-wrap: wrap;
-    }
-
-    .toolbar .mini-pill {
-      background: var(--bg);
-      cursor: pointer;
-      font-family: inherit;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .toolbar .mini-pill:hover:not(.active) {
-      background: var(--hover-bg);
-    }
-
-    .add-row {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .add-row input {
+    /* Right Notion Document Area */
+    .notion-main {
       flex: 1;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.65rem 0.85rem;
-      font-size: 0.95rem;
-      font-family: inherit;
-      color: var(--text-main);
-      background: var(--subtle-bg);
-      outline: none;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
-    .add-row input:focus,
-    .add-row select:focus {
-      border-color: var(--text-main);
-      background: var(--bg);
-    }
-
-    .add-row select {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.65rem 0.75rem;
-      font-size: 0.9rem;
-      font-family: inherit;
-      color: var(--text-main);
-      background: var(--subtle-bg);
-      outline: none;
-      cursor: pointer;
-    }
-
-    .add-row .primary-btn {
-      padding: 0.65rem 1.2rem;
-      font-size: 0.92rem;
-    }
-
-    .calm-strip {
-      display: none;
-      justify-content: space-between;
+    /* Top Breadcrumb Bar */
+    .notion-topbar {
+      height: 46px;
+      padding: 0 1.25rem;
+      display: flex;
       align-items: center;
-      padding: 0.65rem 0.9rem;
-      border-radius: 8px;
-      background: var(--subtle-bg);
-      border: 1px solid var(--border);
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
       font-size: 0.85rem;
       color: var(--text-muted);
     }
 
-    .calm-strip.visible {
-      display: flex;
+    .breadcrumbs a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.2rem 0.4rem;
+      border-radius: 5px;
     }
 
-    .task-list-body {
+    .breadcrumbs a:hover {
+      background: var(--hover-bg);
+      color: var(--text-main);
+    }
+
+    .breadcrumb-current {
+      color: var(--text-main);
+      font-weight: 500;
+      padding: 0.2rem 0.4rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .topbar-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.3rem 0.6rem;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.12s ease;
+    }
+
+    .topbar-btn:hover {
+      background: var(--hover-bg);
+    }
+
+    /* Document Canvas */
+    .notion-page {
+      max-width: 740px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 6rem;
+    }
+
+    .page-icon {
+      font-size: 3.1rem;
+      line-height: 1;
+      margin-bottom: 0.85rem;
+    }
+
+    .page-title {
+      font-size: clamp(2rem, 4vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Notion Page Properties Table */
+    .page-props {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.45rem;
+      padding-bottom: 1.35rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
     }
 
-    .checkbox-btn {
+    .prop-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.2rem 0;
+    }
+
+    .prop-key {
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .prop-val {
+      color: var(--text-main);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Notion Callout Block */
+    .notion-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      background: var(--subtle-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 1.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .notion-callout.hidden {
+      display: none;
+    }
+
+    /* Database View Header & Tabs */
+    .db-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .db-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .db-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.5rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin-bottom: -1px;
+      transition: color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .db-tab:hover {
+      color: var(--text-main);
+    }
+
+    .db-tab.active {
+      color: var(--text-main);
+      font-weight: 600;
+      border-bottom-color: var(--text-main);
+    }
+
+    /* Inline Quick-Add Block */
+    .notion-add-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.5rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--subtle-bg);
+      margin-bottom: 0.85rem;
+    }
+
+    .notion-add-bar:focus-within {
+      background: var(--bg);
+      border-color: var(--text-main);
+    }
+
+    .notion-add-bar input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      padding: 0.35rem 0.45rem;
+      outline: none;
+    }
+
+    .notion-add-bar select {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 5px;
+      padding: 0.32rem 0.55rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .notion-new-btn {
+      background: var(--btn-bg);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 5px;
+      padding: 0.36rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .notion-new-btn:hover {
+      background: var(--btn-hover);
+    }
+
+    /* Notion Database Rows */
+    .notion-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notion-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.58rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      border-radius: 4px;
+      transition: background 0.12s ease;
+    }
+
+    .notion-row:hover {
+      background: var(--hover-bg);
+    }
+
+    .notion-check-btn {
       background: transparent;
       border: none;
       padding: 0;
@@ -153,199 +472,231 @@
       align-items: center;
     }
 
-    .delete-row-btn {
+    .notion-row .checkbox {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+    }
+
+    .notion-row-title {
+      flex: 1;
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .notion-row.completed .notion-row-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .notion-tag {
+      font-size: 0.78rem;
+      padding: 0.16rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 500;
+      background: var(--hover-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .notion-row:hover .notion-tag {
+      background: var(--bg);
+    }
+
+    .notion-del {
       background: transparent;
       border: none;
       color: var(--text-muted);
-      font-size: 0.85rem;
-      padding: 0.2rem 0.45rem;
-      border-radius: 5px;
+      font-size: 0.82rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
       cursor: pointer;
-      opacity: 0.5;
-      transition: opacity 0.15s ease, background 0.15s ease;
+      opacity: 0;
+      transition: opacity 0.12s ease, background 0.12s ease;
     }
 
-    .mock-row:hover .delete-row-btn {
+    .notion-row:hover .notion-del {
       opacity: 1;
     }
 
-    .delete-row-btn:hover {
-      background: var(--hover-bg);
+    .notion-del:hover {
+      background: var(--border);
       color: var(--text-main);
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 2.5rem 1rem;
+    .notion-empty {
+      padding: 2rem 0.5rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      font-size: 0.92rem;
     }
 
-    .empty-state.hidden {
+    .notion-empty.hidden {
       display: none;
     }
 
-    .user-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--subtle-bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.35rem 0.7rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-
-    .user-pill:hover {
-      background: var(--hover-bg);
-    }
-
-    .user-dot {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--btn-bg);
-      color: #FFFFFF;
-      font-size: 0.72rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    @media (max-width: 640px) {
-      .add-row {
+    @media (max-width: 768px) {
+      body {
         flex-direction: column;
       }
-      .header-inner {
-        padding: 1rem;
+      .notion-sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .notion-page {
+        padding: 1.75rem 1.25rem 4rem;
+      }
+      .prop-row {
+        grid-template-columns: 115px 1fr;
+      }
+      .notion-del {
+        opacity: 0.7;
       }
     }
   </style>
 </head>
-<body data-cinematic="minimal" class="cinematic-ready">
+<body>
 
-  <!-- Sticky Top Navigation (exact welcome.html structure) -->
-  <header>
-    <div class="header-inner">
-      <a href="./index.html" class="logo">🌿 Epact</a>
-      <nav>
-        <button id="profile-btn" type="button" class="user-pill" title="Click to set your name">
-          <span id="user-avatar" class="user-dot">A</span>
-          <span id="user-label">Workspace</span>
-        </button>
-        <span class="divider"></span>
-        <a href="./index.html" class="nav-link">Home</a>
-        <button id="logout-btn" type="button" class="nav-btn">Log out</button>
-      </nav>
-    </div>
-  </header>
+  <!-- Notion Left Sidebar -->
+  <aside class="notion-sidebar">
+    <div>
+      <button id="profile-btn" type="button" class="workspace-switcher" title="Click to rename workspace">
+        <span class="switcher-left">
+          <span id="user-avatar" class="ws-icon">A</span>
+          <span id="user-label" class="ws-name">Epact Workspace</span>
+        </span>
+        <span class="ws-badge">v1</span>
+      </button>
 
-  <!-- Main Single-Column Container (exact welcome.html structure) -->
-  <main>
-    <section class="workspace-wrap">
-      <div class="workspace-intro reveal visible">
-        <span class="eyebrow">🌿 Epact v1</span>
-        <h1>Welcome back 🌿</h1>
-        <p class="subtitle">🕊 Gentle Wind-Down — match your tasks to your battery today.</p>
-      </div>
-
-      <!-- App Window Mockup turned into live workspace -->
-      <div class="app-mockup workspace-window reveal visible">
-        <div class="window-bar">
-          <div class="window-bar-left">
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="window-title">Your battery today</span>
-          </div>
-          <button
-            id="calm-toggle"
-            type="button"
-            class="calm-bar-btn"
-            aria-pressed="false"
-            title="Hide extra tasks and show only 3 realistic items at a time"
-          >
-            🎯 Calm Focus [-]
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Your battery today</div>
+        <nav class="sidebar-nav" aria-label="Energy views">
+          <button type="button" data-filter="all" class="sidebar-item active">
+            <span class="sidebar-item-left"><span>🫧</span> All tasks</span>
+            <span id="count-all" class="sidebar-count">0</span>
           </button>
-        </div>
-
-        <div class="window-body">
-          <!-- Filter Pills & Add Form -->
-          <div class="toolbar">
-            <div class="pill-row" role="tablist" aria-label="Energy filters">
-              <button type="button" data-filter="all" class="mini-pill active">
-                🫧 All tasks (<span id="count-all">0</span>)
-              </button>
-              <button type="button" data-filter="low" class="mini-pill">
-                🪫 Low battery (<span id="count-low">0</span>)
-              </button>
-              <button type="button" data-filter="steady" class="mini-pill">
-                ⚡ Steady flow (<span id="count-steady">0</span>)
-              </button>
-              <button type="button" data-filter="deep" class="mini-pill">
-                🚀 Deep focus (<span id="count-deep">0</span>)
-              </button>
-            </div>
-
-            <form id="task-form" class="add-row">
-              <input
-                id="task-input"
-                type="text"
-                required
-                placeholder="What feels realistic right now?"
-                autocomplete="off"
-              />
-              <select id="energy-select" aria-label="Energy level">
-                <option value="low">🪫 Low battery</option>
-                <option value="steady" selected>⚡ Steady flow</option>
-                <option value="deep">🚀 Deep focus</option>
-              </select>
-              <button type="submit" class="primary-btn">Add</button>
-            </form>
-          </div>
-
-          <!-- Calm Focus Notice -->
-          <div id="calm-strip" class="calm-strip">
-            <span>🎯 Calm Focus — hiding extra tasks so only 3 realistic items show at a time.</span>
-            <strong id="hidden-count"></strong>
-          </div>
-
-          <!-- Live Task Rows -->
-          <div id="task-list" class="task-list-body"></div>
-
-          <div id="empty-state" class="empty-state">
-            🕊 Nothing queued yet. Add a task above and tag it with your current energy.
-          </div>
-        </div>
+          <button type="button" data-filter="low" class="sidebar-item">
+            <span class="sidebar-item-left"><span>🪫</span> Low battery</span>
+            <span id="count-low" class="sidebar-count">0</span>
+          </button>
+          <button type="button" data-filter="steady" class="sidebar-item">
+            <span class="sidebar-item-left"><span>⚡</span> Steady flow</span>
+            <span id="count-steady" class="sidebar-count">0</span>
+          </button>
+          <button type="button" data-filter="deep" class="sidebar-item">
+            <span class="sidebar-item-left"><span>🚀</span> Deep focus</span>
+            <span id="count-deep" class="sidebar-count">0</span>
+          </button>
+        </nav>
       </div>
-    </section>
-  </main>
 
-  <!-- Minimal Footer matching welcome.html -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a href="./index.html" class="logo">🌿 Epact</a>
-        <p>Energy-aware task planning built for calm, realistic days.</p>
-        <span class="copyright">Epact v1</span>
-      </div>
-      <div class="footer-links">
-        <div class="footer-col">
-          <h5>Workspace</h5>
-          <a href="./index.html">Home</a>
-          <a href="./app.html">App</a>
+      <div class="calm-sidebar-box">
+        <div class="calm-sidebar-top">
+          <span>🎯 Calm Focus (Top 3)</span>
+          <button id="calm-toggle" type="button" aria-pressed="false" class="notion-switch">[-]</button>
         </div>
+        <p class="calm-sidebar-desc">
+          Hide extra tasks and show only 3 realistic items at a time.
+        </p>
       </div>
     </div>
-  </footer>
+
+    <div class="sidebar-bottom">
+      <a href="./index.html" class="sidebar-item">
+        <span class="sidebar-item-left"><span>←</span> Home</span>
+      </a>
+      <button id="logout-btn" type="button" class="sidebar-item">
+        <span class="sidebar-item-left"><span>↪</span> Log out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Right Notion Page Canvas -->
+  <div class="notion-main">
+    <header class="notion-topbar">
+      <div class="breadcrumbs">
+        <a href="./index.html">🌿 Epact</a>
+        <span>/</span>
+        <span class="breadcrumb-current">Welcome back</span>
+      </div>
+      <div class="topbar-actions">
+        <a href="./index.html" class="topbar-btn">Home</a>
+        <button id="top-logout-btn" type="button" class="topbar-btn">Log out</button>
+      </div>
+    </header>
+
+    <main class="notion-page">
+      <div class="page-icon">🌿</div>
+      <h1 class="page-title">Welcome back</h1>
+
+      <!-- Notion Page Properties -->
+      <div class="page-props">
+        <div class="prop-row">
+          <div class="prop-key"><span>🕊</span> Mode</div>
+          <div class="prop-val">Gentle Wind-Down</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key"><span>🔋</span> View</div>
+          <div class="prop-val" id="current-view-label">🫧 All tasks</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key"><span>🎯</span> Calm Focus</div>
+          <div class="prop-val" id="calm-prop-label">Off (showing all items)</div>
+        </div>
+      </div>
+
+      <!-- Calm Focus Callout -->
+      <div id="calm-callout" class="notion-callout hidden">
+        <span>🎯</span>
+        <div>
+          <strong>Calm Focus is active.</strong> Extra tasks are tucked away so you only see 3 realistic items at a time (<span id="hidden-count">0 hidden</span>).
+        </div>
+      </div>
+
+      <!-- Inline Database Tabs -->
+      <div class="db-header">
+        <div class="db-tabs" role="tablist">
+          <button type="button" data-filter="all" class="db-tab active">🫧 All</button>
+          <button type="button" data-filter="low" class="db-tab">🪫 Low battery</button>
+          <button type="button" data-filter="steady" class="db-tab">⚡ Steady flow</button>
+          <button type="button" data-filter="deep" class="db-tab">🚀 Deep focus</button>
+        </div>
+      </div>
+
+      <!-- Inline Quick-Add Row -->
+      <form id="task-form" class="notion-add-bar">
+        <input
+          id="task-input"
+          type="text"
+          required
+          placeholder="Type a task and press Enter..."
+          autocomplete="off"
+        />
+        <select id="energy-select" aria-label="Energy level">
+          <option value="low">🪫 Low battery</option>
+          <option value="steady" selected>⚡ Steady flow</option>
+          <option value="deep">🚀 Deep focus</option>
+        </select>
+        <button type="submit" class="notion-new-btn">Add</button>
+      </form>
+
+      <!-- Notion Task List -->
+      <div id="task-list" class="notion-list"></div>
+
+      <div id="empty-state" class="notion-empty">
+        🕊 No tasks in this view yet. Add one above to get started.
+      </div>
+    </main>
+  </div>
 
   <script>
     (function () {
       var ENERGY_META = {
+        all: '🫧 All tasks',
         low: '🪫 Low battery',
         steady: '⚡ Steady flow',
         deep: '🚀 Deep focus'
@@ -361,9 +712,9 @@
         tasks = [];
       }
 
-      var userName = 'Workspace';
+      var userName = 'Epact Workspace';
       try {
-        userName = localStorage.getItem(USER_KEY) || 'Workspace';
+        userName = localStorage.getItem(USER_KEY) || 'Epact Workspace';
       } catch (e) {}
 
       var currentFilter = 'all';
@@ -375,8 +726,10 @@
       var taskList = document.getElementById('task-list');
       var emptyState = document.getElementById('empty-state');
       var calmToggle = document.getElementById('calm-toggle');
-      var calmStrip = document.getElementById('calm-strip');
+      var calmCallout = document.getElementById('calm-callout');
       var hiddenCount = document.getElementById('hidden-count');
+      var currentViewLabel = document.getElementById('current-view-label');
+      var calmPropLabel = document.getElementById('calm-prop-label');
       var userAvatar = document.getElementById('user-avatar');
       var userLabel = document.getElementById('user-label');
 
@@ -401,6 +754,7 @@
 
       function render() {
         updateCounts();
+        currentViewLabel.textContent = ENERGY_META[currentFilter] || ENERGY_META.all;
 
         var filtered = tasks.filter(function (task) {
           return currentFilter === 'all' || task.energy === currentFilter;
@@ -417,10 +771,12 @@
         }
 
         if (calmFocus) {
-          calmStrip.classList.add('visible');
-          hiddenCount.textContent = hiddenExtra > 0 ? hiddenExtra + ' hidden' : 'Top 3 active';
+          calmCallout.classList.remove('hidden');
+          hiddenCount.textContent = hiddenExtra > 0 ? hiddenExtra + ' tucked away' : 'all visible';
+          calmPropLabel.textContent = 'On (Top 3)';
         } else {
-          calmStrip.classList.remove('visible');
+          calmCallout.classList.add('hidden');
+          calmPropLabel.textContent = 'Off (showing all items)';
         }
 
         taskList.innerHTML = '';
@@ -432,12 +788,12 @@
 
         filtered.forEach(function (task, idx) {
           var row = document.createElement('div');
-          row.className = 'mock-row motion-filter-in' + (task.completed ? ' muted-row' : '');
-          row.style.setProperty('--filter-delay', (idx * 35) + 'ms');
+          row.className = 'notion-row motion-filter-in' + (task.completed ? ' completed' : '');
+          row.style.setProperty('--filter-delay', (idx * 30) + 'ms');
 
           var checkBtn = document.createElement('button');
           checkBtn.type = 'button';
-          checkBtn.className = 'checkbox-btn';
+          checkBtn.className = 'notion-check-btn';
           checkBtn.setAttribute('data-toggle', task.id);
           checkBtn.setAttribute('aria-label', task.completed ? 'Mark incomplete' : 'Mark complete');
 
@@ -446,27 +802,35 @@
           box.textContent = task.completed ? '✓' : '';
           checkBtn.appendChild(box);
 
-          var nameSpan = document.createElement('span');
-          nameSpan.className = 'task-name';
-          nameSpan.textContent = task.text;
+          var titleSpan = document.createElement('span');
+          titleSpan.className = 'notion-row-title';
+          titleSpan.textContent = task.text;
 
           var tagSpan = document.createElement('span');
-          tagSpan.className = 'tag';
+          tagSpan.className = 'notion-tag';
           tagSpan.textContent = ENERGY_META[task.energy] || ENERGY_META.steady;
 
           var delBtn = document.createElement('button');
           delBtn.type = 'button';
-          delBtn.className = 'delete-row-btn';
+          delBtn.className = 'notion-del';
           delBtn.setAttribute('data-delete', task.id);
           delBtn.setAttribute('aria-label', 'Delete task');
           delBtn.textContent = '✕';
 
           row.appendChild(checkBtn);
-          row.appendChild(nameSpan);
+          row.appendChild(titleSpan);
           row.appendChild(tagSpan);
           row.appendChild(delBtn);
           taskList.appendChild(row);
         });
+      }
+
+      function setFilter(nextFilter) {
+        currentFilter = nextFilter;
+        document.querySelectorAll('[data-filter]').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-filter') === currentFilter);
+        });
+        render();
       }
 
       taskForm.addEventListener('submit', function (e) {
@@ -510,19 +874,15 @@
         }
       });
 
-      var filterBtns = document.querySelectorAll('[data-filter]');
-      filterBtns.forEach(function (btn) {
+      document.querySelectorAll('[data-filter]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          currentFilter = btn.getAttribute('data-filter');
-          filterBtns.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          render();
+          setFilter(btn.getAttribute('data-filter'));
         });
       });
 
       calmToggle.addEventListener('click', function () {
         calmFocus = !calmFocus;
-        calmToggle.textContent = calmFocus ? '🎯 Calm Focus [+]' : '🎯 Calm Focus [-]';
+        calmToggle.textContent = calmFocus ? '[+]' : '[-]';
         calmToggle.setAttribute('aria-pressed', String(calmFocus));
         calmToggle.classList.toggle('active', calmFocus);
         render();
@@ -537,9 +897,12 @@
         }
       });
 
-      document.getElementById('logout-btn').addEventListener('click', function () {
+      function goHome() {
         window.location.href = './index.html';
-      });
+      }
+
+      document.getElementById('logout-btn').addEventListener('click', goHome);
+      document.getElementById('top-logout-btn').addEventListener('click', goHome);
 
       renderProfile();
       render();
