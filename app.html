@@ -4,93 +4,109 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Workspace — Epact</title>
+  <link rel="stylesheet" href="./welcome.css" />
   <style>
-    :root {
-      --bg: #fafaf9;
-      --surface: #ffffff;
-      --surface-muted: #f5f5f4;
-      --border: #e7e5e4;
-      --border-strong: #d6d3d1;
-      --text: #1c1917;
-      --text-muted: #57534e;
-      --text-subtle: #a8a29e;
-      --emerald: #047857;
-      --emerald-hover: #065f46;
-      --emerald-soft: #ecfdf5;
-      --emerald-text: #064e3b;
-      --amber-bg: #fffbeb;
-      --amber-text: #92400e;
-      --amber-border: #fde68a;
-      --sky-bg: #f0f9ff;
-      --sky-text: #075985;
-      --sky-border: #bae6fd;
-      --violet-bg: #f5f3ff;
-      --violet-text: #5b21b6;
-      --violet-border: #ddd6fe;
-      --danger: #e11d48;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    /* Workspace-specific extensions using welcome.css variables */
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
       min-height: 100vh;
       display: flex;
-      line-height: 1.5;
+      flex-direction: column;
+    }
+
+    .app-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .version-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      background: var(--hover-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--subtle-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .user-chip:hover {
+      background: var(--hover-bg);
+    }
+
+    .user-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--btn-bg);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .workspace-shell {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      flex: 1;
     }
 
     /* Sidebar */
     .sidebar {
-      width: 280px;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      padding: 24px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      flex-shrink: 0;
+      gap: 1.5rem;
+      position: sticky;
+      top: 5rem;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--emerald-text);
-      margin-bottom: 32px;
+    .sidebar-block {
+      background: var(--subtle-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
     }
 
-    .version-pill {
-      font-size: 0.72rem;
+    .sidebar-title {
+      font-size: 0.78rem;
       font-weight: 600;
-      background: #d1fae5;
-      color: var(--emerald-text);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .section-label {
-      font-size: 0.72rem;
-      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-subtle);
-      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
     }
 
-    .filter-nav {
+    .filter-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      margin-bottom: 28px;
+      gap: 0.3rem;
     }
 
     .filter-btn {
@@ -98,390 +114,257 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 12px;
-      border: none;
-      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
       font-size: 0.9rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .filter-btn:hover {
-      background: var(--surface-muted);
+      background: var(--hover-bg);
+      color: var(--text-main);
     }
 
     .filter-btn.active {
-      background: var(--emerald-soft);
-      color: var(--emerald-text);
+      background: var(--bg);
+      border-color: var(--border);
+      color: var(--text-main);
       font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
     }
 
-    .filter-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .count-pill {
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: var(--surface-muted);
+    .count-badge {
+      font-size: 0.78rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 5px;
+      background: var(--hover-bg);
       color: var(--text-muted);
-      padding: 2px 8px;
-      border-radius: 999px;
+      font-weight: 600;
     }
 
-    .filter-btn.active .count-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--emerald-text);
+    .filter-btn.active .count-badge {
+      background: var(--btn-bg);
+      color: #FFFFFF;
     }
 
     /* Calm Focus Card */
-    .calm-card {
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
     .calm-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
-      font-size: 0.88rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.9rem;
       font-weight: 600;
+      color: var(--text-main);
     }
 
     .calm-toggle {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.78rem;
-      padding: 2px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
+      padding: 0.15rem 0.5rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-main);
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .calm-toggle.active {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: #ffffff;
+      background: var(--btn-bg);
+      border-color: var(--btn-bg);
+      color: #FFFFFF;
     }
 
-    .calm-desc {
-      font-size: 0.78rem;
+    .calm-copy {
+      font-size: 0.83rem;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    /* Sidebar Footer */
-    .sidebar-footer {
-      padding-top: 20px;
-      margin-top: 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .profile-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      font-weight: 500;
+    /* Main Workspace Column */
+    .workspace-main {
       min-width: 0;
     }
 
-    .avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--emerald);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-      flex-shrink: 0;
+    .workspace-top {
+      margin-bottom: 1.75rem;
     }
 
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.78rem;
-      font-weight: 500;
+    .workspace-top h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 0.35rem;
     }
 
-    .footer-links a,
-    .footer-links button {
+    .wind-down-note {
+      font-size: 0.95rem;
       color: var(--text-muted);
-      text-decoration: none;
-      background: none;
-      border: none;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .footer-links a:hover {
-      color: var(--text);
-    }
-
-    .footer-links button:hover {
-      color: var(--danger);
-    }
-
-    /* Main Content */
-    .main {
-      flex: 1;
-      max-width: 760px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 44px 32px;
-    }
-
-    .header {
-      margin-bottom: 28px;
-    }
-
-    .header h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      font-size: 0.9rem;
-      color: var(--emerald);
-      margin-top: 4px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 0.45rem;
     }
 
-    /* Add Form */
-    .task-form {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
+    /* Task Input Bar */
+    .composer {
       display: flex;
-      gap: 10px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-      margin-bottom: 24px;
+      gap: 0.6rem;
+      padding: 0.75rem;
+      background: var(--subtle-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
     }
 
-    .task-input {
+    .composer input {
       flex: 1;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      color: var(--text);
+      border-radius: 7px;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.95rem;
+      color: var(--text-main);
       outline: none;
     }
 
-    .task-input:focus,
-    .energy-select:focus {
-      border-color: var(--emerald);
+    .composer input:focus,
+    .composer select:focus {
+      border-color: var(--text-main);
     }
 
-    .energy-select {
+    .composer select {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      color: var(--text);
-      outline: none;
-    }
-
-    .add-btn {
-      background: var(--emerald);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 18px;
+      border-radius: 7px;
+      padding: 0.6rem 0.75rem;
       font-size: 0.9rem;
-      font-weight: 600;
+      color: var(--text-main);
+      outline: none;
       cursor: pointer;
-      transition: background 0.15s;
     }
 
-    .add-btn:hover {
-      background: var(--emerald-hover);
+    .composer .primary-btn {
+      padding: 0.6rem 1.15rem;
+      font-size: 0.92rem;
     }
 
-    /* Calm Focus Banner */
-    .calm-notice {
+    /* Calm Banner */
+    .calm-banner {
       display: none;
-      justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      border-radius: 12px;
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      color: var(--amber-text);
-      font-size: 0.8rem;
+      justify-content: space-between;
+      padding: 0.7rem 1rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      background: var(--subtle-bg);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
     }
 
-    .calm-notice.visible {
+    .calm-banner.visible {
       display: flex;
     }
 
-    /* Task List */
+    /* Task Rows (matching .mock-row from welcome.css) */
     .task-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 0.65rem;
     }
 
-    .task-item {
+    .task-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface);
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
+      border-radius: 8px;
+      transition: transform 0.2s ease, border-color 0.15s ease;
     }
 
-    .task-item.completed {
-      opacity: 0.6;
-      background: var(--surface-muted);
+    .task-row:hover {
+      transform: translateX(3px);
+      border-color: #D2D2CE;
     }
 
-    .task-label {
-      display: flex;
+    .task-check-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      flex: 1;
-      cursor: pointer;
-      min-width: 0;
+      justify-content: center;
     }
 
-    .task-check {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--emerald);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .task-text {
-      font-size: 0.92rem;
-      word-break: break-word;
-    }
-
-    .task-item.completed .task-text {
+    .task-row.completed .task-name {
       text-decoration: line-through;
-      color: var(--text-subtle);
-    }
-
-    .task-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .badge {
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-    }
-
-    .badge-low {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
-
-    .badge-steady {
-      background: var(--sky-bg);
-      color: var(--sky-text);
-      border-color: var(--sky-border);
-    }
-
-    .badge-deep {
-      background: var(--violet-bg);
-      color: var(--violet-text);
-      border-color: var(--violet-border);
+      color: var(--text-muted);
     }
 
     .delete-btn {
-      background: none;
+      background: transparent;
       border: none;
-      color: var(--text-subtle);
-      cursor: pointer;
-      padding: 4px 6px;
+      color: var(--text-muted);
       font-size: 0.85rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: 5px;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .task-row:hover .delete-btn {
+      opacity: 1;
     }
 
     .delete-btn:hover {
-      color: var(--danger);
+      background: var(--hover-bg);
+      color: var(--text-main);
     }
 
-    .empty-state {
+    .empty-box {
       text-align: center;
-      padding: 52px 24px;
-      border: 1px dashed var(--border-strong);
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.6);
+      padding: 3.25rem 1.5rem;
+      background: var(--subtle-bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
     }
 
-    .empty-state.hidden {
+    .empty-box.hidden {
       display: none;
     }
 
-    .empty-icon {
-      font-size: 1.6rem;
-      margin-bottom: 8px;
+    .empty-box .emoji {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
     }
 
-    .empty-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-
-    .empty-sub {
-      font-size: 0.82rem;
+    .empty-box p {
       color: var(--text-muted);
-      margin-top: 4px;
+      font-size: 0.92rem;
     }
 
     @media (max-width: 768px) {
-      body {
-        flex-direction: column;
+      .workspace-shell {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding-top: 1.5rem;
       }
+
       .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
+        position: static;
       }
-      .main {
-        padding: 24px 16px;
-      }
-      .task-form {
+
+      .composer {
         flex-direction: column;
       }
     }
@@ -489,104 +372,109 @@
 </head>
 <body>
 
-  <aside class="sidebar">
-    <div>
-      <a href="./index.html" class="brand">
-        <span>🌿</span>
-        <span>Epact</span>
-        <span class="version-pill">v1</span>
-      </a>
+  <!-- Top Navigation matching welcome.css -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="logo">🌿 Epact</a>
+        <span class="version-badge">v1</span>
+      </div>
 
-      <div class="section-label">Your battery today</div>
-      <nav class="filter-nav">
-        <button data-filter="all" class="filter-btn active">
-          <span class="filter-left"><span>🫧</span> All tasks</span>
-          <span id="count-all" class="count-pill">0</span>
+      <nav>
+        <button id="profile-btn" type="button" class="user-chip" title="Click to change display name">
+          <span id="user-avatar" class="user-avatar">A</span>
+          <span id="user-label">Workspace</span>
         </button>
-        <button data-filter="low" class="filter-btn">
-          <span class="filter-left"><span>🪫</span> Low battery</span>
-          <span id="count-low" class="count-pill">0</span>
-        </button>
-        <button data-filter="steady" class="filter-btn">
-          <span class="filter-left"><span>⚡</span> Steady flow</span>
-          <span id="count-steady" class="count-pill">0</span>
-        </button>
-        <button data-filter="deep" class="filter-btn">
-          <span class="filter-left"><span>🚀</span> Deep focus</span>
-          <span id="count-deep" class="count-pill">0</span>
-        </button>
+        <span class="divider"></span>
+        <a href="./index.html" class="nav-link">Home</a>
+        <button id="logout-btn" type="button" class="nav-btn">Log out</button>
       </nav>
+    </div>
+  </header>
 
-      <div class="calm-card">
+  <!-- Main Workspace -->
+  <div class="workspace-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-title">Your battery today</div>
+        <div class="filter-list">
+          <button type="button" data-filter="all" class="filter-btn active">
+            <span>🫧 All tasks</span>
+            <span id="count-all" class="count-badge">0</span>
+          </button>
+          <button type="button" data-filter="low" class="filter-btn">
+            <span>🪫 Low battery</span>
+            <span id="count-low" class="count-badge">0</span>
+          </button>
+          <button type="button" data-filter="steady" class="filter-btn">
+            <span>⚡ Steady flow</span>
+            <span id="count-steady" class="count-badge">0</span>
+          </button>
+          <button type="button" data-filter="deep" class="filter-btn">
+            <span>🚀 Deep focus</span>
+            <span id="count-deep" class="count-badge">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
         <div class="calm-header">
           <span>🎯 Calm Focus (Top 3)</span>
-          <button id="calm-toggle" aria-pressed="false" class="calm-toggle">[-]</button>
+          <button id="calm-toggle" type="button" aria-pressed="false" class="calm-toggle">[-]</button>
         </div>
-        <p class="calm-desc">
+        <p class="calm-copy">
           Hide extra tasks and show only 3 realistic items at a time.
         </p>
       </div>
-    </div>
+    </aside>
 
-    <div class="sidebar-footer">
-      <button id="profile-btn" title="Click to change name" class="profile-btn">
-        <span id="user-avatar" class="avatar">A</span>
-        <span id="user-label">Aerjet</span>
-      </button>
-      <div class="footer-links">
-        <a href="./index.html">Home</a>
-        <button id="logout-btn" type="button">Log out</button>
+    <!-- Right Task Area -->
+    <section class="workspace-main">
+      <div class="workspace-top">
+        <h1>Welcome back 🌿</h1>
+        <p class="wind-down-note">
+          <span>🕊</span>
+          <span>Gentle Wind-Down</span>
+        </p>
       </div>
-    </div>
-  </aside>
 
-  <main class="main">
-    <header class="header">
-      <h1>Welcome back 🌿</h1>
-      <p class="subtitle">
-        <span>🕊</span>
-        <span>Gentle Wind-Down — match your tasks to your current energy.</span>
-      </p>
-    </header>
+      <form id="task-form" class="composer">
+        <input
+          id="task-input"
+          type="text"
+          required
+          placeholder="Add a realistic task..."
+          autocomplete="off"
+        />
+        <select id="energy-select" aria-label="Energy level">
+          <option value="low">🪫 Low battery</option>
+          <option value="steady" selected>⚡ Steady flow</option>
+          <option value="deep">🚀 Deep focus</option>
+        </select>
+        <button type="submit" class="primary-btn">Add</button>
+      </form>
 
-    <form id="task-form" class="task-form">
-      <input
-        id="task-input"
-        type="text"
-        required
-        placeholder="What feels realistic right now?"
-        class="task-input"
-      />
-      <select id="energy-select" aria-label="Energy level" class="energy-select">
-        <option value="low">🪫 Low battery</option>
-        <option value="steady" selected>⚡ Steady flow</option>
-        <option value="deep">🚀 Deep focus</option>
-      </select>
-      <button type="submit" class="add-btn">Add</button>
-    </form>
+      <div id="calm-banner" class="calm-banner">
+        <span>🎯 <strong>Calm Focus:</strong> Showing up to 3 tasks at a time.</span>
+        <span id="hidden-count"></span>
+      </div>
 
-    <div id="calm-notice" class="calm-notice">
-      <span>🎯 <strong>Calm Focus active:</strong> Showing up to 3 tasks so things stay light.</span>
-      <span id="hidden-count"></span>
-    </div>
-
-    <section aria-label="Task list">
       <ul id="task-list" class="task-list"></ul>
 
-      <div id="empty-state" class="empty-state">
-        <div class="empty-icon">🕊</div>
-        <div class="empty-title">Your space is clear</div>
-        <div class="empty-sub">Add a task above and tag it with the energy it needs.</div>
+      <div id="empty-box" class="empty-box">
+        <div class="emoji">🕊</div>
+        <p>Nothing on your list right now. Add a task above when you're ready.</p>
       </div>
     </section>
-  </main>
+  </div>
 
   <script>
     (function () {
       var ENERGY_META = {
-        low: { emoji: '🪫', label: 'Low battery', cls: 'badge-low' },
-        steady: { emoji: '⚡', label: 'Steady flow', cls: 'badge-steady' },
-        deep: { emoji: '🚀', label: 'Deep focus', cls: 'badge-deep' }
+        low: '🪫 Low battery',
+        steady: '⚡ Steady flow',
+        deep: '🚀 Deep focus'
       };
 
       var STORAGE_KEY = 'epact_v1_tasks';
@@ -599,9 +487,9 @@
         tasks = [];
       }
 
-      var userName = 'Aerjet';
+      var userName = 'Workspace';
       try {
-        userName = localStorage.getItem(USER_KEY) || 'Aerjet';
+        userName = localStorage.getItem(USER_KEY) || 'Workspace';
       } catch (e) {}
 
       var currentFilter = 'all';
@@ -611,9 +499,9 @@
       var taskInput = document.getElementById('task-input');
       var energySelect = document.getElementById('energy-select');
       var taskList = document.getElementById('task-list');
-      var emptyState = document.getElementById('empty-state');
+      var emptyBox = document.getElementById('empty-box');
       var calmToggle = document.getElementById('calm-toggle');
-      var calmNotice = document.getElementById('calm-notice');
+      var calmBanner = document.getElementById('calm-banner');
       var hiddenCount = document.getElementById('hidden-count');
       var userAvatar = document.getElementById('user-avatar');
       var userLabel = document.getElementById('user-label');
@@ -655,46 +543,42 @@
         }
 
         if (calmFocus) {
-          calmNotice.classList.add('visible');
+          calmBanner.classList.add('visible');
           hiddenCount.textContent = hiddenExtra > 0 ? hiddenExtra + ' tucked away' : 'All visible';
         } else {
-          calmNotice.classList.remove('visible');
+          calmBanner.classList.remove('visible');
         }
 
         taskList.innerHTML = '';
         if (filtered.length === 0) {
-          emptyState.classList.remove('hidden');
+          emptyBox.classList.remove('hidden');
           return;
         }
-        emptyState.classList.add('hidden');
+        emptyBox.classList.add('hidden');
 
-        filtered.forEach(function (task) {
-          var meta = ENERGY_META[task.energy] || ENERGY_META.steady;
+        filtered.forEach(function (task, idx) {
           var li = document.createElement('li');
-          li.className = 'task-item' + (task.completed ? ' completed' : '');
+          li.className = 'task-row motion-filter-in' + (task.completed ? ' completed' : '');
+          li.style.setProperty('--filter-delay', (idx * 35) + 'ms');
 
-          var label = document.createElement('label');
-          label.className = 'task-label';
+          var checkBtn = document.createElement('button');
+          checkBtn.type = 'button';
+          checkBtn.className = 'task-check-btn';
+          checkBtn.setAttribute('data-toggle', task.id);
+          checkBtn.setAttribute('aria-label', task.completed ? 'Mark incomplete' : 'Mark complete');
 
-          var checkbox = document.createElement('input');
-          checkbox.type = 'checkbox';
-          checkbox.className = 'task-check';
-          checkbox.checked = Boolean(task.completed);
-          checkbox.setAttribute('data-id', task.id);
+          var box = document.createElement('span');
+          box.className = 'checkbox' + (task.completed ? ' checked' : '');
+          box.textContent = task.completed ? '✓' : '';
+          checkBtn.appendChild(box);
 
-          var span = document.createElement('span');
-          span.className = 'task-text';
-          span.textContent = task.text;
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'task-name';
+          nameSpan.textContent = task.text;
 
-          label.appendChild(checkbox);
-          label.appendChild(span);
-
-          var actions = document.createElement('div');
-          actions.className = 'task-actions';
-
-          var badge = document.createElement('span');
-          badge.className = 'badge ' + meta.cls;
-          badge.textContent = meta.emoji + ' ' + meta.label;
+          var tagSpan = document.createElement('span');
+          tagSpan.className = 'tag';
+          tagSpan.textContent = ENERGY_META[task.energy] || ENERGY_META.steady;
 
           var delBtn = document.createElement('button');
           delBtn.type = 'button';
@@ -703,11 +587,10 @@
           delBtn.setAttribute('aria-label', 'Delete task');
           delBtn.textContent = '✕';
 
-          actions.appendChild(badge);
-          actions.appendChild(delBtn);
-
-          li.appendChild(label);
-          li.appendChild(actions);
+          li.appendChild(checkBtn);
+          li.appendChild(nameSpan);
+          li.appendChild(tagSpan);
+          li.appendChild(delBtn);
           taskList.appendChild(li);
         });
       }
@@ -729,25 +612,28 @@
         render();
       });
 
-      taskList.addEventListener('change', function (e) {
-        if (!e.target.classList.contains('task-check')) return;
-        var id = e.target.getAttribute('data-id');
-        for (var i = 0; i < tasks.length; i++) {
-          if (tasks[i].id === id) {
-            tasks[i].completed = e.target.checked;
-            break;
-          }
-        }
-        saveTasks();
-        render();
-      });
-
       taskList.addEventListener('click', function (e) {
-        if (!e.target.classList.contains('delete-btn')) return;
-        var id = e.target.getAttribute('data-delete');
-        tasks = tasks.filter(function (t) { return t.id !== id; });
-        saveTasks();
-        render();
+        var toggleBtn = e.target.closest('[data-toggle]');
+        if (toggleBtn) {
+          var id = toggleBtn.getAttribute('data-toggle');
+          for (var i = 0; i < tasks.length; i++) {
+            if (tasks[i].id === id) {
+              tasks[i].completed = !tasks[i].completed;
+              break;
+            }
+          }
+          saveTasks();
+          render();
+          return;
+        }
+
+        var delBtn = e.target.closest('[data-delete]');
+        if (delBtn) {
+          var delId = delBtn.getAttribute('data-delete');
+          tasks = tasks.filter(function (t) { return t.id !== delId; });
+          saveTasks();
+          render();
+        }
       });
 
       var filterBtns = document.querySelectorAll('.filter-btn');
@@ -787,3 +673,4 @@
   </script>
 </body>
 </html>
+
