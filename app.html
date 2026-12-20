@@ -4,335 +4,786 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Workspace — Epact</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-muted: #f5f5f4;
+      --border: #e7e5e4;
+      --border-strong: #d6d3d1;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --text-subtle: #a8a29e;
+      --emerald: #047857;
+      --emerald-hover: #065f46;
+      --emerald-soft: #ecfdf5;
+      --emerald-text: #064e3b;
+      --amber-bg: #fffbeb;
+      --amber-text: #92400e;
+      --amber-border: #fde68a;
+      --sky-bg: #f0f9ff;
+      --sky-text: #075985;
+      --sky-border: #bae6fd;
+      --violet-bg: #f5f3ff;
+      --violet-text: #5b21b6;
+      --violet-border: #ddd6fe;
+      --danger: #e11d48;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      line-height: 1.5;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--emerald-text);
+      margin-bottom: 32px;
+    }
+
+    .version-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #d1fae5;
+      color: var(--emerald-text);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-subtle);
+      margin-bottom: 10px;
+    }
+
+    .filter-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-muted);
+    }
+
+    .filter-btn.active {
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+      font-weight: 600;
+    }
+
+    .filter-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .count-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .filter-btn.active .count-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--emerald-text);
+    }
+
+    /* Calm Focus Card */
+    .calm-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .calm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .calm-toggle {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .calm-toggle.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .calm-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Sidebar Footer */
+    .sidebar-footer {
+      padding-top: 20px;
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--emerald);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      color: var(--text-muted);
+      text-decoration: none;
+      background: none;
+      border: none;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .footer-links button:hover {
+      color: var(--danger);
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 44px 32px;
+    }
+
+    .header {
+      margin-bottom: 28px;
+    }
+
+    .header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--emerald);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Add Form */
+    .task-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      gap: 10px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      margin-bottom: 24px;
+    }
+
+    .task-input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .task-input:focus,
+    .energy-select:focus {
+      border-color: var(--emerald);
+    }
+
+    .energy-select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .add-btn {
+      background: var(--emerald);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .add-btn:hover {
+      background: var(--emerald-hover);
+    }
+
+    /* Calm Focus Banner */
+    .calm-notice {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 0.8rem;
+    }
+
+    .calm-notice.visible {
+      display: flex;
+    }
+
+    /* Task List */
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .task-item.completed {
+      opacity: 0.6;
+      background: var(--surface-muted);
+    }
+
+    .task-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .task-check {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-text {
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    .task-item.completed .task-text {
+      text-decoration: line-through;
+      color: var(--text-subtle);
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-low {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .badge-steady {
+      background: var(--sky-bg);
+      color: var(--sky-text);
+      border-color: var(--sky-border);
+    }
+
+    .badge-deep {
+      background: var(--violet-bg);
+      color: var(--violet-text);
+      border-color: var(--violet-border);
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: var(--text-subtle);
+      cursor: pointer;
+      padding: 4px 6px;
+      font-size: 0.85rem;
+    }
+
+    .delete-btn:hover {
+      color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 52px 24px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .empty-state.hidden {
+      display: none;
+    }
+
+    .empty-icon {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .empty-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .main {
+        padding: 24px 16px;
+      }
+      .task-form {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
-<body class="bg-stone-50 text-stone-800 min-h-screen flex flex-col md:flex-row">
+<body>
 
-  <!-- Sidebar -->
-  <aside class="w-full md:w-72 bg-white border-b md:border-b-0 md:border-r border-stone-200 p-6 flex flex-col justify-between shrink-0">
+  <aside class="sidebar">
     <div>
-      <!-- Brand -->
-      <div class="flex items-center justify-between mb-8">
-        <a href="./index.html" class="text-xl font-semibold tracking-tight text-emerald-900 flex items-center gap-2">
-          <span>🌿</span>
-          <span>Epact</span>
-          <span class="text-xs font-medium bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">v1</span>
-        </a>
-      </div>
+      <a href="./index.html" class="brand">
+        <span>🌿</span>
+        <span>Epact</span>
+        <span class="version-pill">v1</span>
+      </a>
 
-      <!-- Energy Filters -->
-      <div class="mb-8">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-3">Your battery today</h2>
-        <nav class="space-y-1" id="filter-nav">
-          <button data-filter="all" class="filter-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-900 transition">
-            <span class="flex items-center gap-2.5"><span>🫧</span> All tasks</span>
-            <span id="count-all" class="text-xs font-semibold bg-white px-2 py-0.5 rounded-full border border-stone-200">0</span>
-          </button>
-          <button data-filter="low" class="filter-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-stone-600 hover:bg-stone-100 transition">
-            <span class="flex items-center gap-2.5"><span>🪫</span> Low battery</span>
-            <span id="count-low" class="text-xs font-semibold bg-stone-100 px-2 py-0.5 rounded-full">0</span>
-          </button>
-          <button data-filter="steady" class="filter-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-stone-600 hover:bg-stone-100 transition">
-            <span class="flex items-center gap-2.5"><span>⚡</span> Steady flow</span>
-            <span id="count-steady" class="text-xs font-semibold bg-stone-100 px-2 py-0.5 rounded-full">0</span>
-          </button>
-          <button data-filter="deep" class="filter-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-stone-600 hover:bg-stone-100 transition">
-            <span class="flex items-center gap-2.5"><span>🚀</span> Deep focus</span>
-            <span id="count-deep" class="text-xs font-semibold bg-stone-100 px-2 py-0.5 rounded-full">0</span>
-          </button>
-        </nav>
-      </div>
+      <div class="section-label">Your battery today</div>
+      <nav class="filter-nav">
+        <button data-filter="all" class="filter-btn active">
+          <span class="filter-left"><span>🫧</span> All tasks</span>
+          <span id="count-all" class="count-pill">0</span>
+        </button>
+        <button data-filter="low" class="filter-btn">
+          <span class="filter-left"><span>🪫</span> Low battery</span>
+          <span id="count-low" class="count-pill">0</span>
+        </button>
+        <button data-filter="steady" class="filter-btn">
+          <span class="filter-left"><span>⚡</span> Steady flow</span>
+          <span id="count-steady" class="count-pill">0</span>
+        </button>
+        <button data-filter="deep" class="filter-btn">
+          <span class="filter-left"><span>🚀</span> Deep focus</span>
+          <span id="count-deep" class="count-pill">0</span>
+        </button>
+      </nav>
 
-      <!-- Calm Focus Card -->
-      <div class="bg-stone-100/80 border border-stone-200/80 rounded-xl p-4">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-sm font-semibold text-stone-800">🎯 Calm Focus (Top 3)</span>
-          <button id="calm-toggle" aria-pressed="false" class="text-xs font-mono px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700 hover:bg-stone-50 transition">
-            [-]
-          </button>
+      <div class="calm-card">
+        <div class="calm-header">
+          <span>🎯 Calm Focus (Top 3)</span>
+          <button id="calm-toggle" aria-pressed="false" class="calm-toggle">[-]</button>
         </div>
-        <p class="text-xs text-stone-500 leading-relaxed">
+        <p class="calm-desc">
           Hide extra tasks and show only 3 realistic items at a time.
         </p>
       </div>
     </div>
 
-    <!-- User / Account Footer -->
-    <div class="pt-6 mt-6 border-t border-stone-200 flex items-center justify-between">
-      <button id="profile-btn" title="Click to set your display name" class="flex items-center gap-2.5 min-w-0 text-left group">
-        <div id="user-avatar" class="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center text-sm font-semibold shrink-0">
-          A
-        </div>
-        <span id="user-label" class="text-sm font-medium text-stone-600 group-hover:text-stone-900 truncate">Aerjet</span>
+    <div class="sidebar-footer">
+      <button id="profile-btn" title="Click to change name" class="profile-btn">
+        <span id="user-avatar" class="avatar">A</span>
+        <span id="user-label">Aerjet</span>
       </button>
-      <div class="flex items-center gap-3 text-xs font-medium text-stone-500">
-        <a href="./index.html" class="hover:text-stone-900 transition">Home</a>
-        <button id="logout-btn" class="hover:text-rose-600 transition">Log out</button>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <button id="logout-btn" type="button">Log out</button>
       </div>
     </div>
   </aside>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-3xl w-full mx-auto p-6 md:p-12">
-    <!-- Header -->
-    <header class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <div>
-        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-stone-900">
-          Welcome back 🌿
-        </h1>
-        <p id="mode-banner" class="text-sm text-emerald-700 mt-1 flex items-center gap-1.5">
-          <span>🕊</span>
-          <span>Gentle Wind-Down — match your tasks to your current energy.</span>
-        </p>
-      </div>
+  <main class="main">
+    <header class="header">
+      <h1>Welcome back 🌿</h1>
+      <p class="subtitle">
+        <span>🕊</span>
+        <span>Gentle Wind-Down — match your tasks to your current energy.</span>
+      </p>
     </header>
 
-    <!-- Add Task Form -->
-    <form id="task-form" class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm mb-8">
-      <div class="flex flex-col sm:flex-row gap-3">
-        <input
-          id="task-input"
-          type="text"
-          required
-          placeholder="What feels realistic right now?"
-          class="flex-1 bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
-        />
-        <div class="flex gap-2">
-          <select
-            id="energy-select"
-            aria-label="Energy level"
-            class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
-          >
-            <option value="low">🪫 Low battery</option>
-            <option value="steady" selected>⚡ Steady flow</option>
-            <option value="deep">🚀 Deep focus</option>
-          </select>
-          <button
-            type="submit"
-            class="bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-sm px-5 py-2.5 rounded-xl transition shrink-0"
-          >
-            Add
-          </button>
-        </div>
-      </div>
+    <form id="task-form" class="task-form">
+      <input
+        id="task-input"
+        type="text"
+        required
+        placeholder="What feels realistic right now?"
+        class="task-input"
+      />
+      <select id="energy-select" aria-label="Energy level" class="energy-select">
+        <option value="low">🪫 Low battery</option>
+        <option value="steady" selected>⚡ Steady flow</option>
+        <option value="deep">🚀 Deep focus</option>
+      </select>
+      <button type="submit" class="add-btn">Add</button>
     </form>
 
-    <!-- Calm Focus Notice -->
-    <div id="calm-notice" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 flex items-center justify-between">
+    <div id="calm-notice" class="calm-notice">
       <span>🎯 <strong>Calm Focus active:</strong> Showing up to 3 tasks so things stay light.</span>
-      <span id="hidden-count" class="font-medium"></span>
+      <span id="hidden-count"></span>
     </div>
 
-    <!-- Task List -->
     <section aria-label="Task list">
-      <ul id="task-list" class="space-y-2.5"></ul>
+      <ul id="task-list" class="task-list"></ul>
 
-      <!-- Empty State -->
-      <div id="empty-state" class="text-center py-14 px-6 border border-dashed border-stone-300 rounded-2xl bg-white/50">
-        <p class="text-2xl mb-2">🕊</p>
-        <p class="text-sm font-medium text-stone-700">Your space is clear</p>
-        <p class="text-xs text-stone-500 mt-1">Add a task above and tag it with the energy it needs.</p>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">🕊</div>
+        <div class="empty-title">Your space is clear</div>
+        <div class="empty-sub">Add a task above and tag it with the energy it needs.</div>
       </div>
     </section>
   </main>
 
   <script>
-    const ENERGY_META = {
-      low: { emoji: '🪫', label: 'Low battery', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
-      steady: { emoji: '⚡', label: 'Steady flow', badge: 'bg-sky-50 text-sky-800 border-sky-200' },
-      deep: { emoji: '🚀', label: 'Deep focus', badge: 'bg-violet-50 text-violet-800 border-violet-200' }
-    };
+    (function () {
+      var ENERGY_META = {
+        low: { emoji: '🪫', label: 'Low battery', cls: 'badge-low' },
+        steady: { emoji: '⚡', label: 'Steady flow', cls: 'badge-steady' },
+        deep: { emoji: '🚀', label: 'Deep focus', cls: 'badge-deep' }
+      };
 
-    const STORAGE_KEY = 'epact_v1_tasks';
-    const USER_KEY = 'epact_v1_user';
+      var STORAGE_KEY = 'epact_v1_tasks';
+      var USER_KEY = 'epact_v1_user';
 
-    let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    let userName = localStorage.getItem(USER_KEY) || 'Aerjet';
-    let currentFilter = 'all';
-    let calmFocus = false;
-
-    const taskForm = document.getElementById('task-form');
-    const taskInput = document.getElementById('task-input');
-    const energySelect = document.getElementById('energy-select');
-    const taskList = document.getElementById('task-list');
-    const emptyState = document.getElementById('empty-state');
-    const calmToggle = document.getElementById('calm-toggle');
-    const calmNotice = document.getElementById('calm-notice');
-    const hiddenCount = document.getElementById('hidden-count');
-    const userAvatar = document.getElementById('user-avatar');
-    const userLabel = document.getElementById('user-label');
-
-    function renderProfile() {
-      userLabel.textContent = userName;
-      userAvatar.textContent = (userName.trim()[0] || 'A').toUpperCase();
-    }
-
-    function saveTasks() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-    }
-
-    function updateCounts() {
-      const activeTasks = tasks.filter(t => !t.completed);
-      document.getElementById('count-all').textContent = activeTasks.length;
-      document.getElementById('count-low').textContent = activeTasks.filter(t => t.energy === 'low').length;
-      document.getElementById('count-steady').textContent = activeTasks.filter(t => t.energy === 'steady').length;
-      document.getElementById('count-deep').textContent = activeTasks.filter(t => t.energy === 'deep').length;
-    }
-
-    function render() {
-      updateCounts();
-
-      let filtered = tasks.filter(task => {
-        if (currentFilter === 'all') return true;
-        return task.energy === currentFilter;
-      });
-
-      filtered.sort((a, b) => Number(a.completed) - Number(b.completed));
-
-      let hiddenExtra = 0;
-      if (calmFocus && filtered.length > 3) {
-        hiddenExtra = filtered.length - 3;
-        filtered = filtered.slice(0, 3);
+      var tasks = [];
+      try {
+        tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        tasks = [];
       }
 
-      if (calmFocus) {
-        calmNotice.classList.remove('hidden');
-        hiddenCount.textContent = hiddenExtra > 0 ? `${hiddenExtra} tucked away` : 'All visible';
-      } else {
-        calmNotice.classList.add('hidden');
+      var userName = 'Aerjet';
+      try {
+        userName = localStorage.getItem(USER_KEY) || 'Aerjet';
+      } catch (e) {}
+
+      var currentFilter = 'all';
+      var calmFocus = false;
+
+      var taskForm = document.getElementById('task-form');
+      var taskInput = document.getElementById('task-input');
+      var energySelect = document.getElementById('energy-select');
+      var taskList = document.getElementById('task-list');
+      var emptyState = document.getElementById('empty-state');
+      var calmToggle = document.getElementById('calm-toggle');
+      var calmNotice = document.getElementById('calm-notice');
+      var hiddenCount = document.getElementById('hidden-count');
+      var userAvatar = document.getElementById('user-avatar');
+      var userLabel = document.getElementById('user-label');
+
+      function renderProfile() {
+        userLabel.textContent = userName;
+        userAvatar.textContent = (userName.trim().charAt(0) || 'A').toUpperCase();
       }
 
-      taskList.innerHTML = '';
-      if (filtered.length === 0) {
-        emptyState.classList.remove('hidden');
-        return;
+      function saveTasks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        } catch (e) {}
       }
-      emptyState.classList.add('hidden');
 
-      filtered.forEach(task => {
-        const meta = ENERGY_META[task.energy] || ENERGY_META.steady;
-        const li = document.createElement('li');
-        li.className = `group flex items-center justify-between gap-3 bg-white border border-stone-200 rounded-xl px-4 py-3 transition ${
-          task.completed ? 'opacity-60 bg-stone-50' : 'hover:border-stone-300'
-        }`;
+      function updateCounts() {
+        var active = tasks.filter(function (t) { return !t.completed; });
+        document.getElementById('count-all').textContent = active.length;
+        document.getElementById('count-low').textContent = active.filter(function (t) { return t.energy === 'low'; }).length;
+        document.getElementById('count-steady').textContent = active.filter(function (t) { return t.energy === 'steady'; }).length;
+        document.getElementById('count-deep').textContent = active.filter(function (t) { return t.energy === 'deep'; }).length;
+      }
 
-        li.innerHTML = `
-          <label class="flex items-center gap-3 flex-1 cursor-pointer min-w-0">
-            <input
-              type="checkbox"
-              ${task.completed ? 'checked' : ''}
-              data-id="${task.id}"
-              class="task-check w-4 h-4 rounded border-stone-300 text-emerald-700 focus:ring-emerald-600 cursor-pointer"
-            />
-            <span class="text-sm truncate ${task.completed ? 'line-through text-stone-400' : 'text-stone-800'}">
-              ${escapeHtml(task.text)}
-            </span>
-          </label>
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="text-xs font-medium px-2.5 py-1 rounded-full border ${meta.badge}">
-              ${meta.emoji} ${meta.label}
-            </span>
-            <button
-              data-delete="${task.id}"
-              aria-label="Delete task"
-              class="delete-btn text-stone-400 hover:text-rose-600 px-1.5 py-0.5 text-xs opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition"
-            >
-              ✕
-            </button>
-          </div>
-        `;
-        taskList.appendChild(li);
-      });
-    }
+      function render() {
+        updateCounts();
 
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
+        var filtered = tasks.filter(function (task) {
+          return currentFilter === 'all' || task.energy === currentFilter;
+        });
 
-    taskForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const text = taskInput.value.trim();
-      if (!text) return;
+        filtered.sort(function (a, b) {
+          return Number(a.completed) - Number(b.completed);
+        });
 
-      tasks.unshift({
-        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-        text,
-        energy: energySelect.value,
-        completed: false
-      });
+        var hiddenExtra = 0;
+        if (calmFocus && filtered.length > 3) {
+          hiddenExtra = filtered.length - 3;
+          filtered = filtered.slice(0, 3);
+        }
 
-      taskInput.value = '';
-      saveTasks();
-      render();
-    });
+        if (calmFocus) {
+          calmNotice.classList.add('visible');
+          hiddenCount.textContent = hiddenExtra > 0 ? hiddenExtra + ' tucked away' : 'All visible';
+        } else {
+          calmNotice.classList.remove('visible');
+        }
 
-    taskList.addEventListener('change', e => {
-      if (!e.target.classList.contains('task-check')) return;
-      const id = e.target.dataset.id;
-      const task = tasks.find(t => t.id === id);
-      if (task) {
-        task.completed = e.target.checked;
+        taskList.innerHTML = '';
+        if (filtered.length === 0) {
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        filtered.forEach(function (task) {
+          var meta = ENERGY_META[task.energy] || ENERGY_META.steady;
+          var li = document.createElement('li');
+          li.className = 'task-item' + (task.completed ? ' completed' : '');
+
+          var label = document.createElement('label');
+          label.className = 'task-label';
+
+          var checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.className = 'task-check';
+          checkbox.checked = Boolean(task.completed);
+          checkbox.setAttribute('data-id', task.id);
+
+          var span = document.createElement('span');
+          span.className = 'task-text';
+          span.textContent = task.text;
+
+          label.appendChild(checkbox);
+          label.appendChild(span);
+
+          var actions = document.createElement('div');
+          actions.className = 'task-actions';
+
+          var badge = document.createElement('span');
+          badge.className = 'badge ' + meta.cls;
+          badge.textContent = meta.emoji + ' ' + meta.label;
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'delete-btn';
+          delBtn.setAttribute('data-delete', task.id);
+          delBtn.setAttribute('aria-label', 'Delete task');
+          delBtn.textContent = '✕';
+
+          actions.appendChild(badge);
+          actions.appendChild(delBtn);
+
+          li.appendChild(label);
+          li.appendChild(actions);
+          taskList.appendChild(li);
+        });
+      }
+
+      taskForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = taskInput.value.trim();
+        if (!text) return;
+
+        tasks.unshift({
+          id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 7),
+          text: text,
+          energy: energySelect.value,
+          completed: false
+        });
+
+        taskInput.value = '';
         saveTasks();
         render();
-      }
-    });
+      });
 
-    taskList.addEventListener('click', e => {
-      if (!e.target.classList.contains('delete-btn')) return;
-      const id = e.target.dataset.delete;
-      tasks = tasks.filter(t => t.id !== id);
-      saveTasks();
-      render();
-    });
-
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentFilter = btn.dataset.filter;
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.classList.remove('bg-emerald-50', 'text-emerald-900');
-          b.classList.add('text-stone-600');
-        });
-        btn.classList.add('bg-emerald-50', 'text-emerald-900');
-        btn.classList.remove('text-stone-600');
+      taskList.addEventListener('change', function (e) {
+        if (!e.target.classList.contains('task-check')) return;
+        var id = e.target.getAttribute('data-id');
+        for (var i = 0; i < tasks.length; i++) {
+          if (tasks[i].id === id) {
+            tasks[i].completed = e.target.checked;
+            break;
+          }
+        }
+        saveTasks();
         render();
       });
-    });
 
-    calmToggle.addEventListener('click', () => {
-      calmFocus = !calmFocus;
-      calmToggle.textContent = calmFocus ? '[+]' : '[-]';
-      calmToggle.setAttribute('aria-pressed', String(calmFocus));
-      calmToggle.classList.toggle('bg-emerald-700', calmFocus);
-      calmToggle.classList.toggle('text-white', calmFocus);
-      calmToggle.classList.toggle('border-emerald-700', calmFocus);
+      taskList.addEventListener('click', function (e) {
+        if (!e.target.classList.contains('delete-btn')) return;
+        var id = e.target.getAttribute('data-delete');
+        tasks = tasks.filter(function (t) { return t.id !== id; });
+        saveTasks();
+        render();
+      });
+
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentFilter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          render();
+        });
+      });
+
+      calmToggle.addEventListener('click', function () {
+        calmFocus = !calmFocus;
+        calmToggle.textContent = calmFocus ? '[+]' : '[-]';
+        calmToggle.setAttribute('aria-pressed', String(calmFocus));
+        calmToggle.classList.toggle('active', calmFocus);
+        render();
+      });
+
+      document.getElementById('profile-btn').addEventListener('click', function () {
+        var nextName = prompt('Enter your workspace name:', userName);
+        if (nextName && nextName.trim()) {
+          userName = nextName.trim();
+          try { localStorage.setItem(USER_KEY, userName); } catch (e) {}
+          renderProfile();
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', function () {
+        window.location.href = './index.html';
+      });
+
+      renderProfile();
       render();
-    });
-
-    document.getElementById('profile-btn').addEventListener('click', () => {
-      const nextName = prompt('Enter your workspace name:', userName);
-      if (nextName && nextName.trim()) {
-        userName = nextName.trim();
-        localStorage.setItem(USER_KEY, userName);
-        renderProfile();
-      }
-    });
-
-    document.getElementById('logout-btn').addEventListener('click', () => {
-      window.location.href = './index.html';
-    });
-
-    renderProfile();
-    render();
+    })();
   </script>
 </body>
 </html>
