@@ -1,1294 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Workspace — Epact</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #FFFFFF;
-      --sidebar-bg: #FBFBFA;
-      --text-main: #191919;
-      --text-muted: #5A5A5A;
-      --text-light: #888884;
-      --border: #E6E6E4;
-      --hover-bg: #F3F3F1;
-      --accent-bg: #EBF3EE;
-      --accent-text: #2E6449;
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      -webkit-font-smoothing: antialiased;
-      display: flex;
-      min-height: 100vh;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      overflow-x: hidden;
-    }
-
-    body.ready {
-      opacity: 1;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      width: 250px;
-      background: var(--sidebar-bg);
-      border-right: 1px solid var(--border);
-      padding: 1.25rem 1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex-shrink: 0;
-    }
-
-    body.ready .sidebar > div:first-child {
-      animation: slideRightIn 500ms var(--ease-out-expo) backwards;
-    }
-
-    body.ready .sidebar-footer {
-      animation: slideUpIn 500ms var(--ease-out-expo) 120ms backwards;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.35rem 0.6rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .logo {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .logo-leaf {
-      display: inline-block;
-      transition: transform 0.4s var(--ease-spring);
-    }
-
-    .logo:hover .logo-leaf {
-      transform: rotate(18deg) scale(1.15);
-    }
-
-    .version-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      background: var(--hover-bg);
-      color: var(--text-muted);
-      padding: 0.15rem 0.45rem;
-      border-radius: 5px;
-    }
-
-    .nav-section-label {
-      font-size: 0.74rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-light);
-      padding: 0 0.6rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .energy-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .energy-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      background: transparent;
-      border: none;
-      padding: 0.55rem 0.65rem;
-      border-radius: 7px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.18s ease, color 0.18s ease, transform 0.2s var(--ease-out-expo);
-    }
-
-    .energy-btn:hover {
-      background: var(--hover-bg);
-      color: var(--text-main);
-      transform: translateX(3px);
-    }
-
-    .energy-btn:active {
-      transform: scale(0.98);
-    }
-
-    .energy-btn.active {
-      background: var(--hover-bg);
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    .energy-btn.celebrate-glow {
-      animation: navCelebrateGlow 1400ms var(--ease-out-expo);
-    }
-
-    .count-pill {
-      font-size: 0.78rem;
-      color: var(--text-light);
-      font-weight: 500;
-      display: inline-block;
-      transition: transform 0.25s var(--ease-spring), color 0.2s ease;
-    }
-
-    .count-pill.bump {
-      transform: scale(1.3);
-      color: var(--accent-text);
-      font-weight: 700;
-    }
-
-    .focus-toggle-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 0.85rem;
-      margin-bottom: 1rem;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .focus-toggle-card:hover {
-      border-color: #D2D2CE;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.02);
-    }
-
-    .focus-toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .focus-toggle-row span {
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    /* Animated Custom Switch */
-    .switch-input {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 34px;
-      height: 20px;
-      background: #E0E0DC;
-      border-radius: 999px;
-      position: relative;
-      cursor: pointer;
-      outline: none;
-      flex-shrink: 0;
-      transition: background 0.25s ease;
-    }
-
-    .switch-input::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
-      transition: transform 0.28s var(--ease-spring);
-    }
-
-    .switch-input:checked {
-      background: var(--accent-text);
-    }
-
-    .switch-input:checked::after {
-      transform: translateX(14px);
-    }
-
-    .focus-desc {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 0.35rem;
-      line-height: 1.45;
-    }
-
-    /* User & Logout Footer in Sidebar */
-    .sidebar-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .user-chip {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.35rem 0.5rem;
-    }
-
-    .user-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--text-main);
-      color: #FFFFFF;
-      font-size: 0.8rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.3s var(--ease-spring);
-    }
-
-    .user-chip:hover .user-avatar {
-      transform: scale(1.08);
-    }
-
-    .user-meta {
-      overflow: hidden;
-    }
-
-    .user-name {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .user-email {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--text-light);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .sidebar-actions {
-      display: flex;
-      gap: 0.4rem;
-    }
-
-    .ghost-btn {
-      flex: 1;
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.42rem 0.6rem;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
-    }
-
-    .ghost-btn:hover {
-      background: var(--hover-bg);
-      color: var(--text-main);
-    }
-
-    .ghost-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Main Workspace Area */
-    .workspace {
-      flex: 1;
-      max-width: 740px;
-      margin: 0 auto;
-      padding: 3.5rem 2rem 5rem;
-      width: 100%;
-    }
-
-    .workspace-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
-    }
-
-    body.ready .workspace-top {
-      animation: slideUpIn 500ms var(--ease-out-expo) 60ms backwards;
-    }
-
-    .date-label {
-      font-size: 0.82rem;
-      color: var(--text-light);
-      margin-bottom: 0.35rem;
-    }
-
-    .workspace-top h1 {
-      font-size: 1.9rem;
-      font-weight: 750;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-
-    .wind-down-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 0.5rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-main);
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
-    }
-
-    .wind-down-btn:hover {
-      background: var(--hover-bg);
-      transform: translateY(-1px);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-    }
-
-    .wind-down-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Quick Capture Bar */
-    .capture-form {
-      display: flex;
-      gap: 0.5rem;
-      background: var(--sidebar-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.5rem;
-      margin-bottom: 1.75rem;
-      transition: border-color 0.2s ease, box-shadow 0.25s ease, background 0.2s ease, transform 0.25s var(--ease-out-expo);
-    }
-
-    body.ready .capture-form {
-      animation: slideUpIn 500ms var(--ease-out-expo) 120ms backwards;
-    }
-
-    .capture-form:focus-within {
-      border-color: var(--text-main);
-      background: var(--bg);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-      transform: translateY(-1px);
-    }
-
-    .capture-input {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 0.5rem 0.65rem;
-      font-size: 0.95rem;
-      color: var(--text-main);
-      outline: none;
-    }
-
-    .energy-select {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      border-radius: 7px;
-      padding: 0.45rem 0.65rem;
-      font-size: 0.84rem;
-      color: var(--text-main);
-      cursor: pointer;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    .energy-select:hover {
-      border-color: #C4C4C0;
-    }
-
-    .add-btn {
-      background: var(--text-main);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 7px;
-      padding: 0.5rem 1rem;
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.2s var(--ease-spring);
-    }
-
-    .add-btn:hover {
-      background: #333333;
-      transform: translateY(-1px);
-    }
-
-    .add-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* Animated Calm Status Toast */
-    .calm-toast {
-      background: var(--accent-bg);
-      color: var(--accent-text);
-      padding: 0 1rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      max-height: 0;
-      opacity: 0;
-      margin-bottom: 0;
-      overflow: hidden;
-      transform: translateY(-6px);
-      transition: max-height 0.35s var(--ease-out-expo), opacity 0.25s ease, margin-bottom 0.35s var(--ease-out-expo), padding 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
-    }
-
-    .calm-toast.visible {
-      max-height: 80px;
-      opacity: 1;
-      padding: 0.75rem 1rem;
-      margin-bottom: 1.25rem;
-      transform: translateY(0);
-    }
-
-    /* Task List & Drag-and-Drop */
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      position: relative;
-    }
-
-    .task-list.is-dragging {
-      user-select: none;
-    }
-
-    .task-item {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.85rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: var(--bg);
-      transition: transform 0.18s ease, background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.2s ease;
-      transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--tilt-lift, 0px)) scale(var(--tilt-scale, 1));
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .task-item:hover {
-      background: var(--sidebar-bg);
-      border-color: #D8D8D4;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-      --tilt-lift: -3px;
-    }
-
-    .task-item.celebrate-row {
-      animation: rowGentlePulse 900ms var(--ease-out-expo);
-    }
-
-    /* Drag Handle */
-    .drag-handle {
-      background: transparent;
-      border: none;
-      color: #C4C4C0;
-      cursor: grab;
-      padding: 0.2rem 0.15rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 4px;
-      flex-shrink: 0;
-      touch-action: none;
-      opacity: 0.55;
-      transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
-    }
-
-    .task-item:hover .drag-handle,
-    .drag-handle:focus-visible {
-      opacity: 1;
-      color: var(--text-muted);
-    }
-
-    .drag-handle:hover {
-      background: var(--hover-bg);
-      color: var(--text-main);
-    }
-
-    .drag-handle:active {
-      cursor: grabbing;
-    }
-
-    /* Placeholder slot left behind during drag */
-    .task-item.drag-placeholder {
-      background: var(--sidebar-bg);
-      border: 1.5px dashed #C8C8C4;
-      box-shadow: none !important;
-      transform: none !important;
-    }
-
-    .task-item.drag-placeholder > * {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* Floating clone following pointer */
-    .task-drag-clone {
-      position: fixed;
-      z-index: 9999;
-      margin: 0;
-      pointer-events: none;
-      background: var(--bg);
-      border: 1px solid #C8C8C4;
-      border-radius: 9px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.05);
-      transform: scale(1.018);
-      transition: transform 0.15s var(--ease-out-expo), box-shadow 0.15s ease;
-      cursor: grabbing;
-    }
-
-    .task-drag-clone .drag-handle {
-      opacity: 1;
-      color: var(--text-main);
-    }
-
-    /* Task Enter & Exit Animations */
-    .task-item.task-new {
-      animation: taskSlideInsert 420ms var(--ease-out-expo) backwards;
-    }
-
-    .task-item.task-removing {
-      animation: taskSlideRemove 260ms var(--ease-out-expo) forwards;
-      pointer-events: none;
-    }
-
-    .task-check {
-      width: 18px;
-      height: 18px;
-      border: 1.5px solid #C4C4C0;
-      border-radius: 5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      cursor: pointer;
-      flex-shrink: 0;
-      background: #FFFFFF;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.25s var(--ease-spring);
-    }
-
-    .task-check:hover {
-      border-color: var(--text-main);
-      transform: scale(1.1);
-    }
-
-    .task-check:active {
-      transform: scale(0.9);
-    }
-
-    .task-check.checked {
-      background: var(--text-main);
-      border-color: var(--text-main);
-      color: #FFFFFF;
-    }
-
-    .task-check.just-checked {
-      animation: checkPop 360ms var(--ease-spring);
-    }
-
-    .task-text {
-      flex: 1;
-      font-size: 0.95rem;
-      line-height: 1.4;
-      transition: color 0.25s ease, opacity 0.25s ease;
-    }
-
-    .task-item.done {
-      background: #FCFCFB;
-      border-color: #EFEFED;
-    }
-
-    .task-item.done .task-text {
-      text-decoration: line-through;
-      color: var(--text-light);
-      opacity: 0.75;
-    }
-
-    .task-badge {
-      font-size: 0.78rem;
-      padding: 0.22rem 0.6rem;
-      border-radius: 6px;
-      background: var(--hover-bg);
-      color: var(--text-muted);
-      font-weight: 500;
-      white-space: nowrap;
-      transition: opacity 0.25s ease;
-    }
-
-    .task-item.done .task-badge {
-      opacity: 0.7;
-    }
-
-    .rolled-badge {
-      font-size: 0.75rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      background: var(--accent-bg);
-      color: var(--accent-text);
-      font-weight: 500;
-      animation: badgeFadeIn 400ms var(--ease-out-expo);
-    }
-
-    .delete-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-light);
-      cursor: pointer;
-      font-size: 0.9rem;
-      padding: 0.2rem 0.4rem;
-      border-radius: 5px;
-      opacity: 0;
-      transform: scale(0.9);
-      transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.2s var(--ease-spring);
-    }
-
-    .task-item:hover .delete-btn {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .delete-btn:hover {
-      color: #B42318;
-      background: #FDECEC;
-      transform: scale(1.1);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 3.5rem 1.5rem;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      color: var(--text-muted);
-      animation: taskPop 450ms var(--ease-out-expo) backwards;
-    }
-
-    .empty-state span {
-      font-size: 1.75rem;
-      display: inline-block;
-      margin-bottom: 0.5rem;
-      animation: gentleFloat 3.5s ease-in-out infinite;
-    }
-
-    /* Gentle Leaf & Sparkle Celebration Particles */
-    .calm-particle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 10000;
-      font-size: 1rem;
-      line-height: 1;
-      user-select: none;
-      will-change: transform, opacity;
-      animation: calmParticleFloat var(--dur, 1100ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes calmParticleFloat {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
-      }
-      18% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(var(--dx, 0px), var(--dy, -56px), 0) scale(var(--scale, 1)) rotate(var(--rot, 25deg));
-      }
-    }
-
-    @keyframes navCelebrateGlow {
-      0% {
-        background-color: var(--accent-bg);
-        color: var(--accent-text);
-        box-shadow: 0 0 0 0 rgba(46, 100, 73, 0.25);
-      }
-      35% {
-        background-color: var(--accent-bg);
-        color: var(--accent-text);
-        box-shadow: 0 0 0 6px rgba(46, 100, 73, 0);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(46, 100, 73, 0);
-      }
-    }
-
-    @keyframes rowGentlePulse {
-      0% {
-        background-color: var(--accent-bg);
-        border-color: #B8D8C6;
-      }
-      100% {
-        background-color: #FCFCFB;
-        border-color: #EFEFED;
-      }
-    }
-
-    @media (max-width: 768px) {
-      body {
-        flex-direction: column;
-      }
-      .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-      .energy-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-      .energy-btn {
-        width: auto;
-      }
-      .delete-btn,
-      .drag-handle {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    /* Keyframes */
-    body.ready .task-list {
-      animation: workspaceListIn 550ms var(--ease-out-expo) 150ms backwards;
-    }
-
-    @keyframes workspaceListIn {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    body.ready .task-item.initial-load {
-      animation: taskPop 450ms var(--ease-out-expo) backwards;
-    }
-
-    body.ready .task-item.initial-load:nth-child(1) { animation-delay: 160ms; }
-    body.ready .task-item.initial-load:nth-child(2) { animation-delay: 220ms; }
-    body.ready .task-item.initial-load:nth-child(3) { animation-delay: 280ms; }
-    body.ready .task-item.initial-load:nth-child(n+4) { animation-delay: 320ms; }
-
-    @keyframes taskPop {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes taskSlideInsert {
-      from {
-        opacity: 0;
-        transform: translateY(-12px) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes taskSlideRemove {
-      to {
-        opacity: 0;
-        transform: translateX(18px) scale(0.96);
-      }
-    }
-
-    @keyframes checkPop {
-      0% { transform: scale(0.8); }
-      50% { transform: scale(1.25); }
-      100% { transform: scale(1); }
-    }
-
-    @keyframes slideUpIn {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes slideRightIn {
-      from {
-        opacity: 0;
-        transform: translateX(-12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes badgeFadeIn {
-      from {
-        opacity: 0;
-        transform: scale(0.9);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-4px) rotate(4deg); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .task-item {
-        transform: none !important;
-      }
-      .calm-particle {
-        display: none !important;
-      }
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
   </style>
 </head>
-<body>
+<body class="bg-stone-50 text-stone-800 min-h-screen flex flex-col md:flex-row">
+
   <!-- Sidebar -->
-  <aside class="sidebar">
+  <aside class="w-full md:w-72 bg-white border-b md:border-b-0 md:border-r border-stone-200 p-6 flex flex-col justify-between shrink-0">
     <div>
-      <div class="brand-row">
-        <a href="index.html" class="logo"><span class="logo-leaf">🌿</span> Epact</a>
-        <span class="version-badge">v1</span>
+      <!-- Brand -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="./index.html" class="text-xl font-semibold tracking-tight text-emerald-900 flex items-center gap-2">
+          <span>🌿</span>
+          <span>Epact</span>
+          <span class="text-xs font-medium bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">v1</span>
+        </a>
       </div>
-      <div class="nav-section-label">Your battery today</div>
-      <div class="energy-nav" id="energy-filters">
-        <button class="energy-btn active" data-filter="all">
-          <span>🫧 All tasks</span>
-          <span class="count-pill" id="count-all">0</span>
-        </button>
-        <button class="energy-btn" data-filter="low">
-          <span>🪫 Low battery</span>
-          <span class="count-pill" id="count-low">0</span>
-        </button>
-        <button class="energy-btn" data-filter="steady">
-          <span>⚡ Steady flow</span>
-          <span class="count-pill" id="count-steady">0</span>
-        </button>
-        <button class="energy-btn" data-filter="peak">
-          <span>🚀 Deep focus</span>
-          <span class="count-pill" id="count-peak">0</span>
-        </button>
+
+      <!-- Energy Filters -->
+      <div class="mb-8">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-3">Your battery today</h2>
+        <nav class="space-y-1" id="filter-nav">
+          <button data-filter="all" class="filter-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-900 transition">
+            <span class="flex items-center gap-2.5"><span>🫧</span> All tasks</span>
+            <span id="count-all" class="text-xs font-semibold bg-white px-2 py-0.5 rounded-full border border-stone-200">0</span>
+          </button>
+          <button data-filter="low" class="filter-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-stone-600 hover:bg-stone-100 transition">
+            <span class="flex items-center gap-2.5"><span>🪫</span> Low battery</span>
+            <span id="count-low" class="text-xs font-semibold bg-stone-100 px-2 py-0.5 rounded-full">0</span>
+          </button>
+          <button data-filter="steady" class="filter-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-stone-600 hover:bg-stone-100 transition">
+            <span class="flex items-center gap-2.5"><span>⚡</span> Steady flow</span>
+            <span id="count-steady" class="text-xs font-semibold bg-stone-100 px-2 py-0.5 rounded-full">0</span>
+          </button>
+          <button data-filter="deep" class="filter-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-stone-600 hover:bg-stone-100 transition">
+            <span class="flex items-center gap-2.5"><span>🚀</span> Deep focus</span>
+            <span id="count-deep" class="text-xs font-semibold bg-stone-100 px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </nav>
       </div>
-      <div class="focus-toggle-card">
-        <label class="focus-toggle-row">
-          <span>🎯 Calm Focus (Top 3)</span>
-          <input type="checkbox" class="switch-input" id="focus-mode-toggle">
-        </label>
-        <p class="focus-desc">Hide extra tasks and show only 3 realistic items at a time.</p>
+
+      <!-- Calm Focus Card -->
+      <div class="bg-stone-100/80 border border-stone-200/80 rounded-xl p-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-sm font-semibold text-stone-800">🎯 Calm Focus (Top 3)</span>
+          <button id="calm-toggle" aria-pressed="false" class="text-xs font-mono px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700 hover:bg-stone-50 transition">
+            [-]
+          </button>
+        </div>
+        <p class="text-xs text-stone-500 leading-relaxed">
+          Hide extra tasks and show only 3 realistic items at a time.
+        </p>
       </div>
     </div>
 
-    <!-- Signed-in User Profile & Log Out -->
-    <div class="sidebar-footer">
-      <div class="user-chip">
-        <div class="user-avatar" id="user-avatar">A</div>
-        <div class="user-meta">
-          <span class="user-name" id="user-display-name">Loading...</span>
-          <span class="user-email" id="user-display-email"></span>
+    <!-- User / Account Footer -->
+    <div class="pt-6 mt-6 border-t border-stone-200 flex items-center justify-between">
+      <button id="profile-btn" title="Click to set your display name" class="flex items-center gap-2.5 min-w-0 text-left group">
+        <div id="user-avatar" class="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center text-sm font-semibold shrink-0">
+          A
         </div>
-      </div>
-      <div class="sidebar-actions">
-        <a href="index.html" class="ghost-btn">Home</a>
-        <button type="button" id="logout-btn" class="ghost-btn">Log out</button>
+        <span id="user-label" class="text-sm font-medium text-stone-600 group-hover:text-stone-900 truncate">Aerjet</span>
+      </button>
+      <div class="flex items-center gap-3 text-xs font-medium text-stone-500">
+        <a href="./index.html" class="hover:text-stone-900 transition">Home</a>
+        <button id="logout-btn" class="hover:text-rose-600 transition">Log out</button>
       </div>
     </div>
   </aside>
 
   <!-- Main Workspace -->
-  <main class="workspace">
-    <div class="workspace-top">
+  <main class="flex-1 max-w-3xl w-full mx-auto p-6 md:p-12">
+    <!-- Header -->
+    <header class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
-        <div class="date-label" id="today-date"></div>
-        <h1 id="workspace-greeting">Welcome back 🌿</h1>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-stone-900">
+          Welcome back 🌿
+        </h1>
+        <p id="mode-banner" class="text-sm text-emerald-700 mt-1 flex items-center gap-1.5">
+          <span>🕊</span>
+          <span>Gentle Wind-Down — match your tasks to your current energy.</span>
+        </p>
       </div>
-      <button type="button" class="wind-down-btn" id="wind-down-btn">🕊️ Gentle Wind-Down</button>
-    </div>
+    </header>
 
-    <form class="capture-form" id="capture-form">
-      <input type="text" id="task-input" class="capture-input" placeholder="Add a task without a deadline..." required>
-      <select id="task-energy" class="energy-select" aria-label="Task energy level">
-        <option value="low">🪫 Low battery</option>
-        <option value="steady" selected>⚡ Steady flow</option>
-        <option value="peak">🚀 Deep focus</option>
-      </select>
-      <button type="submit" class="add-btn">Add</button>
+    <!-- Add Task Form -->
+    <form id="task-form" class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm mb-8">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input
+          id="task-input"
+          type="text"
+          required
+          placeholder="What feels realistic right now?"
+          class="flex-1 bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
+        />
+        <div class="flex gap-2">
+          <select
+            id="energy-select"
+            aria-label="Energy level"
+            class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
+          >
+            <option value="low">🪫 Low battery</option>
+            <option value="steady" selected>⚡ Steady flow</option>
+            <option value="deep">🚀 Deep focus</option>
+          </select>
+          <button
+            type="submit"
+            class="bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-sm px-5 py-2.5 rounded-xl transition shrink-0"
+          >
+            Add
+          </button>
+        </div>
+      </div>
     </form>
 
-    <div class="calm-toast" id="calm-toast"></div>
-    <div class="task-list" id="task-list"></div>
+    <!-- Calm Focus Notice -->
+    <div id="calm-notice" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 flex items-center justify-between">
+      <span>🎯 <strong>Calm Focus active:</strong> Showing up to 3 tasks so things stay light.</span>
+      <span id="hidden-count" class="font-medium"></span>
+    </div>
+
+    <!-- Task List -->
+    <section aria-label="Task list">
+      <ul id="task-list" class="space-y-2.5"></ul>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="text-center py-14 px-6 border border-dashed border-stone-300 rounded-2xl bg-white/50">
+        <p class="text-2xl mb-2">🕊</p>
+        <p class="text-sm font-medium text-stone-700">Your space is clear</p>
+        <p class="text-xs text-stone-500 mt-1">Add a task above and tag it with the energy it needs.</p>
+      </div>
+    </section>
   </main>
 
-  <!-- Supabase Auth SDK & Shared Auth Helper -->
-  <script src="https://jsdelivr.net"></script>
-  <script src="auth.js"></script>
   <script>
-    let currentUser = null;
+    const ENERGY_META = {
+      low: { emoji: '🪫', label: 'Low battery', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
+      steady: { emoji: '⚡', label: 'Steady flow', badge: 'bg-sky-50 text-sky-800 border-sky-200' },
+      deep: { emoji: '🚀', label: 'Deep focus', badge: 'bg-violet-50 text-violet-800 border-violet-200' }
+    };
+
+    const STORAGE_KEY = 'epact_v1_tasks';
+    const USER_KEY = 'epact_v1_user';
+
+    let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let userName = localStorage.getItem(USER_KEY) || 'Aerjet';
     let currentFilter = 'all';
-    let focusTopThree = false;
-    let tasks = [];
-    let isFirstRender = true;
-    let newlyAddedId = null;
-    let justCheckedId = null;
-    let celebratedId = null;
-    let toastTimer = null;
-    let isDraggingTask = false;
+    let calmFocus = false;
 
-    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const taskForm = document.getElementById('task-form');
+    const taskInput = document.getElementById('task-input');
+    const energySelect = document.getElementById('energy-select');
+    const taskList = document.getElementById('task-list');
+    const emptyState = document.getElementById('empty-state');
+    const calmToggle = document.getElementById('calm-toggle');
+    const calmNotice = document.getElementById('calm-notice');
+    const hiddenCount = document.getElementById('hidden-count');
+    const userAvatar = document.getElementById('user-avatar');
+    const userLabel = document.getElementById('user-label');
 
-    const ENERGY_LABELS = {
-      low: '🪫 Low battery',
-      steady: '⚡ Steady flow',
-      peak: '🚀 Deep focus'
-    };
-
-    const ENERGY_NAMES = {
-      low: 'Low battery',
-      steady: 'Steady flow',
-      peak: 'Deep focus'
-    };
-
-    function getStorageKey() {
-      return currentUser ? `epact_tasks_${currentUser.id}` : 'epact_tasks_guest';
-    }
-
-    function sortTasksByCompletion(list) {
-      return [
-        ...list.filter(t => !t.done),
-        ...list.filter(t => t.done)
-      ];
-    }
-
-    function loadTasks() {
-      const saved = localStorage.getItem(getStorageKey());
-      if (saved) {
-        tasks = sortTasksByCompletion(JSON.parse(saved));
-      } else {
-        tasks = [
-          { id: Date.now() + 1, text: 'Pick your current energy level on the left', energy: 'low', done: false, rolled: false },
-          { id: Date.now() + 2, text: 'Add one realistic task you want to finish today', energy: 'steady', done: false, rolled: false },
-          { id: Date.now() + 3, text: 'Plan deep focus work for your highest-energy window', energy: 'peak', done: false, rolled: false }
-        ];
-        saveTasks();
-      }
+    function renderProfile() {
+      userLabel.textContent = userName;
+      userAvatar.textContent = (userName.trim()[0] || 'A').toUpperCase();
     }
 
     function saveTasks() {
-      localStorage.setItem(getStorageKey(), JSON.stringify(tasks));
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('calm-toast');
-      toast.textContent = message;
-      toast.classList.add('visible');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('visible');
-      }, 3800);
-    }
-
-    function setPillValue(id, value) {
-      const el = document.getElementById(id);
-      if (el.textContent !== String(value)) {
-        el.textContent = value;
-        el.classList.remove('bump');
-        void el.offsetWidth;
-        el.classList.add('bump');
-        setTimeout(() => el.classList.remove('bump'), 300);
-      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
     }
 
     function updateCounts() {
-      const openTasks = tasks.filter(t => !t.done);
-      setPillValue('count-all', openTasks.length);
-      setPillValue('count-low', openTasks.filter(t => t.energy === 'low').length);
-      setPillValue('count-steady', openTasks.filter(t => t.energy === 'steady').length);
-      setPillValue('count-peak', openTasks.filter(t => t.energy === 'peak').length);
+      const activeTasks = tasks.filter(t => !t.completed);
+      document.getElementById('count-all').textContent = activeTasks.length;
+      document.getElementById('count-low').textContent = activeTasks.filter(t => t.energy === 'low').length;
+      document.getElementById('count-steady').textContent = activeTasks.filter(t => t.energy === 'steady').length;
+      document.getElementById('count-deep').textContent = activeTasks.filter(t => t.energy === 'deep').length;
     }
 
-    // Gentle Botanical Celebration when finishing the last open task in an energy level
-    function triggerGentleCelebration(originEl, energyKey, allCleared) {
-      // 1. Highlight sidebar energy button(s)
-      const filterTargets = allCleared ? ['all', energyKey] : [energyKey];
-      filterTargets.forEach(filterName => {
-        const navBtn = document.querySelector(`.energy-btn[data-filter="${filterName}"]`);
-        if (navBtn) {
-          navBtn.classList.remove('celebrate-glow');
-          void navBtn.offsetWidth;
-          navBtn.classList.add('celebrate-glow');
-          setTimeout(() => navBtn.classList.remove('celebrate-glow'), 1450);
-        }
-      });
-
-      // 2. Show calm celebratory toast
-      if (allCleared) {
-        showToast('🌿 Every task for today is complete. Rest well.');
-      } else {
-        showToast(`🌿 All ${ENERGY_NAMES[energyKey]} tasks complete. Take a quiet breath.`);
-      }
-
-      if (reducedMotion || !originEl) return;
-
-      // 3. Emit gentle floating leaf & sparkle particles from the checkbox
-      const rect = originEl.getBoundingClientRect();
-      const originX = rect.left + rect.width / 2;
-      const originY = rect.top + rect.height / 2;
-      const glyphs = ['🌿', '🍃', '✨', '🌱', '🫧'];
-      const count = allCleared ? 14 : 9;
-
-      for (let i = 0; i < count; i++) {
-        const particle = document.createElement('span');
-        particle.className = 'calm-particle';
-        particle.textContent = glyphs[i % glyphs.length];
-
-        // Fan upward in a gentle arc (-145 deg to -35 deg)
-        const angle = (-Math.PI * 0.82) + (Math.PI * 0.64) * (i / Math.max(1, count - 1)) + (Math.random() - 0.5) * 0.25;
-        const distance = 36 + Math.random() * 44;
-        const dx = Math.cos(angle) * distance;
-        const dy = Math.sin(angle) * distance - 10;
-        const rot = (Math.random() - 0.5) * 70;
-        const scale = 0.8 + Math.random() * 0.45;
-        const dur = 950 + Math.random() * 400;
-
-        particle.style.left = `${originX}px`;
-        particle.style.top = `${originY}px`;
-        particle.style.setProperty('--dx', `${dx.toFixed(1)}px`);
-        particle.style.setProperty('--dy', `${dy.toFixed(1)}px`);
-        particle.style.setProperty('--rot', `${rot.toFixed(1)}deg`);
-        particle.style.setProperty('--scale', scale.toFixed(2));
-        particle.style.setProperty('--dur', `${dur.toFixed(0)}ms`);
-
-        document.body.appendChild(particle);
-        setTimeout(() => particle.remove(), dur + 60);
-      }
-    }
-
-    // Shared FLIP layout animation helper keyed by task data-id
-    function animateListFlip(mutateDOM, { duration = 360, easing = 'cubic-bezier(0.22, 1, 0.36, 1)', highlightId = null } = {}) {
-      const listEl = document.getElementById('task-list');
-      if (!listEl) {
-        mutateDOM();
-        return;
-      }
-
-      // 1. FIRST: Record positions before DOM mutation
-      const firstRects = new Map();
-      listEl.querySelectorAll('.task-item[data-id]').forEach(el => {
-        firstRects.set(el.getAttribute('data-id'), el.getBoundingClientRect());
-      });
-
-      // Perform DOM update
-      mutateDOM();
-
-      if (reducedMotion || firstRects.size === 0) return;
-
-      // 2. LAST & 3. INVERT
-      const movedElements = [];
-      listEl.querySelectorAll('.task-item[data-id]').forEach(el => {
-        const id = el.getAttribute('data-id');
-        const first = firstRects.get(id);
-        const last = el.getBoundingClientRect();
-        if (!first || !last) return;
-
-        const dy = first.top - last.top;
-        if (Math.abs(dy) < 0.5) return;
-
-        el.style.transition = 'none';
-        el.style.transform = `translate3d(0, ${dy}px, 0)`;
-        if (highlightId && id === String(highlightId)) {
-          el.style.zIndex = '2';
-        }
-        movedElements.push(el);
-      });
-
-      if (movedElements.length === 0) return;
-
-      // Force single reflow across all inverted elements
-      void listEl.offsetHeight;
-
-      // 4. PLAY
-      requestAnimationFrame(() => {
-        movedElements.forEach(el => {
-          el.style.transition = `transform ${duration}ms ${easing}`;
-          el.style.transform = '';
-
-          const cleanup = (event) => {
-            if (event && event.propertyName !== 'transform') return;
-            el.style.transition = '';
-            el.style.zIndex = '';
-            el.removeEventListener('transitionend', cleanup);
-          };
-          el.addEventListener('transitionend', cleanup);
-        });
-      });
-    }
-
-    function renderTasks() {
+    function render() {
       updateCounts();
-      const listEl = document.getElementById('task-list');
-      let visible = tasks.filter(task => {
+
+      let filtered = tasks.filter(task => {
         if (currentFilter === 'all') return true;
         return task.energy === currentFilter;
       });
 
-      const openOnly = visible.filter(t => !t.done);
-      const doneOnly = visible.filter(t => t.done);
-      visible = [
-        ...(focusTopThree ? openOnly.slice(0, 3) : openOnly),
-        ...doneOnly
-      ];
+      filtered.sort((a, b) => Number(a.completed) - Number(b.completed));
 
-      if (visible.length === 0) {
-        listEl.innerHTML = `
-          <div class="empty-state">
-            <span>🌿</span>
-            <p>Nothing waiting in this energy window. Enjoy the calm or add a task above.</p>
-          </div>
-        `;
-        isFirstRender = false;
-        return;
+      let hiddenExtra = 0;
+      if (calmFocus && filtered.length > 3) {
+        hiddenExtra = filtered.length - 3;
+        filtered = filtered.slice(0, 3);
       }
 
-      listEl.innerHTML = visible.map(task => {
-        const animClass = isFirstRender
-          ? 'initial-load'
-          : (task.id === newlyAddedId ? 'task-new' : '');
-        const checkPopClass = task.id === justCheckedId ? 'just-checked' : '';
-        const celebrateRowClass = task.id === celebratedId ? 'celebrate-row' : '';
+      if (calmFocus) {
+        calmNotice.classList.remove('hidden');
+        hiddenCount.textContent = hiddenExtra > 0 ? `${hiddenExtra} tucked away` : 'All visible';
+      } else {
+        calmNotice.classList.add('hidden');
+      }
 
-        return `
-          <div class="task-item ${task.done ? 'done' : ''} ${animClass} ${celebrateRowClass}" data-id="${task.id}">
-            <button type="button" class="drag-handle" aria-label="Reorder task" title="Drag to reorder">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <circle cx="5.5" cy="3.5" r="1.25"/>
-                <circle cx="10.5" cy="3.5" r="1.25"/>
-                <circle cx="5.5" cy="8" r="1.25"/>
-                <circle cx="10.5" cy="8" r="1.25"/>
-                <circle cx="5.5" cy="12.5" r="1.25"/>
-                <circle cx="10.5" cy="12.5" r="1.25"/>
-              </svg>
+      taskList.innerHTML = '';
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      filtered.forEach(task => {
+        const meta = ENERGY_META[task.energy] || ENERGY_META.steady;
+        const li = document.createElement('li');
+        li.className = `group flex items-center justify-between gap-3 bg-white border border-stone-200 rounded-xl px-4 py-3 transition ${
+          task.completed ? 'opacity-60 bg-stone-50' : 'hover:border-stone-300'
+        }`;
+
+        li.innerHTML = `
+          <label class="flex items-center gap-3 flex-1 cursor-pointer min-w-0">
+            <input
+              type="checkbox"
+              ${task.completed ? 'checked' : ''}
+              data-id="${task.id}"
+              class="task-check w-4 h-4 rounded border-stone-300 text-emerald-700 focus:ring-emerald-600 cursor-pointer"
+            />
+            <span class="text-sm truncate ${task.completed ? 'line-through text-stone-400' : 'text-stone-800'}">
+              ${escapeHtml(task.text)}
+            </span>
+          </label>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full border ${meta.badge}">
+              ${meta.emoji} ${meta.label}
+            </span>
+            <button
+              data-delete="${task.id}"
+              aria-label="Delete task"
+              class="delete-btn text-stone-400 hover:text-rose-600 px-1.5 py-0.5 text-xs opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition"
+            >
+              ✕
             </button>
-            <button type="button" class="task-check ${task.done ? 'checked' : ''} ${checkPopClass}" aria-label="Toggle task">
-              ${task.done ? '✓' : ''}
-            </button>
-            <span class="task-text">${escapeHtml(task.text)}</span>
-            ${task.rolled && !task.done ? '<span class="rolled-badge">🌿 Rolled gently</span>' : ''}
-            <span class="task-badge">${ENERGY_LABELS[task.energy]}</span>
-            <button type="button" class="delete-btn" aria-label="Delete task">✕</button>
           </div>
         `;
-      }).join('');
-
-      isFirstRender = false;
-      newlyAddedId = null;
-      justCheckedId = null;
-      celebratedId = null;
-
-      listEl.querySelectorAll('.task-item').forEach(row => {
-        const id = Number(row.getAttribute('data-id'));
-        const checkBtn = row.querySelector('.task-check');
-
-        checkBtn.addEventListener('click', () => {
-          const target = tasks.find(t => t.id === id);
-          if (!target) return;
-
-          const wasDone = target.done;
-          target.done = !wasDone;
-
-          let shouldCelebrate = false;
-          let allCleared = false;
-
-          if (!wasDone && target.done) {
-            justCheckedId = id;
-            const remainingInEnergy = tasks.filter(t => !t.done && t.energy === target.energy).length;
-            const remainingTotal = tasks.filter(t => !t.done).length;
-            if (remainingInEnergy === 0) {
-              shouldCelebrate = true;
-              allCleared = remainingTotal === 0;
-              celebratedId = id;
-            }
-          }
-
-          // Reorder: move toggled task to top of completed section (if done) or bottom of open section (if unchecked)
-          const remaining = tasks.filter(t => t.id !== id);
-          const openTasks = remaining.filter(t => !t.done);
-          const doneTasks = remaining.filter(t => t.done);
-
-          tasks = target.done
-            ? [...openTasks, target, ...doneTasks]
-            : [...openTasks, target, ...doneTasks];
-
-          saveTasks();
-
-          if (shouldCelebrate) {
-            triggerGentleCelebration(checkBtn, target.energy, allCleared);
-          }
-
-          animateListFlip(() => {
-            renderTasks();
-          }, {
-            duration: 400,
-            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            highlightId: id
-          });
-        });
-
-        row.querySelector('.delete-btn').addEventListener('click', () => {
-          row.classList.add('task-removing');
-          setTimeout(() => {
-            tasks = tasks.filter(t => t.id !== id);
-            saveTasks();
-            animateListFlip(() => renderTasks(), { duration: 280 });
-          }, 240);
-        });
+        taskList.appendChild(li);
       });
     }
 
@@ -1298,258 +259,80 @@
       return div.innerHTML;
     }
 
-    // Reorder underlying tasks array to match DOM order after drag-and-drop
-    function syncTaskOrderFromDOM(orderedVisibleIds) {
-      const visibleSet = new Set(orderedVisibleIds);
-      const idToTask = new Map(tasks.map(t => [t.id, t]));
-      let visibleIndex = 0;
-
-      const updated = tasks.map(task => {
-        if (visibleSet.has(task.id)) {
-          const nextId = orderedVisibleIds[visibleIndex++];
-          return idToTask.get(nextId);
-        }
-        return task;
-      });
-
-      // Keep open tasks above completed tasks
-      tasks = sortTasksByCompletion(updated);
-      saveTasks();
-    }
-
-    // Initialize Auth Guard & Workspace
-    (async () => {
-      currentUser = await requireAuth();
-      if (!currentUser) return;
-
-      const firstName = currentUser.user_metadata?.first_name || currentUser.email.split('@')[0];
-      document.getElementById('workspace-greeting').textContent = `Welcome back, ${firstName} 🌿`;
-      document.getElementById('user-display-name').textContent = firstName;
-      document.getElementById('user-display-email').textContent = currentUser.email;
-      document.getElementById('user-avatar').textContent = firstName.charAt(0).toUpperCase();
-
-      const today = new Date();
-      document.getElementById('today-date').textContent = today.toLocaleDateString('en-GB', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
-
-      loadTasks();
-      renderTasks();
-      document.body.classList.add('ready');
-    })();
-
-    // Add new task
-    document.getElementById('capture-form').addEventListener('submit', (e) => {
+    taskForm.addEventListener('submit', e => {
       e.preventDefault();
-      const input = document.getElementById('task-input');
-      const energy = document.getElementById('task-energy').value;
-      const text = input.value.trim();
+      const text = taskInput.value.trim();
       if (!text) return;
 
-      const newId = Date.now();
-      newlyAddedId = newId;
-      tasks.unshift({ id: newId, text, energy, done: false, rolled: false });
-      input.value = '';
+      tasks.unshift({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        text,
+        energy: energySelect.value,
+        completed: false
+      });
+
+      taskInput.value = '';
       saveTasks();
-      animateListFlip(() => renderTasks(), { duration: 300 });
+      render();
     });
 
-    // Energy filter buttons
-    document.querySelectorAll('.energy-btn').forEach(btn => {
+    taskList.addEventListener('change', e => {
+      if (!e.target.classList.contains('task-check')) return;
+      const id = e.target.dataset.id;
+      const task = tasks.find(t => t.id === id);
+      if (task) {
+        task.completed = e.target.checked;
+        saveTasks();
+        render();
+      }
+    });
+
+    taskList.addEventListener('click', e => {
+      if (!e.target.classList.contains('delete-btn')) return;
+      const id = e.target.dataset.delete;
+      tasks = tasks.filter(t => t.id !== id);
+      saveTasks();
+      render();
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.energy-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.getAttribute('data-filter');
-        if (currentFilter !== 'all') {
-          document.getElementById('task-energy').value = currentFilter;
-        }
-        renderTasks();
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-emerald-50', 'text-emerald-900');
+          b.classList.add('text-stone-600');
+        });
+        btn.classList.add('bg-emerald-50', 'text-emerald-900');
+        btn.classList.remove('text-stone-600');
+        render();
       });
     });
 
-    // Calm Focus Queue toggle
-    document.getElementById('focus-mode-toggle').addEventListener('change', (e) => {
-      focusTopThree = e.target.checked;
-      animateListFlip(() => renderTasks(), { duration: 320 });
+    calmToggle.addEventListener('click', () => {
+      calmFocus = !calmFocus;
+      calmToggle.textContent = calmFocus ? '[+]' : '[-]';
+      calmToggle.setAttribute('aria-pressed', String(calmFocus));
+      calmToggle.classList.toggle('bg-emerald-700', calmFocus);
+      calmToggle.classList.toggle('text-white', calmFocus);
+      calmToggle.classList.toggle('border-emerald-700', calmFocus);
+      render();
     });
 
-    // Gentle Wind-Down rollover (zero red overdue badges)
-    document.getElementById('wind-down-btn').addEventListener('click', () => {
-      const openCount = tasks.filter(t => !t.done).length;
-      tasks = tasks.filter(t => !t.done).map(t => ({ ...t, rolled: true }));
-      saveTasks();
-      renderTasks();
-      if (openCount > 0) {
-        showToast(`🕊️ Completed tasks cleared. ${openCount} open task${openCount === 1 ? '' : 's'} rolled forward gently—zero guilt.`);
-      } else {
-        showToast('🌿 All clear! Enjoy your rest.');
+    document.getElementById('profile-btn').addEventListener('click', () => {
+      const nextName = prompt('Enter your workspace name:', userName);
+      if (nextName && nextName.trim()) {
+        userName = nextName.trim();
+        localStorage.setItem(USER_KEY, userName);
+        renderProfile();
       }
     });
 
-    // Log out
     document.getElementById('logout-btn').addEventListener('click', () => {
-      signOutUser();
+      window.location.href = './index.html';
     });
 
-    // FLIP Drag-and-Drop Reordering
-    (() => {
-      const list = document.getElementById('task-list');
-      if (!list) return;
-
-      let activeItem = null;
-      let clone = null;
-      let offsetY = 0;
-      let pointerId = null;
-
-      list.addEventListener('pointerdown', (e) => {
-        const handle = e.target.closest('.drag-handle');
-        if (!handle || (e.button !== 0 && e.pointerType === 'mouse')) return;
-
-        const item = handle.closest('.task-item');
-        if (!item) return;
-
-        e.preventDefault();
-        isDraggingTask = true;
-        activeItem = item;
-        pointerId = e.pointerId;
-        handle.setPointerCapture(pointerId);
-
-        // Clear any leftover entrance animation or hover tilt
-        list.querySelectorAll('.task-item').forEach(el => {
-          el.classList.remove('initial-load', 'task-new', 'celebrate-row');
-          el.style.setProperty('--tilt-x', '0deg');
-          el.style.setProperty('--tilt-y', '0deg');
-          el.style.setProperty('--tilt-lift', '0px');
-          el.style.setProperty('--tilt-scale', '1');
-        });
-
-        const rect = item.getBoundingClientRect();
-        offsetY = e.clientY - rect.top;
-
-        // Create floating clone
-        clone = item.cloneNode(true);
-        clone.classList.add('task-drag-clone');
-        clone.style.width = `${rect.width}px`;
-        clone.style.height = `${rect.height}px`;
-        clone.style.left = `${rect.left}px`;
-        clone.style.top = `${rect.top}px`;
-        document.body.appendChild(clone);
-
-        // Turn original item into dashed placeholder
-        item.classList.add('drag-placeholder');
-        list.classList.add('is-dragging');
-      });
-
-      window.addEventListener('pointermove', (e) => {
-        if (!activeItem || !clone || e.pointerId !== pointerId) return;
-
-        const currentTop = e.clientY - offsetY;
-        clone.style.top = `${currentTop}px`;
-
-        const siblings = Array.from(list.querySelectorAll('.task-item:not(.drag-placeholder)'));
-        let targetEl = null;
-        let insertBefore = false;
-
-        for (const sibling of siblings) {
-          const box = sibling.getBoundingClientRect();
-          const midY = box.top + box.height / 2;
-          if (e.clientY < midY) {
-            targetEl = sibling;
-            insertBefore = true;
-            break;
-          }
-        }
-
-        if (insertBefore && targetEl && activeItem.nextElementSibling !== targetEl) {
-          animateListFlip(() => list.insertBefore(activeItem, targetEl), { duration: 260 });
-        } else if (!insertBefore && list.lastElementChild !== activeItem) {
-          animateListFlip(() => list.appendChild(activeItem), { duration: 260 });
-        }
-      });
-
-      function endDrag(e) {
-        if (!activeItem || (e && e.pointerId !== undefined && e.pointerId !== pointerId)) return;
-
-        const item = activeItem;
-        const floatingClone = clone;
-        activeItem = null;
-        clone = null;
-        pointerId = null;
-
-        const newOrderIds = Array.from(list.querySelectorAll('.task-item')).map(el => Number(el.getAttribute('data-id')));
-        syncTaskOrderFromDOM(newOrderIds);
-
-        // Snap DOM cleanly if an open task was dropped below a completed task
-        animateListFlip(() => renderTasks(), { duration: 260 });
-
-        const targetEl = list.querySelector(`.task-item[data-id="${item.getAttribute('data-id')}"]`) || item;
-        const targetRect = targetEl.getBoundingClientRect();
-
-        if (floatingClone && !reducedMotion) {
-          floatingClone.style.transition = 'top 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease';
-          floatingClone.style.top = `${targetRect.top}px`;
-          floatingClone.style.transform = 'scale(1)';
-          floatingClone.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.04)';
-
-          setTimeout(() => {
-            floatingClone.remove();
-            targetEl.classList.remove('drag-placeholder');
-            list.classList.remove('is-dragging');
-            isDraggingTask = false;
-          }, 220);
-        } else {
-          if (floatingClone) floatingClone.remove();
-          targetEl.classList.remove('drag-placeholder');
-          list.classList.remove('is-dragging');
-          isDraggingTask = false;
-        }
-      }
-
-      window.addEventListener('pointerup', endDrag);
-      window.addEventListener('pointercancel', endDrag);
-    })();
-  </script>
-
-  <script>
-    (() => {
-      const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-      const list = document.getElementById('task-list');
-      if (reducedMotion || !finePointer || !list) return;
-
-      const reset = (item) => {
-        item.style.setProperty('--tilt-x', '0deg');
-        item.style.setProperty('--tilt-y', '0deg');
-        item.style.setProperty('--tilt-scale', '1');
-      };
-
-      list.addEventListener('pointermove', (event) => {
-        if (typeof isDraggingTask !== 'undefined' && isDraggingTask) return;
-        const target = event.target;
-        if (!target || typeof target.closest !== 'function') return;
-        const item = target.closest('.task-item');
-        if (!item) return;
-
-        list.querySelectorAll('.task-item').forEach((other) => {
-          if (other !== item) reset(other);
-        });
-
-        const rect = item.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-
-        item.style.setProperty('--tilt-x', `${(-y * 5).toFixed(2)}deg`);
-        item.style.setProperty('--tilt-y', `${(x * 6).toFixed(2)}deg`);
-        item.style.setProperty('--tilt-scale', '1.01');
-      });
-
-      list.addEventListener('pointerleave', () => {
-        list.querySelectorAll('.task-item').forEach(reset);
-      });
-    })();
+    renderProfile();
+    render();
   </script>
 </body>
 </html>
