@@ -1,495 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Workspace — Epact</title>
-<link rel="stylesheet" href="./welcome.css" />
-<script>
-(function(){try{var s=localStorage.getItem('epact_v1_theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){}})();
-</script>
-<style>
-body{min-height:100vh;display:flex;background:var(--bg);color:var(--text-main);overflow-x:hidden}
-.sidebar{width:248px;background:var(--subtle-bg);border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;padding:.85rem .65rem;flex-shrink:0;position:sticky;top:0;height:100vh;user-select:none;overflow-y:auto}
-.brand-row{display:flex;align-items:center;justify-content:space-between;padding:.4rem .55rem;border-radius:6px;text-decoration:none;color:var(--text-main)}
-.brand-row:hover{background:var(--hover-bg)}
-.brand-left{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.96rem;letter-spacing:-.02em}
-.version-tag{font-size:.7rem;font-weight:600;color:var(--text-muted);background:var(--hover-bg);border:1px solid var(--border);padding:.08rem .42rem;border-radius:4px}
-.nav-group{margin-top:1.25rem}
-.nav-label{font-size:.72rem;font-weight:600;color:var(--text-muted);padding:.25rem .55rem;letter-spacing:.02em}
-.filter-stack{display:flex;flex-direction:column;gap:2px;margin-top:.2rem}
-.side-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:.44rem .55rem;border:none;border-radius:6px;background:transparent;color:var(--text-muted);font-family:inherit;font-size:.86rem;font-weight:500;cursor:pointer;text-decoration:none;transition:background .12s ease,color .12s ease}
-.side-btn:hover{background:var(--hover-bg);color:var(--text-main)}
-.side-btn.active{background:var(--hover-bg);color:var(--text-main);font-weight:600}
-.side-btn-left{display:flex;align-items:center;gap:.55rem}
-.side-count{font-size:.75rem;color:var(--text-muted)}
-.side-card{margin-top:1rem;padding:.7rem;border-radius:8px;border:1px solid var(--border);background:var(--bg)}
-.side-card-head{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;font-weight:600;margin-bottom:.3rem}
-.calm-switch{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;padding:.12rem .42rem;border-radius:4px;border:1px solid var(--border);background:var(--subtle-bg);color:var(--text-main);cursor:pointer}
-.calm-switch.active{background:var(--btn-bg);border-color:var(--btn-bg);color:#fff}
-.side-card-text{font-size:.76rem;color:var(--text-muted);line-height:1.42}
-.winddown-btn{margin-top:.55rem;width:100%;padding:.42rem .6rem;border-radius:6px;border:1px solid var(--border);background:var(--subtle-bg);color:var(--text-main);font-family:inherit;font-size:.8rem;font-weight:500;cursor:pointer;text-align:left;transition:background .12s ease}
-.winddown-btn:hover{background:var(--hover-bg)}
-.sidebar-footer{border-top:1px solid var(--border);padding-top:.6rem;display:flex;flex-direction:column;gap:2px;margin-top:1rem}
-.profile-row{display:flex;align-items:center;gap:.55rem;padding:.42rem .55rem;border-radius:6px;border:none;background:transparent;cursor:pointer;width:100%;text-align:left;font-family:inherit}
-.profile-row:hover{background:var(--hover-bg)}
-.avatar-dot{width:22px;height:22px;border-radius:50%;background:var(--btn-bg);color:#fff;font-size:.74rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.profile-name{font-size:.85rem;font-weight:500;color:var(--text-main);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.canvas{flex:1;display:flex;flex-direction:column;min-width:0}
-.topbar{height:46px;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
-.crumbs{display:flex;align-items:center;gap:.4rem;font-size:.84rem;color:var(--text-muted)}
-.crumbs a{color:var(--text-muted);text-decoration:none;padding:.2rem .4rem;border-radius:5px}
-.crumbs a:hover{background:var(--hover-bg);color:var(--text-main)}
-.crumb-now{color:var(--text-main);font-weight:500}
-.topbar-right{display:flex;align-items:center;gap:.35rem}
-.top-link{background:transparent;border:none;color:var(--text-main);font-family:inherit;font-size:.84rem;font-weight:500;padding:.3rem .6rem;border-radius:5px;cursor:pointer;text-decoration:none}
-.top-link:hover{background:var(--hover-bg)}
-.doc{max-width:760px;width:100%;margin:0 auto;padding:2.25rem 2rem 6rem}
-.doc-date{font-size:.82rem;color:var(--text-muted);margin-bottom:.55rem}
-.doc-title{font-size:clamp(1.9rem,4vw,2.45rem);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-bottom:1.25rem}
-.checkin-box{background:var(--subtle-bg);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1.5rem}
-.checkin-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem;gap:.5rem;flex-wrap:wrap}
-.checkin-title{font-size:.85rem;font-weight:600;color:var(--text-main)}
-.checkin-sub{font-size:.8rem;color:var(--text-muted)}
-.battery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
-.battery-pill{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;padding:.6rem .75rem;border-radius:7px;border:1px solid var(--border);background:var(--bg);color:var(--text-main);cursor:pointer;text-align:left;font-family:inherit;transition:background .15s ease,border-color .15s ease}
-.battery-pill:hover{background:var(--hover-bg)}
-.battery-pill.active{background:var(--btn-bg);border-color:var(--btn-bg);color:#fff}
-.battery-pill strong{font-size:.88rem;font-weight:600}
-.battery-pill span{font-size:.75rem;color:var(--text-muted)}
-.battery-pill.active span{color:rgba(255,255,255,.78)}
-.spotlight-card{display:flex;align-items:center;justify-content:space-between;gap:.85rem;padding:.85rem 1rem;border:1px solid var(--border);border-radius:9px;background:var(--bg);margin-bottom:1.5rem;box-shadow:0 4px 14px rgba(0,0,0,.025)}
-.spotlight-card.hidden{display:none}
-.spotlight-left{display:flex;align-items:center;gap:.75rem;min-width:0}
-.spotlight-kicker{display:block;font-size:.74rem;color:var(--text-muted)}
-.spotlight-task{font-size:.95rem;font-weight:600;color:var(--text-main)}
-.gentle-callout{display:none;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1rem;border-radius:8px;background:var(--subtle-bg);border:1px solid var(--border);margin-bottom:1.25rem;font-size:.85rem;color:var(--text-muted)}
-.gentle-callout.visible{display:flex}
-.add-bar{display:flex;align-items:center;gap:.5rem;padding:.45rem .55rem;border:1px solid var(--border);border-radius:8px;background:var(--subtle-bg);margin-bottom:1rem;transition:background .15s ease,border-color .15s ease}
-.add-bar:focus-within{background:var(--bg);border-color:var(--text-main)}
-.add-bar input{flex:1;border:none;background:transparent;font-family:inherit;font-size:.93rem;color:var(--text-main);padding:.35rem .4rem;outline:none;min-width:0}
-.add-bar select{border:1px solid var(--border);background:var(--bg);border-radius:6px;padding:.35rem .55rem;font-family:inherit;font-size:.82rem;color:var(--text-main);cursor:pointer;outline:none}
-.add-submit{background:var(--btn-bg);color:#fff;border:none;border-radius:6px;padding:.4rem .85rem;font-family:inherit;font-size:.84rem;font-weight:500;cursor:pointer;transition:background .15s ease}
-.add-submit:hover{background:var(--btn-hover)}
-.task-list{display:flex;flex-direction:column;gap:.55rem}
-.task-row{display:flex;align-items:center;gap:.8rem;padding:.8rem .95rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);transition:transform .18s ease,background .15s ease}
-.task-row:hover{transform:translateX(3px);background:var(--subtle-bg)}
-.check-btn{background:transparent;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;flex-shrink:0}
-.task-title{flex:1;font-size:.94rem;font-weight:500;color:var(--text-main);word-break:break-word;cursor:text}
-.task-row.done .task-title{text-decoration:line-through;color:var(--text-muted)}
-.rollover-badge{font-size:.74rem;color:var(--text-muted);background:var(--subtle-bg);border:1px solid var(--border);padding:.15rem .5rem;border-radius:5px}
-.energy-tag{font-family:inherit;font-size:.78rem;padding:.22rem .6rem;border-radius:6px;background:var(--hover-bg);color:var(--text-muted);border:1px solid transparent;font-weight:500;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
-.energy-tag:hover{border-color:var(--border);color:var(--text-main)}
-.row-action{background:transparent;border:none;color:var(--text-muted);font-size:.8rem;padding:.2rem .42rem;border-radius:5px;cursor:pointer;opacity:0;transition:opacity .15s ease,background .15s ease}
-.task-row:hover .row-action{opacity:1}
-.row-action:hover{background:var(--hover-bg);color:var(--text-main)}
-.empty-doc{text-align:center;padding:3rem 1.5rem;border:1px dashed var(--border);border-radius:10px;background:var(--subtle-bg);color:var(--text-muted);font-size:.92rem}
-.empty-doc.hidden{display:none}
-.doc-footer-bar{margin-top:1.5rem;display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:var(--text-muted);flex-wrap:wrap;gap:.5rem}
-.quiet-link-btn{background:transparent;border:1px solid var(--border);color:var(--text-muted);font-family:inherit;font-size:.78rem;padding:.3rem .65rem;border-radius:6px;cursor:pointer}
-.quiet-link-btn:hover{background:var(--hover-bg);color:var(--text-main)}
-.quiet-link-btn.hidden{display:none}
-.quiet-link-btn.on{background:var(--btn-bg);color:#fff;border-color:var(--btn-bg)}
-
-/* Daily Spark */
-.spark-card{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;padding:1.1rem 1.2rem;margin-bottom:1.5rem;border-radius:14px;border:1px solid var(--border);background:linear-gradient(135deg,#f4f8f1 0%,#fbf7ee 100%)}
-.ring{--p:0;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#4f8a5b calc(var(--p)*1%),#e4e4df 0);transition:background .4s}
-.ring::before{content:"";grid-area:1/1;width:58px;height:58px;border-radius:50%;background:#fbfaf5}
-.ring span{grid-area:1/1;z-index:1;font-weight:700;font-size:.95rem}
-.spark-kicker{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
-.spark-nudge{font-size:1rem;font-weight:600;margin:.15rem 0 .25rem;line-height:1.35}
-.spark-quote{font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem;line-height:1.4}
-.spark-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
-.intent-input{flex:1;min-width:160px;border:none;border-bottom:1px dashed var(--border);background:transparent;font:inherit;font-size:.88rem;padding:.25rem 0;outline:none;color:var(--text-main)}
-.intent-input:focus{border-bottom-color:var(--text-main)}
-.streak-chip{font-size:.78rem;padding:.2rem .6rem;border-radius:999px;background:#fff;border:1px solid var(--border);white-space:nowrap;color:#222}
-.cheer{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--btn-bg);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.88rem;transition:all .3s;pointer-events:none;z-index:99}
-.cheer.show{opacity:1;transform:translate(-50%,0)}
-
-/* Pomodoro */
-.pomo{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;padding:.9rem 1.1rem;margin-bottom:1.5rem;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
-.pomo.break{background:var(--subtle-bg)}
-.pomo-ring{--p:0;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#4f8a5b calc(var(--p)*1%),var(--border) 0)}
-.pomo.break .pomo-ring{background:conic-gradient(#6b7fd7 calc(var(--p)*1%),var(--border) 0)}
-.pomo-ring::before{content:"";grid-area:1/1;width:74px;height:74px;border-radius:50%;background:var(--bg)}
-.pomo.break .pomo-ring::before{background:var(--subtle-bg)}
-.pomo-time{grid-area:1/1;z-index:1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.15rem;font-weight:700}
-.pomo-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.15rem}
-.pomo-mode{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
-.pomo select{font:inherit;font-size:.74rem;padding:.15rem .3rem;border:1px solid var(--border);border-radius:5px;background:var(--bg);color:var(--text-main)}
-.pomo-task{font-size:.92rem;font-weight:600;margin-bottom:.15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pomo-meta{font-size:.74rem;color:var(--text-muted);margin-bottom:.55rem}
-.pomo-btns{display:flex;gap:.4rem;flex-wrap:wrap}
-.pomo-btns .add-submit{padding:.35rem .9rem}
-
-/* Planner */
-.planner{margin-top:2.25rem;border-top:1px solid var(--border);padding-top:1.25rem}
-.plan-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;gap:.5rem;flex-wrap:wrap}
-.plan-head h2{font-size:1.1rem;letter-spacing:-.02em}
-.plan-nav{display:flex;gap:.35rem;align-items:center}
-.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;margin-bottom:1rem}
-.day-cell{border:1px solid var(--border);border-radius:8px;padding:.45rem;min-height:84px;background:var(--bg);cursor:pointer;font-size:.72rem;transition:background .12s,border-color .12s;min-width:0}
-.day-cell:hover{background:var(--subtle-bg)}
-.day-cell.sel{border-color:var(--text-main);background:var(--subtle-bg)}
-.day-cell.today .dn{background:var(--btn-bg);color:#fff}
-.day-cell.over{outline:2px dashed #4f8a5b;background:#f1f7ee}
-.dn{display:inline-block;font-weight:600;padding:0 .35rem;border-radius:4px;margin-bottom:.25rem}
-.chip{display:block;min-height:22px;line-height:1.5;font-size:.7rem;padding:.1rem .3rem;margin-top:2px;border-radius:4px;background:var(--hover-bg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-.chip.low{border-left:3px solid #8fb996}.chip.steady{border-left:3px solid #e0b84f}.chip.deep{border-left:3px solid #6b7fd7}
-.chip.picked,.block.picked{outline:2px solid #4f8a5b;box-shadow:0 0 0 4px rgba(79,138,91,.18)}
-.plan-body{display:grid;grid-template-columns:1fr 200px;gap:1rem}
-.timeline{position:relative;border:1px solid var(--border);border-radius:8px;background:var(--bg);overflow:hidden}
-.hour{height:48px;border-top:1px solid var(--border);font-size:.68rem;color:var(--text-muted);padding:2px 6px}
-.hour:first-child{border-top:none}
-.hour.over{background:#f1f7ee}
-.block{position:absolute;left:52px;right:8px;border-radius:6px;padding:.2rem .5rem;font-size:.78rem;font-weight:500;overflow:hidden;cursor:grab;display:flex;justify-content:space-between;gap:.3rem;color:#1d1d1b;border:1px solid rgba(0,0,0,.08)}
-.block.low{background:#dcebdf}.block.steady{background:#f6e8bf}.block.deep{background:#dbe0f7}
-.block.done{opacity:.5;text-decoration:line-through}
-.block button{background:none;border:none;cursor:pointer;color:inherit;opacity:.6}
-.now-line{position:absolute;left:0;right:0;height:2px;background:#d9534f;pointer-events:none}
-.tray{border:1px dashed var(--border);border-radius:8px;padding:.6rem;background:var(--subtle-bg);font-size:.78rem;align-self:start}
-.tray h3{font-size:.78rem;margin-bottom:.4rem}
-.tray .chip{padding:.3rem .4rem;background:var(--bg);border:1px solid var(--border)}
-.tray select{width:100%;margin-top:.5rem;font:inherit;font-size:.76rem;padding:.2rem}
-.pick-bar{display:none;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem;padding:.55rem .8rem;border-radius:8px;background:#f1f7ee;border:1px solid #cfe3c8;font-size:.82rem;color:#222}
-.pick-bar.visible{display:flex}
-.pick-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.has-pick .day-cell,.has-pick .timeline{cursor:copy}
-.remind-ctl{display:flex;align-items:center;gap:.35rem;margin-right:.5rem}
-.remind-ctl select{font:inherit;font-size:.78rem;padding:.25rem .4rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text-main)}
-.remind-toast{position:fixed;right:16px;bottom:16px;z-index:120;max-width:320px;padding:.85rem 1rem;border-radius:12px;background:var(--bg);border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.14);animation:rt-in .25s ease}
-.remind-toast strong{display:block;font-size:.9rem;margin-bottom:.15rem}
-.remind-toast p{font-size:.8rem;color:var(--text-muted);margin-bottom:.6rem}
-.remind-toast .rt-actions{display:flex;gap:.4rem}
-@keyframes rt-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-/* Recurring */
-.recur{margin-bottom:1rem;border:1px solid var(--border);border-radius:8px;background:var(--subtle-bg)}
-.recur summary{cursor:pointer;padding:.55rem .8rem;font-size:.85rem;font-weight:600}
-.recur-body{padding:0 .8rem .8rem}
-.recur-form{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
-.recur-form input[type=text]{flex:1;min-width:150px}
-.recur-form input,.recur-form select{font:inherit;font-size:.82rem;padding:.35rem .5rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text-main)}
-.dow{display:flex;gap:3px}
-.dow button{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--bg);font:inherit;font-size:.74rem;cursor:pointer;color:var(--text-muted)}
-.dow button.on{background:var(--btn-bg);border-color:var(--btn-bg);color:#fff}
-.recur-presets{display:flex;gap:.3rem}
-.recur-list{margin-top:.7rem;display:flex;flex-direction:column;gap:.35rem}
-.recur-item{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.4rem .6rem;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-size:.8rem}
-.recur-item small{color:var(--text-muted)}
-
-/* Weekly review */
-.rv-back{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:150;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:4vh 1rem}
-.rv-back.open{display:flex}
-.rv{background:var(--bg);width:100%;max-width:640px;border-radius:14px;padding:1.4rem 1.5rem 1.6rem;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.2)}
-.rv-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.25rem}
-.rv-head h2{font-size:1.25rem;letter-spacing:-.02em}
-.rv-range{font-size:.82rem;color:var(--text-muted);margin-bottom:1rem}
-.rv-msg{padding:.8rem 1rem;border-radius:10px;background:linear-gradient(135deg,#f4f8f1,#fbf7ee);border:1px solid var(--border);font-size:.95rem;font-weight:600;line-height:1.4;margin-bottom:1rem;color:#222}
-.rv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1.1rem}
-.rv-stat{border:1px solid var(--border);border-radius:8px;padding:.6rem;text-align:center}
-.rv-stat b{display:block;font-size:1.3rem}
-.rv-stat span{font-size:.7rem;color:var(--text-muted)}
-.rv-chart{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;align-items:end;height:130px;margin-bottom:1.1rem}
-.rv-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.72rem;color:var(--text-muted)}
-.rv-bar{width:70%;min-height:3px;border-radius:5px 5px 0 0;background:#4f8a5b;transition:height .4s}
-.rv-bar.best{background:#e0b84f}
-.rv-bar.zero{background:var(--hover-bg)}
-.rv-mix{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--hover-bg);margin:.35rem 0 .3rem}
-.rv-mix i{display:block;height:100%}
-.rv-legend{font-size:.74rem;color:var(--text-muted);margin-bottom:1.1rem}
-.rv label{display:block;font-size:.8rem;font-weight:600;margin:.6rem 0 .25rem}
-.rv textarea{width:100%;min-height:62px;font:inherit;font-size:.86rem;padding:.5rem .6rem;border:1px solid var(--border);border-radius:8px;resize:vertical;background:var(--subtle-bg);color:var(--text-main)}
-.rv-foot{display:flex;justify-content:space-between;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
-
-/* Theme switch */
-.theme-switch{display:inline-flex;align-items:center;gap:.4rem;background:transparent;border:none;cursor:pointer;padding:.3rem .45rem;border-radius:5px;font-size:.8rem;color:var(--text-main)}
-.theme-switch:hover{background:var(--hover-bg)}
-.ts-track{position:relative;width:36px;height:20px;border-radius:999px;background:var(--border);transition:background .2s}
-.ts-thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:10px;line-height:1;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.theme-switch[aria-checked="true"] .ts-track{background:var(--btn-bg)}
-.theme-switch[aria-checked="true"] .ts-thumb{transform:translateX(16px)}
-.theme-switch:focus-visible{outline:2px solid var(--btn-bg);outline-offset:2px}
-
-/* Dark theme */
-:root[data-theme="dark"]{color-scheme:dark;--bg:#191919;--subtle-bg:#202020;--hover-bg:#2b2b2a;--border:#3a3a38;--text-main:#ececea;--text-muted:#9b9b96;--btn-bg:#4f8a5b;--btn-hover:#5c9c69}
-:root[data-theme="dark"] body{background:var(--bg);color:var(--text-main)}
-:root[data-theme="dark"] .topbar{background:rgba(25,25,25,.92)}
-:root[data-theme="dark"] .spark-card,:root[data-theme="dark"] .rv-msg{background:linear-gradient(135deg,#1f2a22,#2a271e);color:var(--text-main)}
-:root[data-theme="dark"] .ring{background:conic-gradient(#6fb07c calc(var(--p)*1%),#3a3a38 0)}
-:root[data-theme="dark"] .ring::before{background:#202420}
-:root[data-theme="dark"] .streak-chip{background:var(--bg);color:var(--text-main)}
-:root[data-theme="dark"] .pick-bar,:root[data-theme="dark"] .day-cell.over,:root[data-theme="dark"] .hour.over{background:#1f2e23;border-color:#3b5a43;color:var(--text-main)}
-:root[data-theme="dark"] .block{color:#ececea;border-color:rgba(255,255,255,.1)}
-:root[data-theme="dark"] .block.low{background:#294032}
-:root[data-theme="dark"] .block.steady{background:#4a4023}
-:root[data-theme="dark"] .block.deep{background:#2c3358}
-:root[data-theme="dark"] .rv-back{background:rgba(0,0,0,.6)}
-:root[data-theme="dark"] .remind-toast,:root[data-theme="dark"] .rv{box-shadow:0 12px 40px rgba(0,0,0,.55)}
-:root[data-theme="dark"] .spotlight-card{box-shadow:none}
-@media(prefers-reduced-motion:no-preference){body,.sidebar,.topbar,.task-row,.side-card,.checkin-box,.spark-card,.day-cell,.timeline,.battery-pill{transition:background-color .25s ease,border-color .25s ease,color .25s ease}}
-
-@media(max-width:768px){
-body{flex-direction:column}
-.sidebar{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--border)}
-.doc{padding:1.5rem 1.25rem 4rem}
-.battery-grid{grid-template-columns:1fr}
-.row-action{opacity:.75}
-.spark-card{grid-template-columns:1fr}
-.plan-body{grid-template-columns:1fr}
-.week-strip{grid-template-columns:repeat(7,minmax(46px,1fr));overflow-x:auto}
-.remind-toast{left:12px;right:12px;max-width:none}
-.rv-stats{grid-template-columns:repeat(2,1fr)}.rv{padding:1.1rem}
-.pick-bar{position:sticky;top:46px;z-index:30}
-}
-@media(pointer:coarse){.chip{min-height:34px;font-size:.78rem}.day-cell{min-height:96px}}
-@media(max-width:480px){.pomo{grid-template-columns:1fr;justify-items:start}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Epact is a calm, energy-aware workspace built around your battery, not a ticking clock." />
+  <title>Today — Epact v2</title>
+  <link rel="stylesheet" href="./welcome.css" />
+  <link rel="stylesheet" href="./app.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('epact_v1_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (error) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    }());
+  </script>
 </head>
-<body>
-
-<aside class="sidebar">
-  <div>
-    <a href="./index.html" class="brand-row">
-      <span class="brand-left">🌿 Epact</span>
-      <span class="version-tag">v1</span>
-    </a>
-
-    <div class="nav-group">
-      <div class="nav-label">Your battery today</div>
-      <div class="filter-stack" role="tablist" aria-label="Energy filters">
-        <button type="button" data-filter="all" class="side-btn active"><span class="side-btn-left"><span>🫧</span> All tasks</span><span id="count-all" class="side-count">0</span></button>
-        <button type="button" data-filter="low" class="side-btn"><span class="side-btn-left"><span>🪫</span> Low battery</span><span id="count-low" class="side-count">0</span></button>
-        <button type="button" data-filter="steady" class="side-btn"><span class="side-btn-left"><span>⚡</span> Steady flow</span><span id="count-steady" class="side-count">0</span></button>
-        <button type="button" data-filter="deep" class="side-btn"><span class="side-btn-left"><span>🚀</span> Deep focus</span><span id="count-deep" class="side-count">0</span></button>
+<body class="epact-app">
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a class="app-brand" href="./index.html" aria-label="Epact home">🌿 Epact <span>v2</span></a>
+      <nav class="app-tabs" aria-label="Workspace views">
+        <button class="app-tab is-active" type="button" data-view="today" aria-current="page">Today</button>
+        <button class="app-tab" type="button" data-view="calendar">Paper Calendar</button>
+        <button class="app-tab" type="button" data-view="journal">Journal</button>
+        <button class="app-tab" type="button" data-view="notes">Notes</button>
+      </nav>
+      <div class="app-header-actions">
+        <button id="theme-toggle" class="header-action" type="button" aria-label="Toggle dark mode" aria-pressed="false"><span aria-hidden="true">D</span> <span id="theme-label">Dark</span></button>
+        <a class="header-action" href="./index.html">Home</a>
+        <button id="logout-button" class="header-action" type="button">Log out</button>
       </div>
-    </div>
-
-    <div class="side-card">
-      <div class="side-card-head">
-        <span>🎯 Calm Focus (Top 3)</span>
-        <button id="calm-toggle" type="button" aria-pressed="false" class="calm-switch">[-]</button>
-      </div>
-      <p class="side-card-text">Hide extra tasks and show only 3 realistic items at a time.</p>
-    </div>
-
-    <div class="side-card">
-      <div class="side-card-head"><span>🕊 Gentle Wind-Down</span></div>
-      <p class="side-card-text">Done for today? Roll unfinished tasks to tomorrow without overdue warnings or guilt.</p>
-      <button id="winddown-btn" type="button" class="winddown-btn">Roll unfinished forward →</button>
-    </div>
-  </div>
-
-  <div class="sidebar-footer">
-    <button id="profile-btn" type="button" class="profile-row" title="Click to set your name">
-      <span id="user-avatar" class="avatar-dot">A</span>
-      <span id="user-label" class="profile-name">Aerjet</span>
-    </button>
-    <a href="./manifesto.html" class="side-btn"><span class="side-btn-left"><span>📜</span> Manifesto</span></a>
-    <a href="./index.html" class="side-btn"><span class="side-btn-left"><span>←</span> Home</span></a>
-    <button id="logout-btn" type="button" class="side-btn"><span class="side-btn-left"><span>↪</span> Log out</span></button>
-  </div>
-</aside>
-
-<div class="canvas">
-  <header class="topbar">
-    <div class="crumbs">
-      <a href="./index.html">🌿 Epact</a><span>/</span><span class="crumb-now">Today</span>
-    </div>
-    <div class="topbar-right">
-      <a href="./changelog.html" class="top-link">Changelog</a>
-      <a href="./index.html" class="top-link">Home</a>
-      <button id="top-logout-btn" type="button" class="top-link">Log out</button>
     </div>
   </header>
 
-  <main class="doc">
-    <div id="today-date" class="doc-date"></div>
-    <h1 id="welcome-heading" class="doc-title">Welcome back 🌿</h1>
-
-    <section class="spark-card" aria-label="Daily spark">
-      <div id="ring" class="ring"><span id="ring-text">0%</span></div>
-      <div>
-        <div class="spark-kicker">Today's spark</div>
-        <div id="spark-nudge" class="spark-nudge"></div>
-        <div id="daily-quote" class="spark-quote"></div>
-        <div class="spark-row">
-          <input id="intent-input" class="intent-input" maxlength="80" placeholder="Today I'm showing up for…" />
-          <span id="streak-chip" class="streak-chip">🌱 Day 0</span>
+  <div class="workspace-shell">
+    <aside class="workspace-rail" aria-label="Workspace controls">
+      <section class="rail-card battery-card">
+        <div class="rail-kicker">Workspace Battery Switcher</div>
+        <h2>How is your battery?</h2>
+        <div class="battery-switcher" role="group" aria-label="Energy mode">
+          <button type="button" class="battery-option" data-energy="low"><span aria-hidden="true">🪫</span><span><strong>Low battery</strong><small>Small, gentle wins</small></span></button>
+          <button type="button" class="battery-option is-active" data-energy="steady"><span aria-hidden="true">⚡</span><span><strong>Steady flow</strong><small>A comfortable pace</small></span></button>
+          <button type="button" class="battery-option" data-energy="deep"><span aria-hidden="true">🚀</span><span><strong>Deep focus</strong><small>Room for meaningful work</small></span></button>
         </div>
-      </div>
-    </section>
-    <div id="cheer" class="cheer"></div>
+        <button id="show-all-tasks" class="text-button" type="button">Show all tasks <span aria-hidden="true">4</span></button>
+      </section>
 
-    <section class="checkin-box" aria-label="Live battery check-in">
-      <div class="checkin-head">
-        <span class="checkin-title">Where is your battery right now?</span>
-        <span id="checkin-note" class="checkin-sub">Align what needs doing with your real rhythm.</span>
-      </div>
-      <div class="battery-grid">
-        <button type="button" data-checkin="low" class="battery-pill"><strong>🪫 Low battery</strong><span>Small, low-friction wins</span></button>
-        <button type="button" data-checkin="steady" class="battery-pill active"><strong>⚡ Steady flow</strong><span>Clear, consistent pace</span></button>
-        <button type="button" data-checkin="deep" class="battery-pill"><strong>🚀 Deep focus</strong><span>Long, uninterrupted blocks</span></button>
-      </div>
-    </section>
+      <section class="rail-card garden-card" aria-label="Digital garden">
+        <div class="rail-kicker">Digital Garden</div>
+        <div class="garden-row"><span id="garden-plant" class="garden-plant" aria-hidden="true">🌱</span><div><strong id="garden-name">New sprout</strong><span id="xp-label">0 XP · growing gently</span></div></div>
+        <div class="xp-track" role="progressbar" aria-label="Garden growth" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0"><span id="xp-bar"></span></div>
+        <p class="rail-note">XP only moves forward. Rest is always allowed.</p>
+      </section>
 
-    <div id="spotlight" class="spotlight-card hidden">
-      <div class="spotlight-left">
-        <span>🌿</span>
-        <div>
-          <span class="spotlight-kicker">Now focusing on</span>
-          <span id="spotlight-title" class="spotlight-task"></span>
+      <section class="rail-card rail-actions-card">
+        <button id="calm-focus-button" class="rail-action" type="button" aria-pressed="false"><span>🎯 Calm Focus (Top 3)</span><span class="key-cap">C</span></button>
+        <button id="winddown-button" class="rail-action" type="button"><span>🕊 Gentle Wind-Down</span><span aria-hidden="true">→</span></button>
+        <button id="boost-button" class="rail-action boost-action" type="button"><span>✨ Gentle Boost</span><span class="key-cap">Q</span></button>
+        <button id="radio-toggle" class="rail-action" type="button" aria-expanded="false"><span>🎧 Lo-Fi Radio</span><span class="key-cap">M</span></button>
+      </section>
+
+      <div class="rail-footer">
+        <button id="profile-button" class="profile-button" type="button" title="Set your name"><span id="user-avatar">A</span><span id="user-label">Aerjet</span></button>
+        <a href="./manifesto.html">📜 Manifesto</a>
+      </div>
+    </aside>
+
+    <main id="workspace" class="app-main">
+      <section id="view-today" class="view is-active" data-view-panel="today" aria-labelledby="today-heading">
+        <div class="view-heading">
+          <div><p id="today-date" class="date-line"></p><h1 id="today-heading">Welcome back 🌿</h1><p id="night-owl-message" class="night-owl-message" hidden></p></div>
+          <div class="qualitative-progress"><span id="progress-indicator">🌱 A gentle beginning</span><small id="task-summary">Your list, at your pace</small></div>
         </div>
-      </div>
-      <button id="spotlight-done-btn" type="button" class="quiet-link-btn">Done at my pace ✓</button>
-    </div>
 
-    <div id="gentle-callout" class="gentle-callout">
-      <span id="callout-text"></span>
-      <strong id="callout-meta"></strong>
-    </div>
+        <section class="daily-spark" aria-label="Daily intention">
+          <div class="spark-mark" aria-hidden="true">🌿</div>
+          <div class="spark-copy"><span class="eyebrow">Today's spark</span><h2 id="spark-nudge">Make room for what matters.</h2><p id="daily-quote">A small win is still a win.</p><label class="intent-label" for="intent-input">Today I'm showing up for…</label><input id="intent-input" class="intent-input" maxlength="80" placeholder="A little progress, no pressure" /></div>
+        </section>
 
-    <form id="task-form" class="add-bar">
-      <input id="task-input" type="text" required placeholder="Add a task (press N anytime)..." autocomplete="off" />
-      <select id="energy-select" aria-label="Energy required">
-        <option value="low">🪫 Low battery</option>
-        <option value="steady" selected>⚡ Steady flow</option>
-        <option value="deep">🚀 Deep focus</option>
-      </select>
-      <button type="submit" class="add-submit">Add</button>
-    </form>
+        <div id="focus-callout" class="focus-callout" hidden><span id="callout-text"></span><strong id="callout-meta"></strong></div>
 
-    <div id="task-list" class="task-list"></div>
+        <section class="task-section" aria-labelledby="task-list-heading">
+          <div class="section-title-row"><div><span class="eyebrow">Your workspace</span><h2 id="task-list-heading">A calm list for right now</h2></div><button id="archive-done-button" class="text-button" type="button" hidden>Archive completed</button></div>
+          <form id="task-form" class="task-form">
+            <label class="sr-only" for="task-input">New task</label>
+            <input id="task-input" type="text" required maxlength="240" autocomplete="off" placeholder="Add one realistic task… (N)" />
+            <label class="sr-only" for="energy-select">Energy required</label>
+            <select id="energy-select"><option value="low">🪫 Low battery</option><option value="steady" selected>⚡ Steady flow</option><option value="deep">🚀 Deep focus</option></select>
+            <button class="primary-button" type="submit">Add task</button>
+          </form>
+          <div id="task-list" class="task-list" aria-live="polite"></div>
+          <div id="empty-tasks" class="empty-state"><span aria-hidden="true">🕊</span><h3>Your list is quiet.</h3><p>Add one realistic task above, or enjoy the breathing room.</p></div>
+        </section>
+        <div class="shortcut-footer"><span><strong>N</strong> new</span><span><strong>C</strong> Calm Focus</span><span><strong>1–4</strong> energy views</span><span><strong>P</strong> Paper Calendar</span><span><strong>D</strong> dark mode</span><span><strong>Q</strong> boost</span><span><strong>M</strong> radio</span></div>
+      </section>
 
-    <div id="empty-doc" class="empty-doc">
-      🕊 Your list is quiet. Add one realistic task above—zero overdue counters, zero pressure.
-    </div>
+      <section id="view-calendar" class="view" data-view-panel="calendar" aria-labelledby="calendar-heading" hidden>
+        <div class="view-heading paper-heading"><div><p class="date-line">A softer way to see the days</p><h1 id="calendar-heading">Paper Calendar</h1><p>Move sticky notes between days. There are no overdue warnings here.</p></div><div class="calendar-controls"><button id="calendar-prev" class="secondary-button" type="button" aria-label="Previous month">←</button><button id="calendar-current" class="secondary-button" type="button">This month</button><button id="calendar-next" class="secondary-button" type="button" aria-label="Next month">→</button></div></div>
+        <div class="paper-toolbar"><div><strong id="calendar-month-label"></strong><span id="calendar-selection-label">Tap a sticky note, then tap a day to move it.</span></div><div class="stamp-picker" role="group" aria-label="Rubber ink stamps"><span>Stamps:</span><button type="button" data-stamp="done">🌿 DONE</button><button type="button" data-stamp="flow">✨ FLOW</button><button type="button" data-stamp="rest">🕊 REST</button></div></div>
+        <div id="calendar-loose-notes" class="loose-notes"><div class="loose-notes-heading"><strong>Loose sticky notes</strong><span>Drag them onto a day, or tap to select.</span></div><div id="loose-note-list" class="sticky-note-list"></div></div>
+        <div id="calendar-grid" class="calendar-grid" aria-label="Monthly paper calendar"></div>
+        <p class="paper-footnote">Stamps are keepsakes, not scores. You can change your mind at any time.</p>
+      </section>
 
-    <div class="doc-footer-bar">
-      <span>Shortcuts: <strong>N</strong> new · <strong>C</strong> Calm Focus · <strong>1–4</strong> energy views · <strong>P</strong> timer · <strong>D</strong> dark mode</span>
-      <button id="clear-done-btn" type="button" class="quiet-link-btn hidden">Archive completed</button>
-    </div>
-
-    <section class="planner" aria-label="Planner">
-      <div class="plan-head">
-        <h2>🗓 Plan</h2>
-        <div class="plan-nav">
-          <button type="button" id="wk-prev" class="quiet-link-btn">←</button>
-          <button type="button" id="wk-today" class="quiet-link-btn">This week</button>
-          <button type="button" id="wk-next" class="quiet-link-btn">→</button>
+      <section id="view-journal" class="view" data-view-panel="journal" aria-labelledby="journal-heading" hidden>
+        <div class="view-heading paper-heading"><div><p class="date-line">Paper & ink daily reflection</p><h1 id="journal-heading">Journal</h1><p>Prompts meet you where your energy is.</p></div><label class="date-picker">Date <input id="journal-date" type="date" /></label></div>
+        <div class="journal-paper">
+          <div class="journal-paper-head"><div><span class="eyebrow">A note to yourself</span><h2 id="journal-prompt-title">Low battery prompts</h2></div><span id="journal-energy-badge" class="energy-badge">🪫 Low battery</span></div>
+          <div id="journal-prompts" class="journal-prompts"></div>
+          <label class="sr-only" for="journal-entry">Journal entry</label>
+          <textarea id="journal-entry" placeholder="Write whatever feels true… there is no wrong way to reflect."></textarea>
+          <div class="journal-actions"><span id="journal-save-status">Saved on this device</span><button id="journal-save" class="primary-button" type="button">Save reflection</button></div>
         </div>
-      </div>
-      <div id="week-strip" class="week-strip"></div>
-      <div id="plan-day-title" class="doc-date"></div>
-      <div class="plan-body">
-        <div id="timeline" class="timeline"></div>
-        <div class="tray">
-          <h3>Unscheduled for this day</h3>
-          <div id="tray-list"></div>
-          <select id="dur-select" aria-label="Block length">
-            <option value="15">15 min block</option>
-            <option value="30" selected>30 min block</option>
-            <option value="60">1 hour block</option>
-            <option value="90">90 min block</option>
-            <option value="120">2 hour block</option>
-          </select>
+        <section class="completed-log" aria-labelledby="completed-log-heading"><div class="section-title-row"><div><span class="eyebrow">A quiet record</span><h2 id="completed-log-heading">Completed on this date</h2></div></div><div id="journal-completed-log" class="completed-log-list"></div></section>
+      </section>
+
+      <section id="view-notes" class="view" data-view-panel="notes" aria-labelledby="notes-heading" hidden>
+        <div class="view-heading paper-heading"><div><p class="date-line">Index-card markdown notes</p><h1 id="notes-heading">Notes</h1><p>Keep thoughts tactile, tagged, and ready to become a task.</p></div><button id="new-note-button" class="primary-button" type="button">+ New index card</button></div>
+        <div class="notes-toolbar"><label for="note-tag-filter">Filter #tags</label><input id="note-tag-filter" type="search" placeholder="#idea or #reading" /><span id="notes-count"></span></div>
+        <div class="notes-layout">
+          <div id="notes-list" class="notes-list" aria-label="Saved notes"></div>
+          <article class="note-editor">
+            <div class="note-editor-top"><label for="note-title">Title</label><input id="note-title" type="text" placeholder="Untitled index card" /></div>
+            <label for="note-tldr">Low-Battery TL;DR <span>optional</span></label>
+            <input id="note-tldr" type="text" placeholder="The short version for a low-energy moment" />
+            <div class="note-editor-label"><label for="note-content">Markdown</label><button id="highlight-to-task" class="text-button" type="button">Highlight to Task ↗</button></div>
+            <textarea id="note-content" placeholder="# A thought\nWrite with **markdown**, add #tags, then highlight text to make a task."></textarea>
+            <div class="note-preview-heading">Preview</div>
+            <div id="note-preview" class="note-preview"></div>
+            <div class="note-editor-footer"><span id="note-save-status">Saved locally</span><button id="delete-note-button" class="danger-quiet-button" type="button">Delete card</button></div>
+          </article>
         </div>
-      </div>
-    </section>
-  </main>
-</div>
+      </section>
+    </main>
+  </div>
 
-<script>
-(function () {
-  var ENERGY = {
-    low: { tag: '🪫 Low battery', note: 'Low-energy afternoon? Two or three small wins count.' },
-    steady: { tag: '⚡ Steady flow', note: 'Steady pace — move through what feels natural today.' },
-    deep: { tag: '🚀 Deep focus', note: 'Peak window — protect your focus for meaningful work.' }
-  };
-  var CYCLE = ['low', 'steady', 'deep'];
-  var STORAGE_KEY = 'epact_v1_tasks';
-  var USER_KEY = 'epact_v1_user';
+  <aside id="radio-dock" class="radio-dock" aria-label="Lo-Fi Radio and ambient sound dock" aria-hidden="true">
+    <div class="radio-dock-head"><div><span class="eyebrow">Offline soundscape</span><h2>🎧 Lo-Fi Radio</h2></div><button id="radio-close" class="icon-button" type="button" aria-label="Close radio dock">×</button></div>
+    <div class="radio-controls"><select id="sound-select" aria-label="Ambient sound"><option value="brown">Warm brown noise</option><option value="rain">Gentle rain</option><option value="pads">Ambient pads</option><option id="chiptune-option" value="chiptune" hidden>8-bit chiptune</option></select><button id="radio-play" class="primary-button" type="button">Play</button></div>
+    <label class="volume-label" for="radio-volume">Volume <input id="radio-volume" type="range" min="0" max="100" value="35" /></label>
+    <p id="radio-status" class="radio-status">Built-in sounds work offline and follow your battery mode.</p>
+    <details class="playlist-drawer"><summary>Custom playlist drawer</summary><p>Paste a YouTube or Spotify playlist link. Links are saved only in this browser.</p><label for="playlist-url">Playlist link</label><div class="playlist-add"><input id="playlist-url" type="url" placeholder="https://youtube.com/playlist?…" /><button id="save-playlist" class="secondary-button" type="button">Save</button></div><div id="playlist-list" class="playlist-list"></div></details>
+  </aside>
 
-  var tasks = [];
-  try { tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { tasks = []; }
-
-  var userName = 'Aerjet';
-  try { userName = localStorage.getItem(USER_KEY) || 'Aerjet'; } catch (e) {}
-
-  var currentFilter = 'all';
-  var calmFocus = false;
-  var rolloverMessage = '';
-
-  var taskForm = document.getElementById('task-form');
-  var taskInput = document.getElementById('task-input');
-  var energySelect = document.getElementById('energy-select');
-  var taskList = document.getElementById('task-list');
-  var emptyDoc = document.getElementById('empty-doc');
-  var calmToggle = document.getElementById('calm-toggle');
-  var gentleCallout = document.getElementById('gentle-callout');
-  var calloutText = document.getElementById('callout-text');
-  var calloutMeta = document.getElementById('callout-meta');
-  var spotlight = document.getElementById('spotlight');
-  var spotlightTitle = document.getElementById('spotlight-title');
-  var spotlightDoneBtn = document.getElementById('spotlight-done-btn');
-  var clearDoneBtn = document.getElementById('clear-done-btn');
-  var checkinNote = document.getElementById('checkin-note');
-  var currentSpotlightId = null;
-
-  function initProfile() {
-    var now = new Date();
-    document.getElementById('today-date').textContent = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
-    document.getElementById('user-label').textContent = userName;
-    document.getElementById('user-avatar').textContent = (userName.trim().charAt(0) || 'A').toUpperCase();
-    document.getElementById('welcome-heading').textContent = 'Welcome back, ' + userName + ' 🌿';
-  }
-
-  function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); } catch (e) {} }
-
-  function updateCounts() {
-    var active = tasks.filter(function (t) { return !t.completed && (!t.date || t.date <= pKey(new Date())); });
-    var done = tasks.filter(function (t) { return t.completed; }).length;
-    document.getElementById('count-all').textContent = active.length;
-    document.getElementById('count-low').textContent = active.filter(function (t) { return t.energy === 'low'; }).length;
-    document.getElementById('count-steady').textContent = active.filter(function (t) { return t.energy === 'steady'; }).length;
-    document.getElementById('count-deep').textContent = active.filter(function (t) { return t.energy === 'deep'; }).length;
-    clearDoneBtn.classList.toggle('hidden', done === 0);
-  }
-
-  function render() {
-    updateCounts();
-
-    var visible = tasks.filter(function (task) {
-      return (currentFilter === 'all' || task.energy === currentFilter) &&
-             (!task.date || task.date <= pKey(new Date()));
-    });
-    visible.sort(function (a, b) { return Number(a.completed) - Number(b.completed); });
-
-    var firstOpen = visible.find(function (t) { return !t.completed; });
-    if (firstOpen) {
-      currentSpotlightId = firstOpen.id;
-      spotlightTitle.textContent = firstOpen.text;
-      spotlight.classList.remove('hidden');
-    } else {
-      currentSpotlightId = null;
-      spotlight.classList.add('hidden');
-    }
-
-    var tuckedAway = 0;
-    if (calmFocus && visible.length > 3) {
-      tuckedAway = visible.length - 3;
-      visible = visible.slice(0, 3);
-    }
-
-    if (rolloverMessage) {
-      gentleCallout.classList.add('visible');
-      calloutText.textContent = rolloverMessage;
-      calloutMeta.textContent = 'Zero guilt';
-    } else if (calmFocus) {
-      gentleCallout.classList.add('visible');
-      calloutText.textContent = '🎯 Calm Focus — hiding the noise so you can focus on 3 realistic tasks.';
-      calloutMeta.textContent = tuckedAway > 0 ? tuckedAway + ' tucked away' : 'Top 3 active';
-    } else {
-      gentleCallout.classList.remove('visible');
-    }
-
+  <div id="boost-slip" class="boost-slip" role="dialog" aria-modal="false" aria-labelledby="boost-title" hidden>
+    <button id="boost-close" class="icon-button" type="button" aria-label="Close Gentle Boost">×</button><span class="eyebrow">A fortune for your battery</span><h2 id="boost-title">✨ Gentle Boost</h2><p id="boost-quote"></p><button id="boost-speak" class="secondary-button" type="button">Speak this gently</button>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="spark-layer" class="spark-layer" aria-hidden="true"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
