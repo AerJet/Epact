@@ -1,1210 +1,495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Workspace — Epact</title>
-  <link rel="stylesheet" href="./welcome.css" />
-  <style>
-    /* Quiet, Notion-inspired workspace built on welcome.css */
-    body {
-      min-height: 100vh;
-      display: flex;
-      background: var(--bg);
-      color: var(--text-main);
-      overflow-x: hidden;
-    }
-
-    /* Left Notion Sidebar */
-    .sidebar {
-      width: 248px;
-      background: var(--subtle-bg);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 0.85rem 0.65rem;
-      flex-shrink: 0;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      user-select: none;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.4rem 0.55rem;
-      border-radius: 6px;
-      text-decoration: none;
-      color: var(--text-main);
-    }
-
-    .brand-row:hover {
-      background: var(--hover-bg);
-    }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-weight: 700;
-      font-size: 0.96rem;
-      letter-spacing: -0.02em;
-    }
-
-    .version-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--hover-bg);
-      border: 1px solid var(--border);
-      padding: 0.08rem 0.42rem;
-      border-radius: 4px;
-    }
-
-    .nav-group {
-      margin-top: 1.25rem;
-    }
-
-    .nav-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      padding: 0.25rem 0.55rem;
-      letter-spacing: 0.02em;
-    }
-
-    .filter-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin-top: 0.2rem;
-    }
-
-    .side-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 0.44rem 0.55rem;
-      border: none;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.12s ease, color 0.12s ease;
-    }
-
-    .side-btn:hover {
-      background: var(--hover-bg);
-      color: var(--text-main);
-    }
-
-    .side-btn.active {
-      background: var(--hover-bg);
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    .side-btn-left {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .side-count {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    /* Calm Focus & Wind-Down Sidebar Cards */
-    .side-card {
-      margin-top: 1rem;
-      padding: 0.7rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-    }
-
-    .side-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-    }
-
-    .calm-switch {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.74rem;
-      padding: 0.12rem 0.42rem;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: var(--subtle-bg);
-      color: var(--text-main);
-      cursor: pointer;
-    }
-
-    .calm-switch.active {
-      background: var(--btn-bg);
-      border-color: var(--btn-bg);
-      color: #FFFFFF;
-    }
-
-    .side-card-text {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      line-height: 1.42;
-    }
-
-    .winddown-btn {
-      margin-top: 0.55rem;
-      width: 100%;
-      padding: 0.42rem 0.6rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--subtle-bg);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.12s ease;
-    }
-
-    .winddown-btn:hover {
-      background: var(--hover-bg);
-    }
-
-    .sidebar-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 0.6rem;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .profile-row {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.42rem 0.55rem;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      width: 100%;
-      text-align: left;
-      font-family: inherit;
-    }
-
-    .profile-row:hover {
-      background: var(--hover-bg);
-    }
-
-    .avatar-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--btn-bg);
-      color: #FFFFFF;
-      font-size: 0.74rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .profile-name {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-main);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    /* Right Notion Document Canvas */
-    .canvas {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .topbar {
-      height: 46px;
-      padding: 0 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-    }
-
-    .crumbs {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .crumbs a {
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 0.2rem 0.4rem;
-      border-radius: 5px;
-    }
-
-    .crumbs a:hover {
-      background: var(--hover-bg);
-      color: var(--text-main);
-    }
-
-    .crumb-now {
-      color: var(--text-main);
-      font-weight: 500;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .top-link {
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 0.3rem 0.6rem;
-      border-radius: 5px;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .top-link:hover {
-      background: var(--hover-bg);
-    }
-
-    /* Main Document Column */
-    .doc {
-      max-width: 720px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 2.25rem 2rem 6rem;
-    }
-
-    .doc-date {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 0.55rem;
-    }
-
-    .doc-title {
-      font-size: clamp(1.9rem, 4vw, 2.45rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 1.25rem;
-    }
-
-    /* Live Battery Check-In Strip */
-    .checkin-box {
-      background: var(--subtle-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .checkin-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.65rem;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .checkin-title {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .checkin-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .battery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-    }
-
-    .battery-pill {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.15rem;
-      padding: 0.6rem 0.75rem;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .battery-pill:hover {
-      background: var(--hover-bg);
-    }
-
-    .battery-pill.active {
-      background: var(--btn-bg);
-      border-color: var(--btn-bg);
-      color: #FFFFFF;
-    }
-
-    .battery-pill strong {
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .battery-pill span {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .battery-pill.active span {
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    /* "Now focusing on..." Spotlight Card (from index.html) */
-    .spotlight-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-      padding: 0.85rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: var(--bg);
-      margin-bottom: 1.5rem;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.025);
-    }
-
-    .spotlight-card.hidden {
-      display: none;
-    }
-
-    .spotlight-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      min-width: 0;
-    }
-
-    .spotlight-kicker {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .spotlight-task {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    /* Gentle Toast / Rollover Callout */
-    .gentle-callout {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      background: var(--subtle-bg);
-      border: 1px solid var(--border);
-      margin-bottom: 1.25rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .gentle-callout.visible {
-      display: flex;
-    }
-
-    /* Quiet Quick-Add Bar */
-    .add-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.45rem 0.55rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--subtle-bg);
-      margin-bottom: 1rem;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .add-bar:focus-within {
-      background: var(--bg);
-      border-color: var(--text-main);
-    }
-
-    .add-bar input {
-      flex: 1;
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 0.93rem;
-      color: var(--text-main);
-      padding: 0.35rem 0.4rem;
-      outline: none;
-    }
-
-    .add-bar select {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      border-radius: 6px;
-      padding: 0.35rem 0.55rem;
-      font-family: inherit;
-      font-size: 0.82rem;
-      color: var(--text-main);
-      cursor: pointer;
-      outline: none;
-    }
-
-    .add-submit {
-      background: var(--btn-bg);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 6px;
-      padding: 0.4rem 0.85rem;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .add-submit:hover {
-      background: var(--btn-hover);
-    }
-
-    /* Task Rows */
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .task-row {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      padding: 0.8rem 0.95rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      transition: transform 0.18s ease, background 0.15s ease;
-    }
-
-    .task-row:hover {
-      transform: translateX(3px);
-      background: var(--subtle-bg);
-    }
-
-    .check-btn {
-      background: transparent;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .task-title {
-      flex: 1;
-      font-size: 0.94rem;
-      font-weight: 500;
-      color: var(--text-main);
-      word-break: break-word;
-      cursor: text;
-    }
-
-    .task-row.done .task-title {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    .rollover-badge {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      background: var(--subtle-bg);
-      border: 1px solid var(--border);
-      padding: 0.15rem 0.5rem;
-      border-radius: 5px;
-    }
-
-    .energy-tag {
-      font-family: inherit;
-      font-size: 0.78rem;
-      padding: 0.22rem 0.6rem;
-      border-radius: 6px;
-      background: var(--hover-bg);
-      color: var(--text-muted);
-      border: 1px solid transparent;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .energy-tag:hover {
-      border-color: var(--border);
-      color: var(--text-main);
-    }
-
-    .row-action {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      padding: 0.2rem 0.42rem;
-      border-radius: 5px;
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity 0.15s ease, background 0.15s ease;
-    }
-
-    .task-row:hover .row-action {
-      opacity: 1;
-    }
-
-    .row-action:hover {
-      background: var(--hover-bg);
-      color: var(--text-main);
-    }
-
-    .empty-doc {
-      text-align: center;
-      padding: 3rem 1.5rem;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      background: var(--subtle-bg);
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .empty-doc.hidden {
-      display: none;
-    }
-
-    .doc-footer-bar {
-      margin-top: 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .quiet-link-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.78rem;
-      padding: 0.3rem 0.65rem;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .quiet-link-btn:hover {
-      background: var(--hover-bg);
-      color: var(--text-main);
-    }
-
-    .quiet-link-btn.hidden {
-      display: none;
-    }
-
-    @media (max-width: 768px) {
-      body {
-        flex-direction: column;
-      }
-      .sidebar {
-        width: 100%;
-        height: auto;
-        position: static;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-      .doc {
-        padding: 1.5rem 1.25rem 4rem;
-      }
-      .battery-grid {
-        grid-template-columns: 1fr;
-      }
-      .row-action {
-        opacity: 0.75;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Workspace — Epact</title>
+<link rel="stylesheet" href="./welcome.css" />
+<script>
+(function(){try{var s=localStorage.getItem('epact_v1_theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){}})();
+</script>
+<style>
+body{min-height:100vh;display:flex;background:var(--bg);color:var(--text-main);overflow-x:hidden}
+.sidebar{width:248px;background:var(--subtle-bg);border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;padding:.85rem .65rem;flex-shrink:0;position:sticky;top:0;height:100vh;user-select:none;overflow-y:auto}
+.brand-row{display:flex;align-items:center;justify-content:space-between;padding:.4rem .55rem;border-radius:6px;text-decoration:none;color:var(--text-main)}
+.brand-row:hover{background:var(--hover-bg)}
+.brand-left{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.96rem;letter-spacing:-.02em}
+.version-tag{font-size:.7rem;font-weight:600;color:var(--text-muted);background:var(--hover-bg);border:1px solid var(--border);padding:.08rem .42rem;border-radius:4px}
+.nav-group{margin-top:1.25rem}
+.nav-label{font-size:.72rem;font-weight:600;color:var(--text-muted);padding:.25rem .55rem;letter-spacing:.02em}
+.filter-stack{display:flex;flex-direction:column;gap:2px;margin-top:.2rem}
+.side-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:.44rem .55rem;border:none;border-radius:6px;background:transparent;color:var(--text-muted);font-family:inherit;font-size:.86rem;font-weight:500;cursor:pointer;text-decoration:none;transition:background .12s ease,color .12s ease}
+.side-btn:hover{background:var(--hover-bg);color:var(--text-main)}
+.side-btn.active{background:var(--hover-bg);color:var(--text-main);font-weight:600}
+.side-btn-left{display:flex;align-items:center;gap:.55rem}
+.side-count{font-size:.75rem;color:var(--text-muted)}
+.side-card{margin-top:1rem;padding:.7rem;border-radius:8px;border:1px solid var(--border);background:var(--bg)}
+.side-card-head{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;font-weight:600;margin-bottom:.3rem}
+.calm-switch{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;padding:.12rem .42rem;border-radius:4px;border:1px solid var(--border);background:var(--subtle-bg);color:var(--text-main);cursor:pointer}
+.calm-switch.active{background:var(--btn-bg);border-color:var(--btn-bg);color:#fff}
+.side-card-text{font-size:.76rem;color:var(--text-muted);line-height:1.42}
+.winddown-btn{margin-top:.55rem;width:100%;padding:.42rem .6rem;border-radius:6px;border:1px solid var(--border);background:var(--subtle-bg);color:var(--text-main);font-family:inherit;font-size:.8rem;font-weight:500;cursor:pointer;text-align:left;transition:background .12s ease}
+.winddown-btn:hover{background:var(--hover-bg)}
+.sidebar-footer{border-top:1px solid var(--border);padding-top:.6rem;display:flex;flex-direction:column;gap:2px;margin-top:1rem}
+.profile-row{display:flex;align-items:center;gap:.55rem;padding:.42rem .55rem;border-radius:6px;border:none;background:transparent;cursor:pointer;width:100%;text-align:left;font-family:inherit}
+.profile-row:hover{background:var(--hover-bg)}
+.avatar-dot{width:22px;height:22px;border-radius:50%;background:var(--btn-bg);color:#fff;font-size:.74rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.profile-name{font-size:.85rem;font-weight:500;color:var(--text-main);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.canvas{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{height:46px;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+.crumbs{display:flex;align-items:center;gap:.4rem;font-size:.84rem;color:var(--text-muted)}
+.crumbs a{color:var(--text-muted);text-decoration:none;padding:.2rem .4rem;border-radius:5px}
+.crumbs a:hover{background:var(--hover-bg);color:var(--text-main)}
+.crumb-now{color:var(--text-main);font-weight:500}
+.topbar-right{display:flex;align-items:center;gap:.35rem}
+.top-link{background:transparent;border:none;color:var(--text-main);font-family:inherit;font-size:.84rem;font-weight:500;padding:.3rem .6rem;border-radius:5px;cursor:pointer;text-decoration:none}
+.top-link:hover{background:var(--hover-bg)}
+.doc{max-width:760px;width:100%;margin:0 auto;padding:2.25rem 2rem 6rem}
+.doc-date{font-size:.82rem;color:var(--text-muted);margin-bottom:.55rem}
+.doc-title{font-size:clamp(1.9rem,4vw,2.45rem);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-bottom:1.25rem}
+.checkin-box{background:var(--subtle-bg);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1.5rem}
+.checkin-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem;gap:.5rem;flex-wrap:wrap}
+.checkin-title{font-size:.85rem;font-weight:600;color:var(--text-main)}
+.checkin-sub{font-size:.8rem;color:var(--text-muted)}
+.battery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.battery-pill{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;padding:.6rem .75rem;border-radius:7px;border:1px solid var(--border);background:var(--bg);color:var(--text-main);cursor:pointer;text-align:left;font-family:inherit;transition:background .15s ease,border-color .15s ease}
+.battery-pill:hover{background:var(--hover-bg)}
+.battery-pill.active{background:var(--btn-bg);border-color:var(--btn-bg);color:#fff}
+.battery-pill strong{font-size:.88rem;font-weight:600}
+.battery-pill span{font-size:.75rem;color:var(--text-muted)}
+.battery-pill.active span{color:rgba(255,255,255,.78)}
+.spotlight-card{display:flex;align-items:center;justify-content:space-between;gap:.85rem;padding:.85rem 1rem;border:1px solid var(--border);border-radius:9px;background:var(--bg);margin-bottom:1.5rem;box-shadow:0 4px 14px rgba(0,0,0,.025)}
+.spotlight-card.hidden{display:none}
+.spotlight-left{display:flex;align-items:center;gap:.75rem;min-width:0}
+.spotlight-kicker{display:block;font-size:.74rem;color:var(--text-muted)}
+.spotlight-task{font-size:.95rem;font-weight:600;color:var(--text-main)}
+.gentle-callout{display:none;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1rem;border-radius:8px;background:var(--subtle-bg);border:1px solid var(--border);margin-bottom:1.25rem;font-size:.85rem;color:var(--text-muted)}
+.gentle-callout.visible{display:flex}
+.add-bar{display:flex;align-items:center;gap:.5rem;padding:.45rem .55rem;border:1px solid var(--border);border-radius:8px;background:var(--subtle-bg);margin-bottom:1rem;transition:background .15s ease,border-color .15s ease}
+.add-bar:focus-within{background:var(--bg);border-color:var(--text-main)}
+.add-bar input{flex:1;border:none;background:transparent;font-family:inherit;font-size:.93rem;color:var(--text-main);padding:.35rem .4rem;outline:none;min-width:0}
+.add-bar select{border:1px solid var(--border);background:var(--bg);border-radius:6px;padding:.35rem .55rem;font-family:inherit;font-size:.82rem;color:var(--text-main);cursor:pointer;outline:none}
+.add-submit{background:var(--btn-bg);color:#fff;border:none;border-radius:6px;padding:.4rem .85rem;font-family:inherit;font-size:.84rem;font-weight:500;cursor:pointer;transition:background .15s ease}
+.add-submit:hover{background:var(--btn-hover)}
+.task-list{display:flex;flex-direction:column;gap:.55rem}
+.task-row{display:flex;align-items:center;gap:.8rem;padding:.8rem .95rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);transition:transform .18s ease,background .15s ease}
+.task-row:hover{transform:translateX(3px);background:var(--subtle-bg)}
+.check-btn{background:transparent;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;flex-shrink:0}
+.task-title{flex:1;font-size:.94rem;font-weight:500;color:var(--text-main);word-break:break-word;cursor:text}
+.task-row.done .task-title{text-decoration:line-through;color:var(--text-muted)}
+.rollover-badge{font-size:.74rem;color:var(--text-muted);background:var(--subtle-bg);border:1px solid var(--border);padding:.15rem .5rem;border-radius:5px}
+.energy-tag{font-family:inherit;font-size:.78rem;padding:.22rem .6rem;border-radius:6px;background:var(--hover-bg);color:var(--text-muted);border:1px solid transparent;font-weight:500;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+.energy-tag:hover{border-color:var(--border);color:var(--text-main)}
+.row-action{background:transparent;border:none;color:var(--text-muted);font-size:.8rem;padding:.2rem .42rem;border-radius:5px;cursor:pointer;opacity:0;transition:opacity .15s ease,background .15s ease}
+.task-row:hover .row-action{opacity:1}
+.row-action:hover{background:var(--hover-bg);color:var(--text-main)}
+.empty-doc{text-align:center;padding:3rem 1.5rem;border:1px dashed var(--border);border-radius:10px;background:var(--subtle-bg);color:var(--text-muted);font-size:.92rem}
+.empty-doc.hidden{display:none}
+.doc-footer-bar{margin-top:1.5rem;display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:var(--text-muted);flex-wrap:wrap;gap:.5rem}
+.quiet-link-btn{background:transparent;border:1px solid var(--border);color:var(--text-muted);font-family:inherit;font-size:.78rem;padding:.3rem .65rem;border-radius:6px;cursor:pointer}
+.quiet-link-btn:hover{background:var(--hover-bg);color:var(--text-main)}
+.quiet-link-btn.hidden{display:none}
+.quiet-link-btn.on{background:var(--btn-bg);color:#fff;border-color:var(--btn-bg)}
+
+/* Daily Spark */
+.spark-card{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;padding:1.1rem 1.2rem;margin-bottom:1.5rem;border-radius:14px;border:1px solid var(--border);background:linear-gradient(135deg,#f4f8f1 0%,#fbf7ee 100%)}
+.ring{--p:0;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#4f8a5b calc(var(--p)*1%),#e4e4df 0);transition:background .4s}
+.ring::before{content:"";grid-area:1/1;width:58px;height:58px;border-radius:50%;background:#fbfaf5}
+.ring span{grid-area:1/1;z-index:1;font-weight:700;font-size:.95rem}
+.spark-kicker{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.spark-nudge{font-size:1rem;font-weight:600;margin:.15rem 0 .25rem;line-height:1.35}
+.spark-quote{font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem;line-height:1.4}
+.spark-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.intent-input{flex:1;min-width:160px;border:none;border-bottom:1px dashed var(--border);background:transparent;font:inherit;font-size:.88rem;padding:.25rem 0;outline:none;color:var(--text-main)}
+.intent-input:focus{border-bottom-color:var(--text-main)}
+.streak-chip{font-size:.78rem;padding:.2rem .6rem;border-radius:999px;background:#fff;border:1px solid var(--border);white-space:nowrap;color:#222}
+.cheer{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--btn-bg);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.88rem;transition:all .3s;pointer-events:none;z-index:99}
+.cheer.show{opacity:1;transform:translate(-50%,0)}
+
+/* Pomodoro */
+.pomo{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;padding:.9rem 1.1rem;margin-bottom:1.5rem;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.pomo.break{background:var(--subtle-bg)}
+.pomo-ring{--p:0;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#4f8a5b calc(var(--p)*1%),var(--border) 0)}
+.pomo.break .pomo-ring{background:conic-gradient(#6b7fd7 calc(var(--p)*1%),var(--border) 0)}
+.pomo-ring::before{content:"";grid-area:1/1;width:74px;height:74px;border-radius:50%;background:var(--bg)}
+.pomo.break .pomo-ring::before{background:var(--subtle-bg)}
+.pomo-time{grid-area:1/1;z-index:1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.15rem;font-weight:700}
+.pomo-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.15rem}
+.pomo-mode{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.pomo select{font:inherit;font-size:.74rem;padding:.15rem .3rem;border:1px solid var(--border);border-radius:5px;background:var(--bg);color:var(--text-main)}
+.pomo-task{font-size:.92rem;font-weight:600;margin-bottom:.15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pomo-meta{font-size:.74rem;color:var(--text-muted);margin-bottom:.55rem}
+.pomo-btns{display:flex;gap:.4rem;flex-wrap:wrap}
+.pomo-btns .add-submit{padding:.35rem .9rem}
+
+/* Planner */
+.planner{margin-top:2.25rem;border-top:1px solid var(--border);padding-top:1.25rem}
+.plan-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;gap:.5rem;flex-wrap:wrap}
+.plan-head h2{font-size:1.1rem;letter-spacing:-.02em}
+.plan-nav{display:flex;gap:.35rem;align-items:center}
+.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;margin-bottom:1rem}
+.day-cell{border:1px solid var(--border);border-radius:8px;padding:.45rem;min-height:84px;background:var(--bg);cursor:pointer;font-size:.72rem;transition:background .12s,border-color .12s;min-width:0}
+.day-cell:hover{background:var(--subtle-bg)}
+.day-cell.sel{border-color:var(--text-main);background:var(--subtle-bg)}
+.day-cell.today .dn{background:var(--btn-bg);color:#fff}
+.day-cell.over{outline:2px dashed #4f8a5b;background:#f1f7ee}
+.dn{display:inline-block;font-weight:600;padding:0 .35rem;border-radius:4px;margin-bottom:.25rem}
+.chip{display:block;min-height:22px;line-height:1.5;font-size:.7rem;padding:.1rem .3rem;margin-top:2px;border-radius:4px;background:var(--hover-bg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.chip.low{border-left:3px solid #8fb996}.chip.steady{border-left:3px solid #e0b84f}.chip.deep{border-left:3px solid #6b7fd7}
+.chip.picked,.block.picked{outline:2px solid #4f8a5b;box-shadow:0 0 0 4px rgba(79,138,91,.18)}
+.plan-body{display:grid;grid-template-columns:1fr 200px;gap:1rem}
+.timeline{position:relative;border:1px solid var(--border);border-radius:8px;background:var(--bg);overflow:hidden}
+.hour{height:48px;border-top:1px solid var(--border);font-size:.68rem;color:var(--text-muted);padding:2px 6px}
+.hour:first-child{border-top:none}
+.hour.over{background:#f1f7ee}
+.block{position:absolute;left:52px;right:8px;border-radius:6px;padding:.2rem .5rem;font-size:.78rem;font-weight:500;overflow:hidden;cursor:grab;display:flex;justify-content:space-between;gap:.3rem;color:#1d1d1b;border:1px solid rgba(0,0,0,.08)}
+.block.low{background:#dcebdf}.block.steady{background:#f6e8bf}.block.deep{background:#dbe0f7}
+.block.done{opacity:.5;text-decoration:line-through}
+.block button{background:none;border:none;cursor:pointer;color:inherit;opacity:.6}
+.now-line{position:absolute;left:0;right:0;height:2px;background:#d9534f;pointer-events:none}
+.tray{border:1px dashed var(--border);border-radius:8px;padding:.6rem;background:var(--subtle-bg);font-size:.78rem;align-self:start}
+.tray h3{font-size:.78rem;margin-bottom:.4rem}
+.tray .chip{padding:.3rem .4rem;background:var(--bg);border:1px solid var(--border)}
+.tray select{width:100%;margin-top:.5rem;font:inherit;font-size:.76rem;padding:.2rem}
+.pick-bar{display:none;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem;padding:.55rem .8rem;border-radius:8px;background:#f1f7ee;border:1px solid #cfe3c8;font-size:.82rem;color:#222}
+.pick-bar.visible{display:flex}
+.pick-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.has-pick .day-cell,.has-pick .timeline{cursor:copy}
+.remind-ctl{display:flex;align-items:center;gap:.35rem;margin-right:.5rem}
+.remind-ctl select{font:inherit;font-size:.78rem;padding:.25rem .4rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text-main)}
+.remind-toast{position:fixed;right:16px;bottom:16px;z-index:120;max-width:320px;padding:.85rem 1rem;border-radius:12px;background:var(--bg);border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.14);animation:rt-in .25s ease}
+.remind-toast strong{display:block;font-size:.9rem;margin-bottom:.15rem}
+.remind-toast p{font-size:.8rem;color:var(--text-muted);margin-bottom:.6rem}
+.remind-toast .rt-actions{display:flex;gap:.4rem}
+@keyframes rt-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Recurring */
+.recur{margin-bottom:1rem;border:1px solid var(--border);border-radius:8px;background:var(--subtle-bg)}
+.recur summary{cursor:pointer;padding:.55rem .8rem;font-size:.85rem;font-weight:600}
+.recur-body{padding:0 .8rem .8rem}
+.recur-form{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.recur-form input[type=text]{flex:1;min-width:150px}
+.recur-form input,.recur-form select{font:inherit;font-size:.82rem;padding:.35rem .5rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text-main)}
+.dow{display:flex;gap:3px}
+.dow button{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--bg);font:inherit;font-size:.74rem;cursor:pointer;color:var(--text-muted)}
+.dow button.on{background:var(--btn-bg);border-color:var(--btn-bg);color:#fff}
+.recur-presets{display:flex;gap:.3rem}
+.recur-list{margin-top:.7rem;display:flex;flex-direction:column;gap:.35rem}
+.recur-item{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.4rem .6rem;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-size:.8rem}
+.recur-item small{color:var(--text-muted)}
+
+/* Weekly review */
+.rv-back{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:150;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:4vh 1rem}
+.rv-back.open{display:flex}
+.rv{background:var(--bg);width:100%;max-width:640px;border-radius:14px;padding:1.4rem 1.5rem 1.6rem;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.rv-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.25rem}
+.rv-head h2{font-size:1.25rem;letter-spacing:-.02em}
+.rv-range{font-size:.82rem;color:var(--text-muted);margin-bottom:1rem}
+.rv-msg{padding:.8rem 1rem;border-radius:10px;background:linear-gradient(135deg,#f4f8f1,#fbf7ee);border:1px solid var(--border);font-size:.95rem;font-weight:600;line-height:1.4;margin-bottom:1rem;color:#222}
+.rv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1.1rem}
+.rv-stat{border:1px solid var(--border);border-radius:8px;padding:.6rem;text-align:center}
+.rv-stat b{display:block;font-size:1.3rem}
+.rv-stat span{font-size:.7rem;color:var(--text-muted)}
+.rv-chart{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;align-items:end;height:130px;margin-bottom:1.1rem}
+.rv-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.72rem;color:var(--text-muted)}
+.rv-bar{width:70%;min-height:3px;border-radius:5px 5px 0 0;background:#4f8a5b;transition:height .4s}
+.rv-bar.best{background:#e0b84f}
+.rv-bar.zero{background:var(--hover-bg)}
+.rv-mix{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--hover-bg);margin:.35rem 0 .3rem}
+.rv-mix i{display:block;height:100%}
+.rv-legend{font-size:.74rem;color:var(--text-muted);margin-bottom:1.1rem}
+.rv label{display:block;font-size:.8rem;font-weight:600;margin:.6rem 0 .25rem}
+.rv textarea{width:100%;min-height:62px;font:inherit;font-size:.86rem;padding:.5rem .6rem;border:1px solid var(--border);border-radius:8px;resize:vertical;background:var(--subtle-bg);color:var(--text-main)}
+.rv-foot{display:flex;justify-content:space-between;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+
+/* Theme switch */
+.theme-switch{display:inline-flex;align-items:center;gap:.4rem;background:transparent;border:none;cursor:pointer;padding:.3rem .45rem;border-radius:5px;font-size:.8rem;color:var(--text-main)}
+.theme-switch:hover{background:var(--hover-bg)}
+.ts-track{position:relative;width:36px;height:20px;border-radius:999px;background:var(--border);transition:background .2s}
+.ts-thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:10px;line-height:1;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.theme-switch[aria-checked="true"] .ts-track{background:var(--btn-bg)}
+.theme-switch[aria-checked="true"] .ts-thumb{transform:translateX(16px)}
+.theme-switch:focus-visible{outline:2px solid var(--btn-bg);outline-offset:2px}
+
+/* Dark theme */
+:root[data-theme="dark"]{color-scheme:dark;--bg:#191919;--subtle-bg:#202020;--hover-bg:#2b2b2a;--border:#3a3a38;--text-main:#ececea;--text-muted:#9b9b96;--btn-bg:#4f8a5b;--btn-hover:#5c9c69}
+:root[data-theme="dark"] body{background:var(--bg);color:var(--text-main)}
+:root[data-theme="dark"] .topbar{background:rgba(25,25,25,.92)}
+:root[data-theme="dark"] .spark-card,:root[data-theme="dark"] .rv-msg{background:linear-gradient(135deg,#1f2a22,#2a271e);color:var(--text-main)}
+:root[data-theme="dark"] .ring{background:conic-gradient(#6fb07c calc(var(--p)*1%),#3a3a38 0)}
+:root[data-theme="dark"] .ring::before{background:#202420}
+:root[data-theme="dark"] .streak-chip{background:var(--bg);color:var(--text-main)}
+:root[data-theme="dark"] .pick-bar,:root[data-theme="dark"] .day-cell.over,:root[data-theme="dark"] .hour.over{background:#1f2e23;border-color:#3b5a43;color:var(--text-main)}
+:root[data-theme="dark"] .block{color:#ececea;border-color:rgba(255,255,255,.1)}
+:root[data-theme="dark"] .block.low{background:#294032}
+:root[data-theme="dark"] .block.steady{background:#4a4023}
+:root[data-theme="dark"] .block.deep{background:#2c3358}
+:root[data-theme="dark"] .rv-back{background:rgba(0,0,0,.6)}
+:root[data-theme="dark"] .remind-toast,:root[data-theme="dark"] .rv{box-shadow:0 12px 40px rgba(0,0,0,.55)}
+:root[data-theme="dark"] .spotlight-card{box-shadow:none}
+@media(prefers-reduced-motion:no-preference){body,.sidebar,.topbar,.task-row,.side-card,.checkin-box,.spark-card,.day-cell,.timeline,.battery-pill{transition:background-color .25s ease,border-color .25s ease,color .25s ease}}
+
+@media(max-width:768px){
+body{flex-direction:column}
+.sidebar{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--border)}
+.doc{padding:1.5rem 1.25rem 4rem}
+.battery-grid{grid-template-columns:1fr}
+.row-action{opacity:.75}
+.spark-card{grid-template-columns:1fr}
+.plan-body{grid-template-columns:1fr}
+.week-strip{grid-template-columns:repeat(7,minmax(46px,1fr));overflow-x:auto}
+.remind-toast{left:12px;right:12px;max-width:none}
+.rv-stats{grid-template-columns:repeat(2,1fr)}.rv{padding:1.1rem}
+.pick-bar{position:sticky;top:46px;z-index:30}
+}
+@media(pointer:coarse){.chip{min-height:34px;font-size:.78rem}.day-cell{min-height:96px}}
+@media(max-width:480px){.pomo{grid-template-columns:1fr;justify-items:start}}
+</style>
 </head>
 <body>
 
-  <!-- Quiet Notion Sidebar -->
-  <aside class="sidebar">
-    <div>
-      <a href="./index.html" class="brand-row">
-        <span class="brand-left">🌿 Epact</span>
-        <span class="version-tag">v1</span>
-      </a>
+<aside class="sidebar">
+  <div>
+    <a href="./index.html" class="brand-row">
+      <span class="brand-left">🌿 Epact</span>
+      <span class="version-tag">v1</span>
+    </a>
 
-      <div class="nav-group">
-        <div class="nav-label">Your battery today</div>
-        <div class="filter-stack" role="tablist" aria-label="Energy filters">
-          <button type="button" data-filter="all" class="side-btn active">
-            <span class="side-btn-left"><span>🫧</span> All tasks</span>
-            <span id="count-all" class="side-count">0</span>
-          </button>
-          <button type="button" data-filter="low" class="side-btn">
-            <span class="side-btn-left"><span>🪫</span> Low battery</span>
-            <span id="count-low" class="side-count">0</span>
-          </button>
-          <button type="button" data-filter="steady" class="side-btn">
-            <span class="side-btn-left"><span>⚡</span> Steady flow</span>
-            <span id="count-steady" class="side-count">0</span>
-          </button>
-          <button type="button" data-filter="deep" class="side-btn">
-            <span class="side-btn-left"><span>🚀</span> Deep focus</span>
-            <span id="count-deep" class="side-count">0</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Calm Focus (Top 3) -->
-      <div class="side-card">
-        <div class="side-card-head">
-          <span>🎯 Calm Focus (Top 3)</span>
-          <button id="calm-toggle" type="button" aria-pressed="false" class="calm-switch">[-]</button>
-        </div>
-        <p class="side-card-text">
-          Hide extra tasks and show only 3 realistic items at a time.
-        </p>
-      </div>
-
-      <!-- Gentle Wind-Down Rollover -->
-      <div class="side-card">
-        <div class="side-card-head">
-          <span>🕊 Gentle Wind-Down</span>
-        </div>
-        <p class="side-card-text">
-          Done for today? Roll unfinished tasks forward without overdue warnings or guilt.
-        </p>
-        <button id="winddown-btn" type="button" class="winddown-btn">
-          Roll unfinished forward →
-        </button>
+    <div class="nav-group">
+      <div class="nav-label">Your battery today</div>
+      <div class="filter-stack" role="tablist" aria-label="Energy filters">
+        <button type="button" data-filter="all" class="side-btn active"><span class="side-btn-left"><span>🫧</span> All tasks</span><span id="count-all" class="side-count">0</span></button>
+        <button type="button" data-filter="low" class="side-btn"><span class="side-btn-left"><span>🪫</span> Low battery</span><span id="count-low" class="side-count">0</span></button>
+        <button type="button" data-filter="steady" class="side-btn"><span class="side-btn-left"><span>⚡</span> Steady flow</span><span id="count-steady" class="side-count">0</span></button>
+        <button type="button" data-filter="deep" class="side-btn"><span class="side-btn-left"><span>🚀</span> Deep focus</span><span id="count-deep" class="side-count">0</span></button>
       </div>
     </div>
 
-    <div class="sidebar-footer">
-      <button id="profile-btn" type="button" class="profile-row" title="Click to set your name">
-        <span id="user-avatar" class="avatar-dot">A</span>
-        <span id="user-label" class="profile-name">Aerjet</span>
-      </button>
-      <a href="./manifesto.html" class="side-btn">
-        <span class="side-btn-left"><span>📜</span> Manifesto</span>
-      </a>
-      <a href="./index.html" class="side-btn">
-        <span class="side-btn-left"><span>←</span> Home</span>
-      </a>
-      <button id="logout-btn" type="button" class="side-btn">
-        <span class="side-btn-left"><span>↪</span> Log out</span>
-      </button>
+    <div class="side-card">
+      <div class="side-card-head">
+        <span>🎯 Calm Focus (Top 3)</span>
+        <button id="calm-toggle" type="button" aria-pressed="false" class="calm-switch">[-]</button>
+      </div>
+      <p class="side-card-text">Hide extra tasks and show only 3 realistic items at a time.</p>
     </div>
-  </aside>
 
-  <!-- Notion Document Workspace -->
-  <div class="canvas">
-    <header class="topbar">
-      <div class="crumbs">
-        <a href="./index.html">🌿 Epact</a>
-        <span>/</span>
-        <span class="crumb-now">Today</span>
-      </div>
-      <div class="topbar-right">
-        <a href="./changelog.html" class="top-link">Changelog</a>
-        <a href="./index.html" class="top-link">Home</a>
-        <button id="top-logout-btn" type="button" class="top-link">Log out</button>
-      </div>
-    </header>
-
-    <main class="doc">
-      <div id="today-date" class="doc-date"></div>
-      <h1 id="welcome-heading" class="doc-title">Welcome back 🌿</h1>
-
-      <!-- Live Battery Check-In -->
-      <section class="checkin-box" aria-label="Live battery check-in">
-        <div class="checkin-head">
-          <span class="checkin-title">Where is your battery right now?</span>
-          <span id="checkin-note" class="checkin-sub">Align what needs doing with your real rhythm.</span>
-        </div>
-        <div class="battery-grid">
-          <button type="button" data-checkin="low" class="battery-pill">
-            <strong>🪫 Low battery</strong>
-            <span>Small, low-friction wins</span>
-          </button>
-          <button type="button" data-checkin="steady" class="battery-pill active">
-            <strong>⚡ Steady flow</strong>
-            <span>Clear, consistent pace</span>
-          </button>
-          <button type="button" data-checkin="deep" class="battery-pill">
-            <strong>🚀 Deep focus</strong>
-            <span>Long, uninterrupted blocks</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- "Now focusing on..." Spotlight -->
-      <div id="spotlight" class="spotlight-card hidden">
-        <div class="spotlight-left">
-          <span>🌿</span>
-          <div>
-            <span class="spotlight-kicker">Now focusing on</span>
-            <span id="spotlight-title" class="spotlight-task"></span>
-          </div>
-        </div>
-        <button id="spotlight-done-btn" type="button" class="quiet-link-btn">Done at my pace ✓</button>
-      </div>
-
-      <!-- Calm Focus / Rollover Notice -->
-      <div id="gentle-callout" class="gentle-callout">
-        <span id="callout-text"></span>
-        <strong id="callout-meta"></strong>
-      </div>
-
-      <!-- Quick-Add Bar -->
-      <form id="task-form" class="add-bar">
-        <input
-          id="task-input"
-          type="text"
-          required
-          placeholder="Add a task (press N anytime)..."
-          autocomplete="off"
-        />
-        <select id="energy-select" aria-label="Energy required">
-          <option value="low">🪫 Low battery</option>
-          <option value="steady" selected>⚡ Steady flow</option>
-          <option value="deep">🚀 Deep focus</option>
-        </select>
-        <button type="submit" class="add-submit">Add</button>
-      </form>
-
-      <!-- Task Rows -->
-      <div id="task-list" class="task-list"></div>
-
-      <div id="empty-doc" class="empty-doc">
-        🕊 Your list is quiet. Add one realistic task above—zero overdue counters, zero pressure.
-      </div>
-
-      <div class="doc-footer-bar">
-        <span>Shortcuts: <strong>N</strong> new task · <strong>C</strong> Calm Focus · <strong>1–4</strong> energy views</span>
-        <button id="clear-done-btn" type="button" class="quiet-link-btn hidden">Archive completed</button>
-      </div>
-    </main>
+    <div class="side-card">
+      <div class="side-card-head"><span>🕊 Gentle Wind-Down</span></div>
+      <p class="side-card-text">Done for today? Roll unfinished tasks to tomorrow without overdue warnings or guilt.</p>
+      <button id="winddown-btn" type="button" class="winddown-btn">Roll unfinished forward →</button>
+    </div>
   </div>
 
-  <script>
-    (function () {
-      var ENERGY = {
-        low: { tag: '🪫 Low battery', note: 'Low-energy afternoon? Two or three small wins count.' },
-        steady: { tag: '⚡ Steady flow', note: 'Steady pace — move through what feels natural today.' },
-        deep: { tag: '🚀 Deep focus', note: 'Peak window — protect your focus for meaningful work.' }
-      };
+  <div class="sidebar-footer">
+    <button id="profile-btn" type="button" class="profile-row" title="Click to set your name">
+      <span id="user-avatar" class="avatar-dot">A</span>
+      <span id="user-label" class="profile-name">Aerjet</span>
+    </button>
+    <a href="./manifesto.html" class="side-btn"><span class="side-btn-left"><span>📜</span> Manifesto</span></a>
+    <a href="./index.html" class="side-btn"><span class="side-btn-left"><span>←</span> Home</span></a>
+    <button id="logout-btn" type="button" class="side-btn"><span class="side-btn-left"><span>↪</span> Log out</span></button>
+  </div>
+</aside>
 
-      var CYCLE = ['low', 'steady', 'deep'];
-      var STORAGE_KEY = 'epact_v1_tasks';
-      var USER_KEY = 'epact_v1_user';
+<div class="canvas">
+  <header class="topbar">
+    <div class="crumbs">
+      <a href="./index.html">🌿 Epact</a><span>/</span><span class="crumb-now">Today</span>
+    </div>
+    <div class="topbar-right">
+      <a href="./changelog.html" class="top-link">Changelog</a>
+      <a href="./index.html" class="top-link">Home</a>
+      <button id="top-logout-btn" type="button" class="top-link">Log out</button>
+    </div>
+  </header>
 
-      var tasks = [];
-      try {
-        tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      } catch (e) {
-        tasks = [];
-      }
+  <main class="doc">
+    <div id="today-date" class="doc-date"></div>
+    <h1 id="welcome-heading" class="doc-title">Welcome back 🌿</h1>
 
-      var userName = 'Aerjet';
-      try {
-        userName = localStorage.getItem(USER_KEY) || 'Aerjet';
-      } catch (e) {}
+    <section class="spark-card" aria-label="Daily spark">
+      <div id="ring" class="ring"><span id="ring-text">0%</span></div>
+      <div>
+        <div class="spark-kicker">Today's spark</div>
+        <div id="spark-nudge" class="spark-nudge"></div>
+        <div id="daily-quote" class="spark-quote"></div>
+        <div class="spark-row">
+          <input id="intent-input" class="intent-input" maxlength="80" placeholder="Today I'm showing up for…" />
+          <span id="streak-chip" class="streak-chip">🌱 Day 0</span>
+        </div>
+      </div>
+    </section>
+    <div id="cheer" class="cheer"></div>
 
-      var currentFilter = 'all';
-      var calmFocus = false;
-      var rolloverMessage = '';
+    <section class="checkin-box" aria-label="Live battery check-in">
+      <div class="checkin-head">
+        <span class="checkin-title">Where is your battery right now?</span>
+        <span id="checkin-note" class="checkin-sub">Align what needs doing with your real rhythm.</span>
+      </div>
+      <div class="battery-grid">
+        <button type="button" data-checkin="low" class="battery-pill"><strong>🪫 Low battery</strong><span>Small, low-friction wins</span></button>
+        <button type="button" data-checkin="steady" class="battery-pill active"><strong>⚡ Steady flow</strong><span>Clear, consistent pace</span></button>
+        <button type="button" data-checkin="deep" class="battery-pill"><strong>🚀 Deep focus</strong><span>Long, uninterrupted blocks</span></button>
+      </div>
+    </section>
 
-      var taskForm = document.getElementById('task-form');
-      var taskInput = document.getElementById('task-input');
-      var energySelect = document.getElementById('energy-select');
-      var taskList = document.getElementById('task-list');
-      var emptyDoc = document.getElementById('empty-doc');
-      var calmToggle = document.getElementById('calm-toggle');
-      var gentleCallout = document.getElementById('gentle-callout');
-      var calloutText = document.getElementById('callout-text');
-      var calloutMeta = document.getElementById('callout-meta');
-      var spotlight = document.getElementById('spotlight');
-      var spotlightTitle = document.getElementById('spotlight-title');
-      var spotlightDoneBtn = document.getElementById('spotlight-done-btn');
-      var clearDoneBtn = document.getElementById('clear-done-btn');
-      var checkinNote = document.getElementById('checkin-note');
+    <div id="spotlight" class="spotlight-card hidden">
+      <div class="spotlight-left">
+        <span>🌿</span>
+        <div>
+          <span class="spotlight-kicker">Now focusing on</span>
+          <span id="spotlight-title" class="spotlight-task"></span>
+        </div>
+      </div>
+      <button id="spotlight-done-btn" type="button" class="quiet-link-btn">Done at my pace ✓</button>
+    </div>
 
-      var currentSpotlightId = null;
+    <div id="gentle-callout" class="gentle-callout">
+      <span id="callout-text"></span>
+      <strong id="callout-meta"></strong>
+    </div>
 
-      function initProfile() {
-        var now = new Date();
-        document.getElementById('today-date').textContent = now.toLocaleDateString(undefined, {
-          weekday: 'long',
-          month: 'long',
-          day: 'numeric'
-        });
+    <form id="task-form" class="add-bar">
+      <input id="task-input" type="text" required placeholder="Add a task (press N anytime)..." autocomplete="off" />
+      <select id="energy-select" aria-label="Energy required">
+        <option value="low">🪫 Low battery</option>
+        <option value="steady" selected>⚡ Steady flow</option>
+        <option value="deep">🚀 Deep focus</option>
+      </select>
+      <button type="submit" class="add-submit">Add</button>
+    </form>
 
-        document.getElementById('user-label').textContent = userName;
-        document.getElementById('user-avatar').textContent = (userName.trim().charAt(0) || 'A').toUpperCase();
-        document.getElementById('welcome-heading').textContent = 'Welcome back, ' + userName + ' 🌿';
-      }
+    <div id="task-list" class="task-list"></div>
 
-      function save() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-        } catch (e) {}
-      }
+    <div id="empty-doc" class="empty-doc">
+      🕊 Your list is quiet. Add one realistic task above—zero overdue counters, zero pressure.
+    </div>
 
-      function updateCounts() {
-        var active = tasks.filter(function (t) { return !t.completed; });
-        var done = tasks.length - active.length;
+    <div class="doc-footer-bar">
+      <span>Shortcuts: <strong>N</strong> new · <strong>C</strong> Calm Focus · <strong>1–4</strong> energy views · <strong>P</strong> timer · <strong>D</strong> dark mode</span>
+      <button id="clear-done-btn" type="button" class="quiet-link-btn hidden">Archive completed</button>
+    </div>
 
-        document.getElementById('count-all').textContent = active.length;
-        document.getElementById('count-low').textContent = active.filter(function (t) { return t.energy === 'low'; }).length;
-        document.getElementById('count-steady').textContent = active.filter(function (t) { return t.energy === 'steady'; }).length;
-        document.getElementById('count-deep').textContent = active.filter(function (t) { return t.energy === 'deep'; }).length;
+    <section class="planner" aria-label="Planner">
+      <div class="plan-head">
+        <h2>🗓 Plan</h2>
+        <div class="plan-nav">
+          <button type="button" id="wk-prev" class="quiet-link-btn">←</button>
+          <button type="button" id="wk-today" class="quiet-link-btn">This week</button>
+          <button type="button" id="wk-next" class="quiet-link-btn">→</button>
+        </div>
+      </div>
+      <div id="week-strip" class="week-strip"></div>
+      <div id="plan-day-title" class="doc-date"></div>
+      <div class="plan-body">
+        <div id="timeline" class="timeline"></div>
+        <div class="tray">
+          <h3>Unscheduled for this day</h3>
+          <div id="tray-list"></div>
+          <select id="dur-select" aria-label="Block length">
+            <option value="15">15 min block</option>
+            <option value="30" selected>30 min block</option>
+            <option value="60">1 hour block</option>
+            <option value="90">90 min block</option>
+            <option value="120">2 hour block</option>
+          </select>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
 
-        clearDoneBtn.classList.toggle('hidden', done === 0);
-      }
+<script>
+(function () {
+  var ENERGY = {
+    low: { tag: '🪫 Low battery', note: 'Low-energy afternoon? Two or three small wins count.' },
+    steady: { tag: '⚡ Steady flow', note: 'Steady pace — move through what feels natural today.' },
+    deep: { tag: '🚀 Deep focus', note: 'Peak window — protect your focus for meaningful work.' }
+  };
+  var CYCLE = ['low', 'steady', 'deep'];
+  var STORAGE_KEY = 'epact_v1_tasks';
+  var USER_KEY = 'epact_v1_user';
 
-      function render() {
-        updateCounts();
+  var tasks = [];
+  try { tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { tasks = []; }
 
-        var visible = tasks.filter(function (task) {
-          return currentFilter === 'all' || task.energy === currentFilter;
-        });
+  var userName = 'Aerjet';
+  try { userName = localStorage.getItem(USER_KEY) || 'Aerjet'; } catch (e) {}
 
-        visible.sort(function (a, b) {
-          return Number(a.completed) - Number(b.completed);
-        });
+  var currentFilter = 'all';
+  var calmFocus = false;
+  var rolloverMessage = '';
 
-        // Spotlight first incomplete task in current energy window
-        var firstOpen = visible.find(function (t) { return !t.completed; });
-        if (firstOpen) {
-          currentSpotlightId = firstOpen.id;
-          spotlightTitle.textContent = firstOpen.text;
-          spotlight.classList.remove('hidden');
-        } else {
-          currentSpotlightId = null;
-          spotlight.classList.add('hidden');
-        }
+  var taskForm = document.getElementById('task-form');
+  var taskInput = document.getElementById('task-input');
+  var energySelect = document.getElementById('energy-select');
+  var taskList = document.getElementById('task-list');
+  var emptyDoc = document.getElementById('empty-doc');
+  var calmToggle = document.getElementById('calm-toggle');
+  var gentleCallout = document.getElementById('gentle-callout');
+  var calloutText = document.getElementById('callout-text');
+  var calloutMeta = document.getElementById('callout-meta');
+  var spotlight = document.getElementById('spotlight');
+  var spotlightTitle = document.getElementById('spotlight-title');
+  var spotlightDoneBtn = document.getElementById('spotlight-done-btn');
+  var clearDoneBtn = document.getElementById('clear-done-btn');
+  var checkinNote = document.getElementById('checkin-note');
+  var currentSpotlightId = null;
 
-        var tuckedAway = 0;
-        if (calmFocus && visible.length > 3) {
-          tuckedAway = visible.length - 3;
-          visible = visible.slice(0, 3);
-        }
+  function initProfile() {
+    var now = new Date();
+    document.getElementById('today-date').textContent = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    document.getElementById('user-label').textContent = userName;
+    document.getElementById('user-avatar').textContent = (userName.trim().charAt(0) || 'A').toUpperCase();
+    document.getElementById('welcome-heading').textContent = 'Welcome back, ' + userName + ' 🌿';
+  }
 
-        if (rolloverMessage) {
-          gentleCallout.classList.add('visible');
-          calloutText.textContent = rolloverMessage;
-          calloutMeta.textContent = 'Zero guilt';
-        } else if (calmFocus) {
-          gentleCallout.classList.add('visible');
-          calloutText.textContent = '🎯 Calm Focus — hiding the noise so you can focus on 3 realistic tasks.';
-          calloutMeta.textContent = tuckedAway > 0 ? tuckedAway + ' tucked away' : 'Top 3 active';
-        } else {
-          gentleCallout.classList.remove('visible');
-        }
+  function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); } catch (e) {} }
 
-        taskList.innerHTML = '';
-        if (visible.length === 0) {
-          emptyDoc.classList.remove('hidden');
-          return;
-        }
-        emptyDoc.classList.add('hidden');
+  function updateCounts() {
+    var active = tasks.filter(function (t) { return !t.completed && (!t.date || t.date <= pKey(new Date())); });
+    var done = tasks.filter(function (t) { return t.completed; }).length;
+    document.getElementById('count-all').textContent = active.length;
+    document.getElementById('count-low').textContent = active.filter(function (t) { return t.energy === 'low'; }).length;
+    document.getElementById('count-steady').textContent = active.filter(function (t) { return t.energy === 'steady'; }).length;
+    document.getElementById('count-deep').textContent = active.filter(function (t) { return t.energy === 'deep'; }).length;
+    clearDoneBtn.classList.toggle('hidden', done === 0);
+  }
 
-        visible.forEach(function (task, idx) {
-          var row = document.createElement('div');
-          row.className = 'task-row motion-filter-in' + (task.completed ? ' done' : '');
-          row.style.setProperty('--filter-delay', (idx * 25) + 'ms');
+  function render() {
+    updateCounts();
 
-          var checkBtn = document.createElement('button');
-          checkBtn.type = 'button';
-          checkBtn.className = 'check-btn';
-          checkBtn.setAttribute('data-toggle', task.id);
-          checkBtn.setAttribute('aria-label', task.completed ? 'Mark incomplete' : 'Mark complete');
+    var visible = tasks.filter(function (task) {
+      return (currentFilter === 'all' || task.energy === currentFilter) &&
+             (!task.date || task.date <= pKey(new Date()));
+    });
+    visible.sort(function (a, b) { return Number(a.completed) - Number(b.completed); });
 
-          var box = document.createElement('span');
-          box.className = 'checkbox' + (task.completed ? ' checked' : '');
-          box.textContent = task.completed ? '✓' : '';
-          checkBtn.appendChild(box);
+    var firstOpen = visible.find(function (t) { return !t.completed; });
+    if (firstOpen) {
+      currentSpotlightId = firstOpen.id;
+      spotlightTitle.textContent = firstOpen.text;
+      spotlight.classList.remove('hidden');
+    } else {
+      currentSpotlightId = null;
+      spotlight.classList.add('hidden');
+    }
 
-          var titleSpan = document.createElement('span');
-          titleSpan.className = 'task-title';
-          titleSpan.textContent = task.text;
-          titleSpan.title = 'Click to edit';
-          titleSpan.setAttribute('data-edit', task.id);
+    var tuckedAway = 0;
+    if (calmFocus && visible.length > 3) {
+      tuckedAway = visible.length - 3;
+      visible = visible.slice(0, 3);
+    }
 
-          row.appendChild(checkBtn);
-          row.appendChild(titleSpan);
-
-          if (task.rolledOver && !task.completed) {
-            var rollTag = document.createElement('span');
-            rollTag.className = 'rollover-badge';
-            rollTag.textContent = '🕊 Rolled forward';
-            row.appendChild(rollTag);
-          }
-
-          var tagBtn = document.createElement('button');
-          tagBtn.type = 'button';
-          tagBtn.className = 'energy-tag';
-          tagBtn.title = 'Click to switch energy level';
-          tagBtn.setAttribute('data-cycle', task.id);
-          tagBtn.textContent = (ENERGY[task.energy] || ENERGY.steady).tag;
-
-          var delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'row-action';
-          delBtn.setAttribute('data-delete', task.id);
-          delBtn.setAttribute('aria-label', 'Remove task');
-          delBtn.textContent = '✕';
-
-          row.appendChild(tagBtn);
-          row.appendChild(delBtn);
-          taskList.appendChild(row);
-        });
-      }
-
-      function setFilter(next) {
-        currentFilter = next;
-        rolloverMessage = '';
-        document.querySelectorAll('[data-filter]').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-filter') === currentFilter);
-        });
-        if (next !== 'all') {
-          energySelect.value = next;
-        }
-        render();
-      }
-
-      function toggleCalmFocus() {
-        calmFocus = !calmFocus;
-        rolloverMessage = '';
-        calmToggle.textContent = calmFocus ? '[+]' : '[-]';
-        calmToggle.setAttribute('aria-pressed', String(calmFocus));
-        calmToggle.classList.toggle('active', calmFocus);
-        render();
-      }
-
-      taskForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var text = taskInput.value.trim();
-        if (!text) return;
-
-        rolloverMessage = '';
-        tasks.unshift({
-          id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 7),
-          text: text,
-          energy: energySelect.value,
-          completed: false,
-          rolledOver: false
-        });
-
-        taskInput.value = '';
-        save();
-        render();
-      });
-
-      taskList.addEventListener('click', function (e) {
-        var toggleBtn = e.target.closest('[data-toggle]');
-        if (toggleBtn) {
-          var id = toggleBtn.getAttribute('data-toggle');
-          for (var i = 0; i < tasks.length; i++) {
-            if (tasks[i].id === id) {
-              tasks[i].completed = !tasks[i].completed;
-              if (tasks[i].completed) tasks[i].rolledOver = false;
-              break;
-            }
-          }
-          save();
-          render();
-          return;
-        }
-
-        var cycleBtn = e.target.closest('[data-cycle]');
-        if (cycleBtn) {
-          var cId = cycleBtn.getAttribute('data-cycle');
-          for (var j = 0; j < tasks.length; j++) {
-            if (tasks[j].id === cId) {
-              tasks[j].energy = CYCLE[(CYCLE.indexOf(tasks[j].energy) + 1) % CYCLE.length];
-              break;
-            }
-          }
-          save();
-          render();
-          return;
-        }
-
-        var editEl = e.target.closest('[data-edit]');
-        if (editEl) {
-          var eId = editEl.getAttribute('data-edit');
-          var target = tasks.find(function (t) { return t.id === eId; });
-          if (!target) return;
-          var updated = prompt('Edit task:', target.text);
-          if (updated && updated.trim()) {
-            target.text = updated.trim();
-            save();
-            render();
-          }
-          return;
-        }
-
-        var delBtn = e.target.closest('[data-delete]');
-        if (delBtn) {
-          var dId = delBtn.getAttribute('data-delete');
-          tasks = tasks.filter(function (t) { return t.id !== dId; });
-          save();
-          render();
-        }
-      });
-
-      spotlightDoneBtn.addEventListener('click', function () {
-        if (!currentSpotlightId) return;
-        for (var i = 0; i < tasks.length; i++) {
-          if (tasks[i].id === currentSpotlightId) {
-            tasks[i].completed = true;
-            tasks[i].rolledOver = false;
-            break;
-          }
-        }
-        save();
-        render();
-      });
-
-      document.querySelectorAll('[data-filter]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setFilter(btn.getAttribute('data-filter'));
-        });
-      });
-
-      document.querySelectorAll('[data-checkin]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var level = btn.getAttribute('data-checkin');
-          document.querySelectorAll('[data-checkin]').forEach(function (b) {
-            b.classList.toggle('active', b === btn);
-          });
-          checkinNote.textContent = ENERGY[level].note;
-          setFilter(level);
-        });
-      });
-
-      calmToggle.addEventListener('click', toggleCalmFocus);
-
-      document.getElementById('winddown-btn').addEventListener('click', function () {
-        var openCount = 0;
-        tasks.forEach(function (t) {
-          if (!t.completed) {
-            t.rolledOver = true;
-            openCount++;
-          }
-        });
-        save();
-        rolloverMessage = openCount > 0
-          ? '🌿 Rescheduled gently — ' + openCount + ' unfinished item' + (openCount === 1 ? '' : 's') + ' rolled forward to your next energy window.'
-          : '🕊 Everything is already wrapped up for today.';
-        render();
-      });
-
-      clearDoneBtn.addEventListener('click', function () {
-        tasks = tasks.filter(function (t) { return !t.completed; });
-        save();
-        render();
-      });
-
-      document.getElementById('profile-btn').addEventListener('click', function () {
-        var next = prompt('Your name in Epact:', userName);
-        if (next && next.trim()) {
-          userName = next.trim();
-          try { localStorage.setItem(USER_KEY, userName); } catch (e) {}
-          initProfile();
-        }
-      });
-
-      // Planned v1.1 keyboard shortcuts from your Changelog
-      document.addEventListener('keydown', function (e) {
-        var tag = (e.target && e.target.tagName) || '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-        var key = e.key.toLowerCase();
-        if (key === 'n') {
-          e.preventDefault();
-          taskInput.focus();
-        } else if (key === 'c') {
-          e.preventDefault();
-          toggleCalmFocus();
-        } else if (key === '1') {
-          setFilter('all');
-        } else if (key === '2') {
-          setFilter('low');
-        } else if (key === '3') {
-          setFilter('steady');
-        } else if (key === '4') {
-          setFilter('deep');
-        }
-      });
-
-      function goHome() {
-        window.location.href = './index.html';
-      }
-
-      document.getElementById('logout-btn').addEventListener('click', goHome);
-      document.getElementById('top-logout-btn').addEventListener('click', goHome);
-
-      initProfile();
-      render();
-    })();
-  </script>
-</body>
-</html>
+    if (rolloverMessage) {
+      gentleCallout.classList.add('visible');
+      calloutText.textContent = rolloverMessage;
+      calloutMeta.textContent = 'Zero guilt';
+    } else if (calmFocus) {
+      gentleCallout.classList.add('visible');
+      calloutText.textContent = '🎯 Calm Focus — hiding the noise so you can focus on 3 realistic tasks.';
+      calloutMeta.textContent = tuckedAway > 0 ? tuckedAway + ' tucked away' : 'Top 3 active';
+    } else {
+      gentleCallout.classList.remove('visible');
+    }
 
