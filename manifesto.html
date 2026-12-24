@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="welcome.css">
+    <title>Manifesto — Epact</title>
+    <style>
+        .manifesto-page {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem 6rem;
+        }
+
+        .manifesto-header {
+            padding-bottom: 2.5rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #E6E6E4;
+        }
+
+        .manifesto-header h1 {
+            font-size: clamp(2.25rem, 5vw, 3.1rem);
+            font-weight: 750;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
+            margin-bottom: 1rem;
+        }
+
+        .manifesto-lead {
+            font-size: 1.2rem;
+            color: #5A5A5A;
+            line-height: 1.65;
+        }
+
+        .manifesto-essay p {
+            font-size: 1.08rem;
+            color: #2E2E2E;
+            line-height: 1.8;
+            margin-bottom: 1.4rem;
+        }
+
+        .tenet-block {
+            margin: 2.75rem 0;
+            padding-left: 1.35rem;
+            border-left: 2px solid #191919;
+        }
+
+        .tenet-num {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #888884;
+            margin-bottom: 0.35rem;
+        }
+
+        .tenet-block h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+        }
+
+        .tenet-block p {
+            font-size: 1.02rem;
+            color: #444444;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .signature-box {
+            margin-top: 4rem;
+            padding-top: 2.25rem;
+            border-top: 1px solid #E6E6E4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .signature-text strong {
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .signature-text span {
+            font-size: 0.9rem;
+            color: #5A5A5A;
+        }
+    </style>
+</head>
+<body data-cinematic="minimal">
+    <!-- Sticky Top Navigation -->
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">🌿 Epact</a>
+            <nav>
+                <a href="about.html" class="nav-link"><span aria-hidden="true">💡</span> About</a>
+                <a href="features.html" class="nav-link"><span aria-hidden="true">✨</span> Features</a>
+                <a href="pricing.html" class="nav-link"><span aria-hidden="true">🏷️</span> Pricing</a>
+                <div class="divider"></div>
+                <button class="nav-link">Log in</button>
+                <button class="nav-btn">Get Epact free</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="manifesto-page">
+        <header class="manifesto-header reveal">
+            <span class="eyebrow">📜 The Epact Manifesto</span>
+            <h1>Software should adapt to human energy—not demand it.</h1>
+            <p class="manifesto-lead">
+                Why we rejected red overdue badges, streak anxiety, and hustle-culture productivity tools.
+            </p>
+        </header>
+
+        <article class="manifesto-essay reveal">
+            <p>
+                Somewhere along the way, productivity software stopped helping people and started judging them. Open almost any modern task manager and you are greeted by bright red overdue counters, broken daily streaks, and a towering backlog designed to make you feel behind before you even begin.
+            </p>
+            <p>
+                Those tools are built on a broken assumption: that your focus, motivation, and mental battery are flat lines that stay at 100% every single day. Real life does not work like that.
+            </p>
+
+            <div class="tenet-block">
+                <span class="tenet-num">01 · Rhythm over rigidity</span>
+                <h2>Your energy fluctuates—your workspace should too</h2>
+                <p>
+                    Some mornings you can write code or design for four hours straight. Other afternoons, clearing three emails is a genuine win. A good tool meets you where your battery actually is today instead of pretending every task takes the same fuel.
+                </p>
+            </div>
+
+            <div class="tenet-block">
+                <span class="tenet-num">02 · Progress over punishment</span>
+                <h2>Zero red badges. Zero guilt.</h2>
+                <p>
+                    Missing an arbitrary self-imposed deadline is not a moral failure. When plans change, unfinished work should roll forward quietly—not turn bright red to remind you of what you didn’t get to.
+                </p>
+            </div>
+
+            <div class="tenet-block">
+                <span class="tenet-num">03 · Clarity over clutter</span>
+                <h2>Show less so you can actually start</h2>
+                <p>
+                    Staring at 47 unorganised tasks causes paralysis. Hiding the noise and focusing on two or three realistic tasks builds calm momentum that compounds over weeks and months.
+                </p>
+            </div>
+
+            <div class="tenet-block">
+                <span class="tenet-num">04 · Quiet software</span>
+                <h2>Tools should get out of your way</h2>
+                <p>
+                    You shouldn’t need a weekend course to configure your to-do list. Epact is built to load fast, stay quiet, and leave your mind free for the work that matters.
+                </p>
+            </div>
+
+            <div class="signature-box">
+                <div class="signature-text">
+                    <strong>Written by Aerjet</strong>
+                    <span>Creator of Epact · December 2026</span>
+                </div>
+                <button class="primary-btn">Try Epact free →</button>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">🌿 Epact</a>
+                <p>Calm, energy-aware productivity for everyday life.</p>
+                <span class="copyright">© 2026 Epact · Created by Aerjet</span>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h5>Product</h5>
+                    <a href="index.html#how-it-works">How it works</a>
+                    <a href="features.html">Features</a>
+                    <a href="pricing.html">Pricing</a>
+                    <a href="changelog.html">Changelog</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <a href="about.html">About</a>
+                    <a href="manifesto.html">Manifesto</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Legal</h5>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="security.html">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="welcome.js"></script>
+</body>
+</html>

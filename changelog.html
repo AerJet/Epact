@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="welcome.css">
+    <title>Changelog — Epact</title>
+    <style>
+        .changelog-page {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem 6rem;
+        }
+
+        .changelog-hero {
+            padding-bottom: 2.5rem;
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid #E6E6E4;
+        }
+
+        .changelog-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3rem);
+            font-weight: 750;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
+            margin-bottom: 0.85rem;
+        }
+
+        .changelog-hero p {
+            font-size: 1.12rem;
+            color: #5A5A5A;
+            line-height: 1.6;
+        }
+
+        /* Release Timeline */
+        .release-entry {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 2rem;
+            padding-bottom: 3.5rem;
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid #E6E6E4;
+        }
+
+        .release-entry:last-of-type {
+            border-bottom: none;
+            margin-bottom: 1rem;
+        }
+
+        .release-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: #191919;
+            color: #FFFFFF;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+        }
+
+        .version-badge.upcoming {
+            background: #EBF3EE;
+            color: #2E6449;
+        }
+
+        .release-date {
+            font-size: 0.85rem;
+            color: #888884;
+        }
+
+        .release-body h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .release-body p {
+            font-size: 1rem;
+            color: #2E2E2E;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+
+        .change-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .change-list li {
+            font-size: 0.96rem;
+            color: #2E2E2E;
+            line-height: 1.6;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+        }
+
+        .change-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.18rem 0.5rem;
+            border-radius: 5px;
+            background: #F5F5F4;
+            color: #5A5A5A;
+            flex-shrink: 0;
+            margin-top: 0.18rem;
+        }
+
+        .change-tag.new {
+            background: #EBF3EE;
+            color: #2E6449;
+        }
+
+        @media (max-width: 680px) {
+            .release-entry {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body data-cinematic="minimal">
+    <!-- Sticky Top Navigation -->
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">🌿 Epact</a>
+            <nav aria-label="Main navigation">
+                <a href="about.html" class="nav-link"><span aria-hidden="true">💡</span> About</a>
+                <a href="features.html" class="nav-link"><span aria-hidden="true">✨</span> Features</a>
+                <a href="pricing.html" class="nav-link"><span aria-hidden="true">🏷️</span> Pricing</a>
+                <a href="index.html#roadmap" class="nav-link"><span aria-hidden="true">🗺️</span> Roadmap</a>
+                <div class="divider"></div>
+                <a href="login.html" class="nav-link">Log in</a>
+                <a href="app.html" class="nav-btn">Get Epact free</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="changelog-page">
+        <!-- Header -->
+        <section class="changelog-hero reveal">
+            <span class="eyebrow">📜 Changelog</span>
+            <h1>What’s new in Epact</h1>
+            <p>
+                Updates, improvements, and calm refinements shipped by Aerjet.
+            </p>
+        </section>
+
+        <article class="release-entry reveal">
+            <div class="release-meta">
+                <span class="version-badge">v2.0.0</span>
+                <span class="release-date">December 2026 — Latest</span>
+            </div>
+            <div class="release-body">
+                <h2>Introducing Epact v2 — The Clock-Free Tactile Paper Suite</h2>
+                <p>
+                    A major evolution of Epact built around your battery, not a ticking clock—stripping out rigid time blocking in favor of warm, tactile paper tools, offline ambient audio, and guilt-free progression.
+                </p>
+                <ul class="change-list">
+                    <li>
+                        <span class="change-tag">Removed</span>
+                        <span><strong>Removed Time Blocking:</strong> Replaced rigid hour blocks with a completely clock-free workspace and unified Workspace Battery Switcher (🪫 Low battery, ⚡ Steady flow, 🚀 Deep focus).</span>
+                    </li>
+                    <li>
+                        <span class="change-tag new">New</span>
+                        <span><strong>New Paper Calendar:</strong> Open notebook-style calendar with tilted pastel sticky-note tasks and rubber ink stamps (🌿 DONE, ✨ FLOW, 🕊 REST).</span>
+                    </li>
+                    <li>
+                        <span class="change-tag new">New</span>
+                        <span><strong>New Paper & Ink Journal:</strong> Dated reflection pages with energy-matched prompts and automatic daily completion logs.</span>
+                    </li>
+                    <li>
+                        <span class="change-tag new">New</span>
+                        <span><strong>New Index-Card Notes:</strong> Markdown notes with #tag filtering, Low-Battery TL;DR summaries, and 1-click Highlight-to-Task conversion.</span>
+                    </li>
+                    <li>
+                        <span class="change-tag new">New</span>
+                        <span><strong>New Lo-Fi Radio Dock:</strong> Built-in offline Web Audio soundscapes (brown noise, rain, ambient pads) plus custom YouTube/Spotify playlist links.</span>
+                    </li>
+                    <li>
+                        <span class="change-tag new">New</span>
+                        <span><strong>New XP Garden & Gentle Boost Voice:</strong> Zero-decay XP progression (🌱 → 🪴), floating emoji celebrations, spoken motivational quotes (Q), and hidden Easter eggs.</span>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Release 2: v1.0 Initial Launch -->
+        <article class="release-entry reveal">
+            <div class="release-meta">
+                <span class="version-badge">v1.0.0</span>
+                <span class="release-date">December 2026</span>
+            </div>
+            <div class="release-body">
+                <h2>Introducing Epact v1 — Calm, energy-aware productivity</h2>
+                <p>
+                    The very first public release of Epact is live. Built from scratch to eliminate red overdue badges, cluttered backlogs, and streak guilt.
+                </p>
+                <ul class="change-list">
+                    <li>
+                        <span class="change-tag new">New</span>
+                        <span><strong>Live Battery Check-In:</strong> Switch between Low Battery, Steady Flow, and Deep Focus to filter your workspace instantly.</span>
+                    </li>
+                    <li>
+                        <span class="change-tag new">New</span>
+                        <span><strong>Calm Focus Queue:</strong> Narrow your view down to your top 3 realistic tasks so you can start without decision fatigue.</span>
+                    </li>
+                    <li>
+                        <span class="change-tag new">New</span>
+                        <span><strong>🕊️ Gentle Wind-Down Rollover:</strong> Roll unfinished tasks forward softly without overdue warnings or broken streaks.</span>
+                    </li>
+                    <li>
+                        <span class="change-tag new">New</span>
+                        <span><strong>Local-First Workspace:</strong> Tasks save automatically in your browser for instant, zero-latency access.</span>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Release 3: Public Roadmap -->
+        <article class="release-entry reveal">
+            <div class="release-meta">
+                <span class="version-badge upcoming">Roadmap</span>
+                <span class="release-date">v3 → v6</span>
+            </div>
+            <div class="release-body">
+                <h2>Public Roadmap (v3 → v6)</h2>
+                <p>
+                    The next chapters of Epact, from shared focus spaces to runnable research.
+                </p>
+                <ul class="change-list">
+                    <li>
+                        <span class="change-tag">Planned</span>
+                        <span><strong>v3 — Shared Focus Town:</strong> A <em>Lofi Town</em>-style shared space with custom-illustrated in-world Town Billboards and <em>Cozier</em> rooms for Epact Air.</span>
+                    </li>
+                    <li>
+                        <span class="change-tag">Planned</span>
+                        <span><strong>v4 — Personal AI & Bot Crew:</strong> Personal AI Assistant (Air) and specialized Multi-Agent Bot Crew (Ultimus).</span>
+                    </li>
+                    <li>
+                        <span class="change-tag">Planned</span>
+                        <span><strong>v5 — Company HQ, Calm CRM & MCP:</strong> Virtual Company HQ builder, Calm B2B CRM, and MCP Integration Hub.</span>
+                    </li>
+                    <li>
+                        <span class="change-tag">Planned</span>
+                        <span><strong>v6 — Scientific Research & Experiment Lab:</strong> Interactive runnable experiment notebooks and AI research partners.</span>
+                    </li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">🌿 Epact</a>
+                <p>Calm, energy-aware productivity for everyday life.</p>
+                <span class="copyright">© 2026 Epact · Created by Aerjet</span>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h5>Product</h5>
+                    <a href="index.html#how-it-works">How it works</a>
+                    <a href="features.html">Features</a>
+                    <a href="pricing.html">Pricing</a>
+                    <a href="changelog.html">Changelog</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <a href="about.html">About</a>
+                    <a href="manifesto.html">Manifesto</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Legal</h5>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="security.html">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="welcome.js"></script>
+</body>
+</html>
