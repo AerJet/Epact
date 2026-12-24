@@ -1,23 +1,7 @@
-# Epact v2
+# Epact
 
-A calm, energy-aware productivity suite. Built around your battery, not a ticking clock.
+Welcome to Epact — a productivity tool that actually works [0.1.1].
 
-Local-first (IndexedDB) with optional Supabase sync, full-page markdown notes with wikilinks,
-paper calendar with ink stamps, offline lo-fi soundscape, and a zero-decay XP garden.
+Epact is a calm, energy-aware productivity app that aligns your daily tasks with your real energy levels—eliminating guilt, red overdue badges, and cluttered to-do lists so you can flow at your own pace [0.1.1].
 
-## Stack
-
-React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Dexie, @supabase/supabase-js.
-
-## Deploy (GitHub Pages)
-
-The repo deploys automatically to GitHub Pages on push to `main` via
-`.github/workflows/deploy.yml`. The site is served from `https://<user>.github.io/Epact/`
-(`base: '/Epact/'` in `vite.config.ts`, `404.html` generated at build time, hash-based routing).
-
-In Settings → Pages, set Source to "GitHub Actions".
-
-## Environment
-
-Optional cloud sync reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` at build time.
-Without them, Epact runs fully as guest mode on local storage.
+Ready to work at your own pace? [Get Epact free](https://aerjet.github.io/Epact/) [0.1.1].
