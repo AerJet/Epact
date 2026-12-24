@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: #faf8f3;
+    --linen: #ffffff;
+    --ink: #1c1b18;
+    --stone: #6e6a61;
+    --sage: #3d6b4c;
+    --hairline: rgba(28, 27, 24, 0.09);
+    --ambient: rgba(61, 107, 76, 0.1);
+    --glow: rgba(61, 107, 76, 0.16);
+  }
+
+  .dark {
+    --paper: #121210;
+    --linen: #1a1917;
+    --ink: #f3efe6;
+    --stone: #9a948a;
+    --sage: #6ba37c;
+    --hairline: rgba(243, 239, 230, 0.09);
+    --ambient: rgba(107, 163, 124, 0.08);
+    --glow: rgba(107, 163, 124, 0.14);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  ::selection {
+    background: rgba(61, 107, 76, 0.22);
+  }
+
+  * {
+    border-color: var(--hairline);
+  }
+
+  input,
+  textarea {
+    background: transparent;
+  }
+
+  input:focus,
+  textarea:focus,
+  button:focus-visible {
+    outline: none;
+  }
+}
+
+@layer components {
+  .glass {
+    background: color-mix(in srgb, var(--linen) 78%, transparent);
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  }
+
+  .hairline {
+    border: 1px solid var(--hairline);
+  }
+
+  .ambient-glow {
+    background:
+      radial-gradient(60rem 40rem at 50% -12rem, var(--glow), transparent 65%),
+      radial-gradient(48rem 34rem at 82% 8rem, var(--ambient), transparent 60%),
+      radial-gradient(44rem 30rem at 8% 20rem, var(--ambient), transparent 55%);
+  }
+
+  .prose-note h1 {
+    @apply font-serif text-3xl mt-8 mb-4;
+  }
+  .prose-note h2 {
+    @apply font-serif text-2xl mt-8 mb-3;
+  }
+  .prose-note h3 {
+    @apply font-sans font-semibold text-lg mt-6 mb-2;
+  }
+  .prose-note blockquote {
+    @apply border-l-2 pl-4 my-4 italic;
+    border-color: var(--sage);
+    color: var(--stone);
+  }
+  .prose-note code {
+    @apply font-mono text-[0.85em] px-1.5 py-0.5 rounded;
+    background: var(--ambient);
+  }
+  .prose-note hr {
+    @apply my-8 border-0 h-px;
+    background: var(--hairline);
+  }
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--hairline);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
