@@ -1,1161 +1,1110 @@
+/* ==========================================================================
+   EPACT v2 — app.js
+   Calm, energy-aware client-side workspace engine
+   ========================================================================== */
+
 (function () {
   'use strict';
 
-  var ENERGY = {
-    low: {
-      label: 'Low battery',
-      icon: '🪫',
-      quotes: [
-        'You do not have to earn rest. One tiny thing is enough.',
-        'Let the smallest step count today.',
-        'Your battery is information, not a verdict.'
-      ],
-      prompts: [
-        'What is one thing that would make today a little kinder?',
-        'Which task can be smaller, slower, or shared?',
-        'What would feeling 5% better look like?'
-      ]
-    },
-    steady: {
-      label: 'Steady flow',
-      icon: '⚡',
-      quotes: [
-        'A steady pace is still progress.',
-        'You can move gently and still go somewhere.',
-        'Make space for one clear next step.'
-      ],
-      prompts: [
-        'What feels most natural to move through today?',
-        'Where could a little more ease help?',
-        'What are you ready to let go of?'
-      ]
-    },
-    deep: {
-      label: 'Deep focus',
-      icon: '🚀',
-      quotes: [
-        'Protect the meaningful work, not the busy work.',
-        'Depth begins with permission to begin slowly.',
-        'You can give this one thing your full attention.'
-      ],
-      prompts: [
-        'What meaningful thing deserves your attention?',
-        'What would make a deep work session feel supported?',
-        'What can wait without becoming a problem?'
-      ]
-    }
+  const STORAGE_KEY = 'epact_v2_workspace_state';
+  const THEME_KEY = 'epact_v1_theme';
+
+  const QUOTES = [
+    'A small win is still a win.',
+    'Match your effort to the battery you actually have.',
+    'Unfinished tasks are not failures—just tomorrow’s options.',
+    'Slow progress is still forward motion.',
+    'Rest is part of the rhythm, not an interruption to it.'
+  ];
+
+  const SPARK_NUDGES = {
+    low: 'Keep it gentle—tiny steps still count.',
+    steady: 'Make room for what matters.',
+    deep: 'Protect your focus and enjoy the flow.'
   };
 
-  var TASK_KEY = 'epact_v1_tasks';
-  var USER_KEY = 'epact_v1_user';
-  var THEME_KEY = 'epact_v1_theme';
-  var ENERGY_KEY = 'epact_v2_energy';
-  var XP_KEY = 'epact_v2_xp';
-  var UNLOCKS_KEY = 'epact_v2_unlocks';
-  var NOTES_KEY = 'epact_v2_notes';
-  var JOURNAL_KEY = 'epact_v2_journal';
-  var STAMPS_KEY = 'epact_v2_stamps';
-  var PLAYLISTS_KEY = 'epact_v2_playlists';
-  var INTENT_KEY = 'epact_v2_intent';
-  var CALM_KEY = 'epact_v2_calm';
-  var STAMP_LABELS = { done: '🌿 DONE', flow: '✨ FLOW', rest: '🕊 REST' };
-  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BOOST_FORTUNES = [
+    'Pick the smallest possible version of one task and stop as soon as it’s done.',
+    'You do not have to clear the whole list today. One meaningful step is plenty.',
+    'Drink a glass of water, drop your shoulders, and choose just one gentle thing.',
+    'Your worth is not measured by overdue badges. Move at human speed.',
+    'If your battery is at 20%, doing a 15% task is a complete victory.'
+  ];
 
-  function byId(id) {
-    return document.getElementById(id);
-  }
-
-  function all(selector, scope) {
-    return Array.prototype.slice.call((scope || document).querySelectorAll(selector));
-  }
-
-  function readJson(key, fallback) {
-    try {
-      var raw = localStorage.getItem(key);
-      return raw === null ? fallback : JSON.parse(raw);
-    } catch (error) {
-      return fallback;
-    }
-  }
-
-  function readText(key, fallback) {
-    try {
-      var value = localStorage.getItem(key);
-      return value === null ? fallback : value;
-    } catch (error) {
-      return fallback;
-    }
-  }
-
-  function writeJson(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch (error) {}
-  }
-
-  function writeText(key, value) {
-    try {
-      localStorage.setItem(key, value);
-    } catch (error) {}
-  }
-
-  function pad(number) {
-    return String(number).padStart(2, '0');
-  }
-
-  function keyFromDate(date) {
-    return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
-  }
-
-  function dateFromKey(key) {
-    var parts = String(key || '').split('-').map(Number);
-    if (parts.length !== 3 || parts.some(function (part) { return !Number.isFinite(part); })) return new Date();
-    return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
-  }
-
-  function validKey(key) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(key || ''))) return false;
-    return keyFromDate(dateFromKey(key)) === key;
-  }
-
-  function todayKey() {
-    return keyFromDate(new Date());
-  }
-
-  function shiftKey(key, amount) {
-    var date = dateFromKey(key);
-    date.setDate(date.getDate() + amount);
-    return keyFromDate(date);
-  }
-
-  function makeId(prefix) {
-    return (prefix || 'item') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
-  }
-
-  function escapeHtml(value) {
-    return String(value == null ? '' : value).replace(/[&<>"']/g, function (character) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
-    });
-  }
-
-  function normalizeEnergy(energy) {
-    return ENERGY[energy] ? energy : 'steady';
-  }
-
-  function normalizeTaskDate(value) {
-    if (validKey(value)) return value;
-    if (typeof value === 'string' && value) {
-      var parsed = new Date(value);
-      if (!Number.isNaN(parsed.getTime())) return keyFromDate(parsed);
-    }
-    return '';
-  }
-
-  function normalizeTask(task, index) {
-    if (typeof task === 'string') task = { text: task };
-    task = task && typeof task === 'object' ? task : {};
-    var completed = Boolean(task.completed);
-    var createdAt = task.createdAt || new Date().toISOString();
-    return Object.assign({}, task, {
-      id: task.id || makeId('task-' + index),
-      text: String(task.text || task.title || ''),
-      energy: normalizeEnergy(task.energy),
-      completed: completed,
-      completedAt: completed ? (task.completedAt || createdAt) : null,
-      date: normalizeTaskDate(task.date),
-      createdAt: createdAt,
-      archived: Boolean(task.archived)
-    });
-  }
-
-  function normalizeNote(note, index) {
-    note = note && typeof note === 'object' ? note : {};
-    return {
-      id: note.id || makeId('note-' + index),
-      title: String(note.title || 'Untitled index card'),
-      content: String(note.content || ''),
-      tldr: String(note.tldr || ''),
-      createdAt: note.createdAt || new Date().toISOString(),
-      updatedAt: note.updatedAt || note.createdAt || new Date().toISOString()
-    };
-  }
-
-  var storedTasks = readJson(TASK_KEY, []);
-  var storedNotes = readJson(NOTES_KEY, []);
-  var storedUnlocks = readJson(UNLOCKS_KEY, {}) || {};
-  var storedJournal = readJson(JOURNAL_KEY, {});
-  var storedStamps = readJson(STAMPS_KEY, {});
-  var storedPlaylists = readJson(PLAYLISTS_KEY, []);
-  var initialTasks = Array.isArray(storedTasks) ? storedTasks.map(normalizeTask) : [];
-  var initialXp = Number(readJson(XP_KEY, initialTasks.filter(function (task) { return task.completed; }).length * 10));
-
-  var state = {
-    tasks: initialTasks,
-    notes: Array.isArray(storedNotes) ? storedNotes.map(normalizeNote) : [],
-    energy: normalizeEnergy(readText(ENERGY_KEY, 'steady')),
-    filter: 'all',
-    calmFocus: readText(CALM_KEY, 'false') === 'true',
-    view: 'today',
-    calendarCursor: new Date(new Date().getFullYear(), new Date().getMonth(), 1, 12),
-    selectedTaskId: null,
-    activeStamp: null,
-    journalDate: todayKey(),
-    journal: storedJournal && typeof storedJournal === 'object' && !Array.isArray(storedJournal) ? storedJournal : {},
-    stamps: storedStamps && typeof storedStamps === 'object' && !Array.isArray(storedStamps) ? storedStamps : {},
-    xp: Number.isFinite(initialXp) && initialXp >= 0 ? initialXp : 0,
-    unlocks: {
-      cosmic: Boolean(storedUnlocks.cosmic),
-      konami: Boolean(storedUnlocks.konami),
-      starlight: Boolean(storedUnlocks.starlight)
-    },
-    playlists: Array.isArray(storedPlaylists) ? storedPlaylists.filter(function (item) { return typeof item === 'string' || (item && item.url); }) : [],
-    activeNoteId: null,
-    boostClicks: 0,
-    deepClicks: 0,
-    callout: '',
-    toastTimer: null,
-    currentBoost: ''
+  const JOURNAL_PROMPTS = {
+    low: [
+      'What can I gently let go of today?',
+      'What is one tiny comfort I can give myself right now?',
+      'What did I survive or handle quietly today?'
+    ],
+    steady: [
+      'What felt smooth or natural today?',
+      'Which single task deserves my steady attention next?',
+      'What am I grateful to have moved forward?'
+    ],
+    deep: [
+      'What meaningful problem am I excited to sink into?',
+      'What distraction can I mute for the next 45 minutes?',
+      'What will make today feel deeply satisfying?'
+    ]
   };
 
-  var audioContext = null;
-  var audioMaster = null;
-  var audioNodes = [];
-  var audioPlaying = false;
-  var audioType = 'brown';
-  var audioVolume = 0.35;
-  var konamiPosition = 0;
-  var konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  const todayISO = () => new Date().toISOString().slice(0, 10);
 
-  function userName() {
-    return readText(USER_KEY, 'Aerjet') || 'Aerjet';
+  const defaultState = () => ({
+    userName: 'Aerjet',
+    energy: 'steady',
+    showAllTasks: false,
+    calmFocus: false,
+    intent: '',
+    xp: 20,
+    chiptuneUnlocked: false,
+    tasks: [
+      { id: 't1', title: 'Tidy workspace & refill water bottle', energy: 'low', done: false, createdDate: todayISO() },
+      { id: 't2', title: 'Review messages & reply to priority notes', energy: 'steady', done: false, createdDate: todayISO() },
+      { id: 't3', title: 'Outline next feature milestone in quiet focus', energy: 'deep', done: false, createdDate: todayISO() }
+    ],
+    stickyNotes: [
+      { id: 's1', text: 'Plan quiet weekend reset', date: null },
+      { id: 's2', text: 'Read 10 pages before bed', date: todayISO() }
+    ],
+    stamps: {},
+    journals: {},
+    notes: [
+      {
+        id: 'n1',
+        title: 'Welcome to Epact v2',
+        tldr: 'Switch your battery mode on the left to filter tasks without guilt.',
+        content: '# How Epact works\nWrite notes with **markdown**, tag them with #calm or #idea, and highlight any line to turn it into a task.'
+      }
+    ],
+    activeNoteId: 'n1',
+    playlists: []
+  });
+
+  let state = loadState();
+  let calendarCursor = new Date();
+  calendarCursor.setDate(1);
+  let selectedStickyId = null;
+  let activeStamp = 'done';
+
+  // Web Audio Offline Soundscape Engine
+  let audioCtx = null;
+  let activeNodes = [];
+  let chiptuneTimer = null;
+  let isPlayingAudio = false;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      return Object.assign(defaultState(), JSON.parse(raw));
+    } catch {
+      return defaultState();
+    }
   }
 
-  function saveTasks() {
-    writeJson(TASK_KEY, state.tasks);
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage quota errors
+    }
   }
 
-  function saveNotes() {
-    writeJson(NOTES_KEY, state.notes);
-  }
-
-  function saveUnlocks() {
-    writeJson(UNLOCKS_KEY, state.unlocks);
-  }
-
-  function addXp(amount) {
-    if (!Number.isFinite(amount) || amount <= 0) return;
-    state.xp += amount;
-    writeJson(XP_KEY, state.xp);
-    renderGarden();
-  }
-
-  function showToast(message) {
-    var toast = byId('toast');
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
     if (!toast) return;
-    window.clearTimeout(state.toastTimer);
-    toast.textContent = message;
+    toast.textContent = msg;
     toast.hidden = false;
-    state.toastTimer = window.setTimeout(function () { toast.hidden = true; }, 3400);
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.hidden = true;
+    }, 2800);
   }
 
-  function formatLongDate(key) {
-    return dateFromKey(key).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
-  function formatShortDate(key) {
-    return dateFromKey(key).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-  }
+  /* ========================================================================
+     Gentle Celebration Sparks (#spark-layer)
+     ======================================================================== */
+  function spawnSparks(originEl) {
+    const layer = document.getElementById('spark-layer');
+    if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  function completedKey(task) {
-    if (task.completedAt) {
-      var date = new Date(task.completedAt);
-      if (!Number.isNaN(date.getTime())) return keyFromDate(date);
+    const rect = originEl
+      ? originEl.getBoundingClientRect()
+      : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const glyphs = ['🌿', '✨', '🍃', '🫧'];
+
+    for (let i = 0; i < 8; i++) {
+      const spark = document.createElement('span');
+      spark.textContent = glyphs[i % glyphs.length];
+      spark.style.position = 'fixed';
+      spark.style.left = `${cx}px`;
+      spark.style.top = `${cy}px`;
+      spark.style.pointerEvents = 'none';
+      spark.style.fontSize = '0.95rem';
+      spark.style.zIndex = '1500';
+      spark.style.transition = 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease';
+      layer.appendChild(spark);
+
+      const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.4 - 0.2);
+      const dist = 36 + Math.random() * 34;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist - 14;
+
+      requestAnimationFrame(() => {
+        spark.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(0.75)`;
+        spark.style.opacity = '0';
+      });
+
+      setTimeout(() => spark.remove(), 800);
     }
-    return task.date || '';
   }
 
-  function renderProfile() {
-    var name = userName();
-    byId('user-label').textContent = name;
-    byId('user-avatar').textContent = (name.trim().charAt(0) || 'A').toUpperCase();
-    byId('today-heading').textContent = 'Welcome back, ' + name + ' 🌿';
-    var hour = new Date().getHours();
-    var nightOwl = hour >= 1 && hour < 4;
-    var nightMessage = byId('night-owl-message');
-    nightMessage.hidden = !nightOwl;
-    if (nightOwl) {
-      byId('today-heading').textContent = 'Night owl, ' + name + ' 🌙';
-      nightMessage.textContent = 'The night is quiet. When you are ready, try Low battery mode for a gentler start.';
-    }
-  }
+  /* ========================================================================
+     1. Header, Theme, Profile & View Switching
+     ======================================================================== */
+  function initThemeAndHeader() {
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
 
-  function renderTheme() {
-    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    byId('theme-label').textContent = dark ? 'Light' : 'Dark';
-    byId('theme-toggle').setAttribute('aria-pressed', String(dark));
-  }
+    const syncThemeUI = () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
+      if (themeBtn) themeBtn.setAttribute('aria-pressed', String(isDark));
+    };
+    syncThemeUI();
 
-  function toggleTheme() {
-    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
-    writeText(THEME_KEY, dark ? 'light' : 'dark');
-    renderTheme();
-  }
-
-  function showView(view) {
-    if (!['today', 'calendar', 'journal', 'notes'].includes(view)) return;
-    state.view = view;
-    all('[data-view-panel]').forEach(function (panel) {
-      var active = panel.getAttribute('data-view-panel') === view;
-      panel.hidden = !active;
-      panel.classList.toggle('is-active', active);
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
+      syncThemeUI();
     });
-    all('[data-view]').forEach(function (tab) {
-      var active = tab.getAttribute('data-view') === view;
+
+    document.querySelectorAll('.app-tab').forEach((tab) => {
+      tab.addEventListener('click', () => switchView(tab.dataset.view));
+    });
+
+    document.getElementById('profile-button')?.addEventListener('click', () => {
+      const nextName = prompt('What name would you like Epact to use?', state.userName);
+      if (nextName && nextName.trim()) {
+        state.userName = nextName.trim().slice(0, 28);
+        saveState();
+        renderProfile();
+        showToast(`Welcome, ${state.userName} 🌿`);
+      }
+    });
+
+    document.getElementById('logout-button')?.addEventListener('click', () => {
+      showToast('Your workspace is saved locally on this device.');
+    });
+
+    // Secret click Easter egg on Digital Garden plant to unlock 8-bit chiptune
+    let gardenClicks = 0;
+    document.getElementById('garden-plant')?.addEventListener('click', () => {
+      gardenClicks += 1;
+      if (gardenClicks >= 5 && !state.chiptuneUnlocked) {
+        state.chiptuneUnlocked = true;
+        saveState();
+        unlockChiptuneOption();
+        showToast('🎮 Secret unlocked: 8-bit chiptune added to Lo-Fi Radio!');
+      }
+    });
+  }
+
+  function switchView(viewName) {
+    document.querySelectorAll('.app-tab').forEach((tab) => {
+      const active = tab.dataset.view === viewName;
       tab.classList.toggle('is-active', active);
       if (active) tab.setAttribute('aria-current', 'page');
       else tab.removeAttribute('aria-current');
     });
-    if (view === 'calendar') renderCalendar();
-    if (view === 'journal') renderJournal();
-    if (view === 'notes') renderNotes();
+
+    document.querySelectorAll('.view').forEach((panel) => {
+      const active = panel.dataset.viewPanel === viewName;
+      panel.classList.toggle('is-active', active);
+      panel.hidden = !active;
+    });
+
+    if (viewName === 'calendar') renderCalendar();
+    if (viewName === 'journal') renderJournal();
+    if (viewName === 'notes') renderNotes();
   }
 
-  function setEnergy(energy, fromUser) {
-    energy = normalizeEnergy(energy);
-    if (fromUser && energy !== 'deep') state.deepClicks = 0;
-    state.energy = energy;
-    if (fromUser) state.filter = energy;
-    writeText(ENERGY_KEY, energy);
-    byId('energy-select').value = energy;
-    all('.battery-option').forEach(function (button) {
-      button.classList.toggle('is-active', button.getAttribute('data-energy') === energy);
+  function renderProfile() {
+    const label = document.getElementById('user-label');
+    const avatar = document.getElementById('user-avatar');
+    const heading = document.getElementById('today-heading');
+    if (label) label.textContent = state.userName;
+    if (avatar) avatar.textContent = (state.userName[0] || 'A').toUpperCase();
+    if (heading) heading.textContent = `Welcome back, ${state.userName} 🌿`;
+  }
+
+  /* ========================================================================
+     2. Battery Switcher, Digital Garden & Rail Actions
+     ======================================================================== */
+  function initRail() {
+    document.querySelectorAll('.battery-option').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.energy = btn.dataset.energy;
+        state.showAllTasks = false;
+        document.body.setAttribute('data-energy-aura', state.energy);
+        const nudgeEl = document.getElementById('spark-nudge');
+        if (nudgeEl) nudgeEl.textContent = SPARK_NUDGES[state.energy] || SPARK_NUDGES.steady;
+        saveState();
+        renderRail();
+        renderTasks();
+        renderJournal();
+      });
     });
-    if (fromUser && energy === 'deep' && !state.unlocks.cosmic) {
-      state.deepClicks += 1;
-      if (state.deepClicks >= 7) unlockCosmic();
+
+    document.getElementById('show-all-tasks')?.addEventListener('click', () => {
+      state.showAllTasks = !state.showAllTasks;
+      saveState();
+      renderRail();
+      renderTasks();
+    });
+
+    document.getElementById('calm-focus-button')?.addEventListener('click', () => {
+      state.calmFocus = !state.calmFocus;
+      saveState();
+      renderRail();
+      renderTasks();
+      showToast(state.calmFocus ? '🎯 Calm Focus on: showing up to 3 tasks' : 'Calm Focus off');
+    });
+
+    document.getElementById('winddown-button')?.addEventListener('click', () => {
+      const doneCount = state.tasks.filter((t) => t.done).length;
+      showToast(`🕊 Gentle Wind-Down: ${doneCount} completed today. Unfinished items roll forward softly.`);
+    });
+
+    const boostSlip = document.getElementById('boost-slip');
+    const boostQuote = document.getElementById('boost-quote');
+    document.getElementById('boost-button')?.addEventListener('click', () => {
+      if (!boostSlip || !boostQuote) return;
+      boostQuote.textContent = BOOST_FORTUNES[Math.floor(Math.random() * BOOST_FORTUNES.length)];
+      boostSlip.hidden = false;
+    });
+
+    document.getElementById('boost-close')?.addEventListener('click', () => {
+      if (boostSlip) boostSlip.hidden = true;
+    });
+
+    document.getElementById('boost-speak')?.addEventListener('click', () => {
+      if ('speechSynthesis' in window && boostQuote) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(boostQuote.textContent);
+        utter.rate = 0.94;
+        window.speechSynthesis.speak(utter);
+      } else {
+        showToast('Speech synthesis is unavailable in this browser.');
+      }
+    });
+  }
+
+  function renderRail() {
+    document.querySelectorAll('.battery-option').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.energy === state.energy);
+    });
+
+    const showAllBtn = document.getElementById('show-all-tasks');
+    if (showAllBtn) {
+      const activeCount = state.tasks.filter((t) => !t.done).length;
+      showAllBtn.innerHTML = `${state.showAllTasks ? 'Filter by battery' : 'Show all tasks'} <span aria-hidden="true">${activeCount}</span>`;
     }
-    if (audioPlaying) startAudio(audioType);
+
+    const calmBtn = document.getElementById('calm-focus-button');
+    if (calmBtn) calmBtn.setAttribute('aria-pressed', String(state.calmFocus));
+
+    const stages = [
+      { min: 0, icon: '🌱', name: 'New sprout' },
+      { min: 40, icon: '🌿', name: 'Leafy fern' },
+      { min: 90, icon: '🪴', name: 'Thriving houseplant' },
+      { min: 150, icon: '🌳', name: 'Calm oak' }
+    ];
+    const stage = [...stages].reverse().find((s) => state.xp >= s.min) || stages[0];
+    const plantEl = document.getElementById('garden-plant');
+    const nameEl = document.getElementById('garden-name');
+    const xpLabel = document.getElementById('xp-label');
+    const xpBar = document.getElementById('xp-bar');
+    const xpTrack = document.querySelector('.xp-track');
+
+    if (plantEl) plantEl.textContent = stage.icon;
+    if (nameEl) nameEl.textContent = stage.name;
+    if (xpLabel) xpLabel.textContent = `${state.xp} XP · growing gently`;
+    if (xpBar) xpBar.style.width = `${Math.min(100, (state.xp / 150) * 100)}%`;
+    if (xpTrack) xpTrack.setAttribute('aria-valuenow', String(Math.min(150, state.xp)));
+  }
+
+  /* ========================================================================
+     3. Today View: Date, Daily Spark & Tasks
+     ======================================================================== */
+  function initToday() {
+    const dateEl = document.getElementById('today-date');
+    const now = new Date();
+    if (dateEl) {
+      dateEl.textContent = now.toLocaleDateString(undefined, {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric'
+      });
+    }
+
+    const hour = now.getHours();
+    const owlMsg = document.getElementById('night-owl-message');
+    if (owlMsg && (hour >= 22 || hour < 5)) {
+      owlMsg.hidden = false;
+      owlMsg.textContent = '🌙 Late hours detected—keep things light and rest when ready.';
+    }
+
+    const quoteEl = document.getElementById('daily-quote');
+    if (quoteEl) {
+      quoteEl.textContent = QUOTES[now.getDate() % QUOTES.length];
+    }
+
+    const nudgeEl = document.getElementById('spark-nudge');
+    if (nudgeEl) {
+      nudgeEl.textContent = SPARK_NUDGES[state.energy] || SPARK_NUDGES.steady;
+    }
+
+    const intentInput = document.getElementById('intent-input');
+    if (intentInput) {
+      intentInput.value = state.intent || '';
+      intentInput.addEventListener('input', () => {
+        state.intent = intentInput.value;
+        saveState();
+      });
+    }
+
+    const form = document.getElementById('task-form');
+    const input = document.getElementById('task-input');
+    const select = document.getElementById('energy-select');
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = input.value.trim();
+      if (!title) return;
+      addTask(title, select.value);
+      input.value = '';
+    });
+
+    document.getElementById('archive-done-button')?.addEventListener('click', () => {
+      state.tasks = state.tasks.filter((t) => !t.done);
+      saveState();
+      renderTasks();
+      renderRail();
+      showToast('Completed tasks tucked away.');
+    });
+  }
+
+  function addTask(title, energy = 'steady') {
+    state.tasks.unshift({
+      id: 't_' + Date.now(),
+      title,
+      energy,
+      done: false,
+      createdDate: todayISO()
+    });
+    saveState();
     renderTasks();
-    if (state.view === 'journal') renderJournal();
-    updateRadioStatus();
-  }
-
-  function visibleTasks() {
-    var today = todayKey();
-    var visible = state.tasks.filter(function (task) {
-      if (task.archived) return false;
-      if (state.filter !== 'all' && task.energy !== state.filter) return false;
-      if (task.completed) return completedKey(task) === today;
-      return !task.date || task.date <= today;
-    });
-    visible.sort(function (a, b) {
-      return Number(a.completed) - Number(b.completed) || String(a.createdAt).localeCompare(String(b.createdAt));
-    });
-    return visible;
-  }
-
-  function taskRow(task) {
-    var energy = ENERGY[task.energy];
-    var dateLabel = task.date ? ' · ' + formatShortDate(task.date) : '';
-    return '<article class="task-row' + (task.completed ? ' is-done' : '') + '" data-task-id="' + escapeHtml(task.id) + '">' +
-      '<button class="task-check" type="button" data-task-check="' + escapeHtml(task.id) + '" aria-label="' + (task.completed ? 'Mark incomplete' : 'Mark complete') + '">' + (task.completed ? '✓' : '') + '</button>' +
-      '<div class="task-copy"><span class="task-title">' + escapeHtml(task.text) + '</span><span class="task-meta"><span class="energy-tag ' + task.energy + '">' + energy.icon + ' ' + energy.label + '</span><span>' + escapeHtml(dateLabel.replace(' · ', '')) + '</span></span></div>' +
-      '<button class="task-delete" type="button" data-task-delete="' + escapeHtml(task.id) + '" aria-label="Delete task">×</button></article>';
+    renderRail();
   }
 
   function renderTasks() {
-    var allVisible = visibleTasks();
-    var visible = state.calmFocus ? allVisible.slice(0, 3) : allVisible;
-    var completedToday = state.tasks.filter(function (task) { return task.completed && !task.archived && completedKey(task) === todayKey(); }).length;
-    var open = allVisible.filter(function (task) { return !task.completed; }).length;
-    byId('task-list').innerHTML = visible.map(taskRow).join('');
-    byId('empty-tasks').hidden = visible.length > 0;
-    byId('task-summary').textContent = open + ' open · ' + completedToday + ' completed gently';
-    byId('archive-done-button').hidden = !state.tasks.some(function (task) { return task.completed && !task.archived; });
-    byId('calm-focus-button').setAttribute('aria-pressed', String(state.calmFocus));
-    var callout = byId('focus-callout');
-    if (state.callout || state.calmFocus) {
-      callout.hidden = false;
-      byId('callout-text').textContent = state.callout || '🎯 Calm Focus — showing only 3 realistic tasks.';
-      byId('callout-meta').textContent = state.callout ? 'Zero guilt' : Math.max(0, allVisible.length - 3) + ' tucked away';
-    } else {
-      callout.hidden = true;
-    }
-    renderGarden();
-  }
+    const listEl = document.getElementById('task-list');
+    const emptyEl = document.getElementById('empty-tasks');
+    const archiveBtn = document.getElementById('archive-done-button');
+    const callout = document.getElementById('focus-callout');
+    const calloutText = document.getElementById('callout-text');
+    const calloutMeta = document.getElementById('callout-meta');
+    const progressInd = document.getElementById('progress-indicator');
+    const taskSummary = document.getElementById('task-summary');
 
-  function renderGarden() {
-    var plant = byId('garden-plant');
-    var name = byId('garden-name');
-    var progress = byId('progress-indicator');
-    if (state.unlocks.starlight || state.unlocks.cosmic) {
-      plant.textContent = '🌌';
-      name.textContent = 'Starlight Sprout';
-      progress.textContent = '🌌 Cosmic flow';
-    } else if (state.xp >= 300) {
-      plant.textContent = '🌳';
-      name.textContent = 'Flourishing tree';
-      progress.textContent = '🌳 A flourishing garden';
-    } else if (state.xp >= 150) {
-      plant.textContent = '🌿';
-      name.textContent = 'Leafy companion';
-      progress.textContent = '🌿 Finding your rhythm';
-    } else if (state.xp >= 50) {
-      plant.textContent = '🪴';
-      name.textContent = 'Potted sprout';
-      progress.textContent = '🪴 Growing at your pace';
-    } else {
-      plant.textContent = '🌱';
-      name.textContent = 'New sprout';
-      progress.textContent = state.xp > 0 ? '🌱 A gentle beginning' : '🌱 A gentle beginning';
-    }
-    byId('xp-label').textContent = state.xp + ' XP · growing gently';
-    byId('xp-bar').style.width = Math.min(100, state.xp / 3) + '%';
-    byId('xp-bar').parentElement.setAttribute('aria-valuenow', String(Math.min(state.xp, 300)));
-    byId('xp-bar').parentElement.setAttribute('aria-valuemax', '300');
-  }
+    if (!listEl) return;
 
-  function spawnSparks(energy, event) {
-    if (reducedMotion) return;
-    var layer = byId('spark-layer');
-    var icons = { low: ['🌿'], steady: ['🌿', '✨', '⚡'], deep: ['✨', '⚡', '🚀', '🌟'] };
-    var count = energy === 'low' ? 2 : energy === 'deep' ? 7 : 4;
-    var x = event && event.clientX ? event.clientX : window.innerWidth / 2;
-    var y = event && event.clientY ? event.clientY : window.innerHeight / 2;
-    for (var index = 0; index < count; index += 1) {
-      let spark = document.createElement('span');
-      spark.className = 'emoji-spark';
-      spark.textContent = icons[energy][index % icons[energy].length];
-      spark.style.left = x + 'px';
-      spark.style.top = y + 'px';
-      layer.appendChild(spark);
-      var direction = index % 2 === 0 ? 1 : -1;
-      var distance = 35 + index * 9;
-      if (spark.animate) {
-        var animation = spark.animate([
-          { transform: 'translate(-50%, -50%) scale(.7) rotate(0deg)', opacity: 1 },
-          { transform: 'translate(calc(-50% + ' + (direction * distance) + 'px), calc(-50% - ' + (distance + 35) + 'px)) scale(1.15) rotate(' + (direction * 35) + 'deg)', opacity: 0 }
-        ], { duration: energy === 'low' ? 1100 : 850, easing: 'cubic-bezier(.2,.7,.3,1)' });
-        animation.onfinish = function () { spark.remove(); };
-        window.setTimeout((function (element) { return function () { if (element.parentNode) element.remove(); }; }(spark)), 1300);
+    const energyRank = { low: 1, steady: 2, deep: 3 };
+    const currentRank = energyRank[state.energy] || 2;
+
+    let visible = state.tasks.filter((t) => {
+      if (state.showAllTasks) return true;
+      return (energyRank[t.energy] || 2) <= currentRank;
+    });
+
+    if (state.calmFocus) {
+      visible = visible.filter((t) => !t.done).slice(0, 3);
+    }
+
+    const doneTotal = state.tasks.filter((t) => t.done).length;
+    if (archiveBtn) archiveBtn.hidden = doneTotal === 0;
+
+    if (progressInd) {
+      progressInd.textContent = doneTotal === 0
+        ? '🌱 A gentle beginning'
+        : `🌿 ${doneTotal} small win${doneTotal === 1 ? '' : 's'} today`;
+    }
+    if (taskSummary) {
+      taskSummary.textContent = `${visible.length} surfaced for ${state.energy} mode`;
+    }
+
+    if (callout && calloutText && calloutMeta) {
+      if (state.calmFocus) {
+        callout.hidden = false;
+        calloutText.textContent = '🎯 Calm Focus active — only your top 3 matching tasks are shown.';
+        calloutMeta.textContent = 'Press C to exit';
+      } else if (!state.showAllTasks && visible.length < state.tasks.length) {
+        callout.hidden = false;
+        calloutText.textContent = `Filtered to fit your ${state.energy} battery.`;
+        calloutMeta.textContent = `${state.tasks.length - visible.length} higher-energy hidden`;
       } else {
-        window.setTimeout(function () { spark.remove(); }, 900);
+        callout.hidden = true;
       }
     }
-  }
 
-  function toggleTask(id, event) {
-    var task = state.tasks.find(function (item) { return item.id === id; });
-    if (!task) return;
-    task.completed = !task.completed;
-    task.completedAt = task.completed ? new Date().toISOString() : null;
-    if (task.completed) {
-      var bonus = task.energy === 'low' ? 20 : 10;
-      addXp(bonus);
-      spawnSparks(task.energy, event);
-      showToast(task.energy === 'low' ? 'A low-battery win · +20 XP' : 'Done at your pace · +10 XP');
-    }
-    state.callout = '';
-    saveTasks();
-    renderTasks();
-    if (state.view === 'calendar') renderCalendar();
-    if (state.view === 'journal') renderJournal();
-  }
-
-  function deleteTask(id) {
-    state.tasks = state.tasks.filter(function (task) { return task.id !== id; });
-    if (state.selectedTaskId === id) state.selectedTaskId = null;
-    saveTasks();
-    renderTasks();
-    if (state.view === 'calendar') renderCalendar();
-    showToast('Task removed from this device.');
-  }
-
-  function addTask(text, energy, sourceNoteId) {
-    text = String(text || '').trim();
-    if (!text) return null;
-    var task = normalizeTask({
-      id: makeId('task'),
-      text: text,
-      energy: normalizeEnergy(energy || state.energy),
-      completed: false,
-      date: '',
-      createdAt: new Date().toISOString(),
-      sourceNoteId: sourceNoteId || null
-    });
-    state.tasks.push(task);
-    state.filter = 'all';
-    state.callout = '';
-    state.boostClicks = 0;
-    saveTasks();
-    renderTasks();
-    if (state.view === 'calendar') renderCalendar();
-    return task;
-  }
-
-  function calmFocusToggle() {
-    state.calmFocus = !state.calmFocus;
-    state.callout = '';
-    writeText(CALM_KEY, String(state.calmFocus));
-    renderTasks();
-  }
-
-  function windDown() {
-    var today = todayKey();
-    var rolled = state.tasks.filter(function (task) {
-      return !task.completed && !task.archived && (!task.date || task.date <= today);
-    });
-    if (!rolled.length) {
-      showToast('Nothing needs rolling. Enjoy the quiet. 🕊');
+    listEl.innerHTML = '';
+    if (visible.length === 0) {
+      if (emptyEl) emptyEl.hidden = false;
       return;
     }
-    rolled.forEach(function (task) {
-      task.rolledFrom = task.date || today;
-      task.date = shiftKey(today, 1);
+    if (emptyEl) emptyEl.hidden = true;
+
+    const labels = {
+      low: '🪫 Low battery',
+      steady: '⚡ Steady flow',
+      deep: '🚀 Deep focus'
+    };
+
+    visible.forEach((task) => {
+      const row = document.createElement('div');
+      row.className = 'task-item' + (task.done ? ' is-done' : '');
+
+      const check = document.createElement('button');
+      check.type = 'button';
+      check.className = 'task-check';
+      check.setAttribute('aria-label', task.done ? 'Mark incomplete' : 'Complete task');
+      check.textContent = task.done ? '✓' : '';
+      check.addEventListener('click', () => {
+        task.done = !task.done;
+        if (task.done) {
+          task.completedDate = todayISO();
+          state.xp += 10;
+          spawnSparks(check);
+          showToast('🌿 +10 XP — gentle progress!');
+        }
+        saveState();
+        renderTasks();
+        renderRail();
+      });
+
+      const titleSpan = document.createElement('span');
+      titleSpan.className = 'task-title';
+      titleSpan.textContent = task.title;
+
+      const tag = document.createElement('span');
+      tag.className = `energy-pill-tag is-${task.energy}`;
+      tag.textContent = labels[task.energy] || labels.steady;
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'icon-button';
+      delBtn.setAttribute('aria-label', 'Remove task');
+      delBtn.textContent = '×';
+      delBtn.addEventListener('click', () => {
+        state.tasks = state.tasks.filter((t) => t.id !== task.id);
+        saveState();
+        renderTasks();
+        renderRail();
+      });
+
+      row.append(check, titleSpan, tag, delBtn);
+      listEl.appendChild(row);
     });
-    state.callout = 'Rolled ' + rolled.length + ' unfinished task' + (rolled.length === 1 ? '' : 's') + ' forward gently.';
-    addXp(15);
-    saveTasks();
-    renderTasks();
-    if (state.view === 'calendar') renderCalendar();
-    showToast('A fresh page for tomorrow. +15 XP');
   }
 
-  function archiveCompleted() {
-    state.tasks.forEach(function (task) {
-      if (task.completed) task.archived = true;
+  /* ========================================================================
+     4. Paper Calendar View
+     ======================================================================== */
+  function initCalendar() {
+    document.getElementById('calendar-prev')?.addEventListener('click', () => {
+      calendarCursor.setMonth(calendarCursor.getMonth() - 1);
+      renderCalendar();
     });
-    saveTasks();
-    renderTasks();
-    showToast('Completed tasks tucked into your archive.');
-  }
 
-  function stickyNote(task, compact) {
-    return '<article class="sticky-note energy-' + task.energy + (task.completed ? ' is-done' : '') + (state.selectedTaskId === task.id ? ' is-selected' : '') + '" draggable="true" data-sticky-id="' + escapeHtml(task.id) + '">' +
-      '<button class="sticky-check" type="button" data-sticky-check="' + escapeHtml(task.id) + '" aria-label="' + (task.completed ? 'Mark incomplete' : 'Mark complete') + '">' + (task.completed ? '✓' : '') + '</button>' +
-      '<strong>' + escapeHtml(task.text) + '</strong><small>' + ENERGY[task.energy].icon + ' ' + ENERGY[task.energy].label + (compact ? '' : ' · drag to a day') + '</small></article>';
-  }
+    document.getElementById('calendar-next')?.addEventListener('click', () => {
+      calendarCursor.setMonth(calendarCursor.getMonth() + 1);
+      renderCalendar();
+    });
 
-  function calendarDays() {
-    var year = state.calendarCursor.getFullYear();
-    var month = state.calendarCursor.getMonth();
-    var first = new Date(year, month, 1, 12);
-    var offset = (first.getDay() + 6) % 7;
-    var start = new Date(year, month, 1 - offset, 12);
-    var days = [];
-    for (var index = 0; index < 42; index += 1) {
-      var date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + index, 12);
-      days.push(date);
-    }
-    return days;
+    document.getElementById('calendar-current')?.addEventListener('click', () => {
+      calendarCursor = new Date();
+      calendarCursor.setDate(1);
+      renderCalendar();
+    });
+
+    document.querySelectorAll('.stamp-picker button').forEach((btn) => {
+      if (btn.dataset.stamp === activeStamp) btn.classList.add('is-active');
+      btn.addEventListener('click', () => {
+        activeStamp = btn.dataset.stamp;
+        document.querySelectorAll('.stamp-picker button').forEach((b) => {
+          b.classList.toggle('is-active', b === btn);
+        });
+      });
+    });
   }
 
   function renderCalendar() {
-    var days = calendarDays();
-    var monthLabel = state.calendarCursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-    byId('calendar-month-label').textContent = monthLabel;
-    var loose = state.tasks.filter(function (task) { return !task.archived && !task.date; });
-    byId('loose-note-list').innerHTML = loose.length ? loose.map(function (task) { return stickyNote(task, false); }).join('') : '<span class="rail-note">Add a task in Today and it will appear here as a sticky note.</span>';
-    byId('calendar-grid').innerHTML = days.map(function (date) {
-      var key = keyFromDate(date);
-      var outside = date.getMonth() !== state.calendarCursor.getMonth();
-      var stamps = Array.isArray(state.stamps[key]) ? state.stamps[key] : [];
-      var dayTasks = state.tasks.filter(function (task) { return !task.archived && task.date === key; });
-      return '<div class="calendar-day' + (outside ? ' is-outside' : '') + (key === todayKey() ? ' is-today' : '') + (state.activeStamp ? ' is-stamp-target' : '') + '" data-calendar-date="' + key + '" role="button" tabindex="0" aria-label="' + escapeHtml(formatLongDate(key)) + '">' +
-        '<span class="day-number">' + date.getDate() + '</span><div class="day-stamps">' + stamps.map(function (stamp) { return STAMP_LABELS[stamp] ? '<span class="day-stamp ' + stamp + '">' + STAMP_LABELS[stamp] + '</span>' : ''; }).join('') + '</div>' +
-        dayTasks.map(function (task) { return stickyNote(task, true); }).join('') + '</div>';
-    }).join('');
-    byId('calendar-selection-label').textContent = state.activeStamp ? 'Tap a day to place the ' + state.activeStamp + ' stamp.' : state.selectedTaskId ? 'Sticky note selected. Tap a day to move it.' : 'Tap a sticky note, then tap a day to move it.';
+    const monthLabel = document.getElementById('calendar-month-label');
+    const grid = document.getElementById('calendar-grid');
+    const looseList = document.getElementById('loose-note-list');
+    if (!grid || !looseList) return;
+
+    const year = calendarCursor.getFullYear();
+    const month = calendarCursor.getMonth();
+
+    if (monthLabel) {
+      monthLabel.textContent = calendarCursor.toLocaleDateString(undefined, {
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    looseList.innerHTML = '';
+    state.stickyNotes
+      .filter((n) => !n.date)
+      .forEach((note) => {
+        looseList.appendChild(createStickyEl(note));
+      });
+
+    const addStickyBtn = document.createElement('button');
+    addStickyBtn.type = 'button';
+    addStickyBtn.className = 'secondary-button';
+    addStickyBtn.textContent = '+ Sticky note';
+    addStickyBtn.addEventListener('click', () => {
+      const txt = prompt('Write a short sticky note:');
+      if (txt && txt.trim()) {
+        state.stickyNotes.push({ id: 's_' + Date.now(), text: txt.trim().slice(0, 60), date: null });
+        saveState();
+        renderCalendar();
+      }
+    });
+    looseList.appendChild(addStickyBtn);
+
+    grid.innerHTML = '';
+    ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach((dow) => {
+      const head = document.createElement('div');
+      head.className = 'calendar-dow';
+      head.textContent = dow;
+      grid.appendChild(head);
+    });
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const todayStr = todayISO();
+
+    for (let i = 0; i < firstDay; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'calendar-cell is-empty';
+      grid.appendChild(empty);
+    }
+
+    const stampIcons = { done: '🌿 DONE', flow: '✨ FLOW', rest: '🕊 REST' };
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const cell = document.createElement('div');
+      cell.className = 'calendar-cell' + (dateStr === todayStr ? ' is-today' : '');
+
+      const top = document.createElement('div');
+      top.className = 'calendar-cell-top';
+      const num = document.createElement('span');
+      num.textContent = String(day);
+      top.appendChild(num);
+
+      if (state.stamps[dateStr]) {
+        const st = document.createElement('span');
+        st.className = 'cell-stamp';
+        st.textContent = stampIcons[state.stamps[dateStr]] || '';
+        top.appendChild(st);
+      }
+
+      const notesWrap = document.createElement('div');
+      notesWrap.className = 'cell-notes';
+      state.stickyNotes
+        .filter((n) => n.date === dateStr)
+        .forEach((note) => notesWrap.appendChild(createStickyEl(note)));
+
+      cell.append(top, notesWrap);
+
+      cell.addEventListener('dragover', (e) => e.preventDefault());
+      cell.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const id = e.dataTransfer?.getData('text/plain') || selectedStickyId;
+        moveSticky(id, dateStr);
+      });
+
+      cell.addEventListener('click', (e) => {
+        if (e.target.closest('.sticky-note')) return;
+        if (selectedStickyId) {
+          moveSticky(selectedStickyId, dateStr);
+          selectedStickyId = null;
+        } else {
+          state.stamps[dateStr] = state.stamps[dateStr] === activeStamp ? null : activeStamp;
+          saveState();
+          renderCalendar();
+        }
+      });
+
+      grid.appendChild(cell);
+    }
   }
 
-  function turnCalendar(amount) {
-    state.calendarCursor = new Date(state.calendarCursor.getFullYear(), state.calendarCursor.getMonth() + amount, 1, 12);
+  function createStickyEl(note) {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.draggable = true;
+    el.className = 'sticky-note' + (selectedStickyId === note.id ? ' is-selected' : '');
+    el.textContent = note.text;
+    el.addEventListener('dragstart', (e) => {
+      e.dataTransfer?.setData('text/plain', note.id);
+    });
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectedStickyId = selectedStickyId === note.id ? null : note.id;
+      renderCalendar();
+    });
+    return el;
+  }
+
+  function moveSticky(id, targetDate) {
+    const note = state.stickyNotes.find((n) => n.id === id);
+    if (!note) return;
+    note.date = targetDate;
+    saveState();
     renderCalendar();
-    var grid = byId('calendar-grid');
-    grid.classList.remove('page-turn');
-    void grid.offsetWidth;
-    grid.classList.add('page-turn');
   }
 
-  function selectSticky(id) {
-    state.selectedTaskId = state.selectedTaskId === id ? null : id;
-    state.activeStamp = null;
-    all('.stamp-picker button').forEach(function (button) { button.classList.remove('is-active'); });
-    renderCalendar();
-  }
+  /* ========================================================================
+     5. Journal View
+     ======================================================================== */
+  function initJournal() {
+    const dateInput = document.getElementById('journal-date');
+    const entryArea = document.getElementById('journal-entry');
+    const saveBtn = document.getElementById('journal-save');
+    const statusEl = document.getElementById('journal-save-status');
 
-  function moveSticky(id, date) {
-    var task = state.tasks.find(function (item) { return item.id === id; });
-    if (!task) return;
-    task.date = validKey(date) ? date : '';
-    state.selectedTaskId = null;
-    saveTasks();
-    renderCalendar();
-    renderTasks();
-    showToast(task.date ? 'Sticky note moved to ' + formatShortDate(task.date) + '.' : 'Sticky note returned to loose notes.');
-  }
+    if (dateInput) {
+      dateInput.value = todayISO();
+      dateInput.addEventListener('change', renderJournal);
+    }
 
-  function toggleStamp(date, stamp) {
-    if (!STAMP_LABELS[stamp] || !validKey(date)) return;
-    var stamps = Array.isArray(state.stamps[date]) ? state.stamps[date].slice() : [];
-    var position = stamps.indexOf(stamp);
-    if (position >= 0) stamps.splice(position, 1);
-    else stamps.push(stamp);
-    state.stamps[date] = stamps;
-    writeJson(STAMPS_KEY, state.stamps);
-    state.activeStamp = null;
-    all('.stamp-picker button').forEach(function (button) { button.classList.remove('is-active'); });
-    renderCalendar();
-    showToast('Stamp ' + (position >= 0 ? 'lifted' : 'pressed') + ' into the paper.');
-  }
+    const persistEntry = () => {
+      if (!dateInput || !entryArea) return;
+      state.journals[dateInput.value] = entryArea.value;
+      saveState();
+      if (statusEl) statusEl.textContent = 'Saved on this device ✓';
+    };
 
-  function journalEntry() {
-    var entry = state.journal[state.journalDate];
-    if (!entry || typeof entry !== 'object') entry = { text: '', energy: state.energy };
-    return entry;
+    entryArea?.addEventListener('input', () => {
+      if (statusEl) statusEl.textContent = 'Saving…';
+      persistEntry();
+    });
+
+    saveBtn?.addEventListener('click', () => {
+      persistEntry();
+      showToast('Reflection saved gently 🌿');
+    });
   }
 
   function renderJournal() {
-    var energy = ENERGY[state.energy];
-    var entry = journalEntry();
-    byId('journal-date').value = state.journalDate;
-    byId('journal-prompt-title').textContent = energy.label + ' prompts';
-    byId('journal-energy-badge').textContent = energy.icon + ' ' + energy.label;
-    byId('journal-prompts').innerHTML = energy.prompts.map(function (prompt) { return '<button class="journal-prompt" type="button" data-journal-prompt="' + escapeHtml(prompt) + '">' + escapeHtml(prompt) + '</button>'; }).join('');
-    byId('journal-entry').value = typeof entry.text === 'string' ? entry.text : '';
-    byId('journal-save-status').textContent = entry.updatedAt ? 'Saved on this device' : 'A blank page, at your pace';
-    var completed = state.tasks.filter(function (task) { return task.completed && completedKey(task) === state.journalDate; });
-    byId('journal-completed-log').innerHTML = completed.length ? completed.map(function (task) { return '<div class="completed-log-item"><span>✓</span><span>' + escapeHtml(task.text) + '</span><span class="energy-tag ' + task.energy + '">' + ENERGY[task.energy].icon + ' ' + ENERGY[task.energy].label + '</span></div>'; }).join('') : '<p class="rail-note">No completions logged on this date. That is okay, too.</p>';
+    const dateInput = document.getElementById('journal-date');
+    const promptTitle = document.getElementById('journal-prompt-title');
+    const energyBadge = document.getElementById('journal-energy-badge');
+    const promptsWrap = document.getElementById('journal-prompts');
+    const entryArea = document.getElementById('journal-entry');
+    const logWrap = document.getElementById('journal-completed-log');
+
+    const selectedDate = (dateInput && dateInput.value) || todayISO();
+    const titles = {
+      low: ['Low battery prompts', '🪫 Low battery'],
+      steady: ['Steady flow prompts', '⚡ Steady flow'],
+      deep: ['Deep focus prompts', '🚀 Deep focus']
+    };
+    const [heading, badge] = titles[state.energy] || titles.steady;
+
+    if (promptTitle) promptTitle.textContent = heading;
+    if (energyBadge) energyBadge.textContent = badge;
+
+    if (promptsWrap) {
+      promptsWrap.innerHTML = '';
+      (JOURNAL_PROMPTS[state.energy] || JOURNAL_PROMPTS.steady).forEach((p) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'prompt-chip';
+        chip.textContent = p;
+        chip.addEventListener('click', () => {
+          if (!entryArea) return;
+          entryArea.value += (entryArea.value ? '\n\n' : '') + p + '\n';
+          entryArea.focus();
+          state.journals[selectedDate] = entryArea.value;
+          saveState();
+        });
+        promptsWrap.appendChild(chip);
+      });
+    }
+
+    if (entryArea) {
+      entryArea.value = state.journals[selectedDate] || '';
+    }
+
+    if (logWrap) {
+      const doneOnDate = state.tasks.filter((t) => t.done && t.completedDate === selectedDate);
+      logWrap.innerHTML = doneOnDate.length
+        ? doneOnDate.map((t) => `<div class="completed-log-item">✓ ${escapeHTML(t.title)}</div>`).join('')
+        : '<p class="rail-note">No tasks logged on this date yet—rest counts too.</p>';
+    }
   }
 
-  function saveJournal(showMessage) {
-    var text = byId('journal-entry').value;
-    state.journal[state.journalDate] = { text: text, energy: state.energy, updatedAt: new Date().toISOString() };
-    writeJson(JOURNAL_KEY, state.journal);
-    byId('journal-save-status').textContent = 'Saved just now';
-    if (showMessage) showToast('Reflection saved on this device. 🌿');
-  }
+  /* ========================================================================
+     6. Index-Card Markdown Notes View
+     ======================================================================== */
+  function initNotes() {
+    const titleInput = document.getElementById('note-title');
+    const tldrInput = document.getElementById('note-tldr');
+    const contentArea = document.getElementById('note-content');
+    const tagFilter = document.getElementById('note-tag-filter');
 
-  function noteTags(note) {
-    var matches = (note.title + ' ' + note.content + ' ' + note.tldr).match(/#[A-Za-z0-9_/-]+/g) || [];
-    return matches.map(function (tag) { return tag.toLowerCase(); }).filter(function (tag, index, list) { return list.indexOf(tag) === index; });
-  }
+    document.getElementById('new-note-button')?.addEventListener('click', () => {
+      const newNote = {
+        id: 'n_' + Date.now(),
+        title: 'Untitled index card',
+        tldr: '',
+        content: ''
+      };
+      state.notes.unshift(newNote);
+      state.activeNoteId = newNote.id;
+      saveState();
+      renderNotes();
+    });
 
-  function activeNote() {
-    return state.notes.find(function (note) { return note.id === state.activeNoteId; }) || null;
-  }
+    const updateActiveNote = () => {
+      const note = state.notes.find((n) => n.id === state.activeNoteId);
+      if (!note) return;
+      if (titleInput) note.title = titleInput.value;
+      if (tldrInput) note.tldr = tldrInput.value;
+      if (contentArea) note.content = contentArea.value;
+      saveState();
+      renderNotePreview(note.content);
+      renderNotesList();
+    };
 
-  function inlineMarkdown(text) {
-    return text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/__([^_]+)__/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/`([^`]+)`/g, '<code>$1</code>');
-  }
+    titleInput?.addEventListener('input', updateActiveNote);
+    tldrInput?.addEventListener('input', updateActiveNote);
+    contentArea?.addEventListener('input', updateActiveNote);
+    tagFilter?.addEventListener('input', renderNotesList);
 
-  function markdownToHtml(markdown) {
-    if (!markdown.trim()) return '<p class="rail-note">Your preview will appear here.</p>';
-    var lines = escapeHtml(markdown).split('\n');
-    var html = [];
-    var listOpen = false;
-    lines.forEach(function (line) {
-      var heading = line.match(/^(#{1,3})\s+(.+)$/);
-      var listItem = line.match(/^[-*]\s+(.+)$/);
-      if (listItem) {
-        if (!listOpen) { html.push('<ul>'); listOpen = true; }
-        html.push('<li>' + inlineMarkdown(listItem[1]) + '</li>');
+    document.getElementById('highlight-to-task')?.addEventListener('click', () => {
+      if (!contentArea) return;
+      const start = contentArea.selectionStart;
+      const end = contentArea.selectionEnd;
+      const selected = contentArea.value.slice(start, end).trim();
+      if (!selected) {
+        showToast('Highlight a phrase in your note first.');
         return;
       }
-      if (listOpen) { html.push('</ul>'); listOpen = false; }
-      if (heading) html.push('<h' + heading[1].length + '>' + inlineMarkdown(heading[2]) + '</h' + heading[1].length + '>');
-      else if (line.trim()) html.push('<p>' + inlineMarkdown(line) + '</p>');
+      addTask(selected.slice(0, 180), state.energy);
+      showToast(`Added to Today (${state.energy}) ↗`);
     });
-    if (listOpen) html.push('</ul>');
-    return html.join('');
-  }
 
-  function renderNotesList() {
-    var filter = byId('note-tag-filter').value.trim().toLowerCase().replace(/^#/, '');
-    var notes = state.notes.filter(function (note) {
-      if (!filter) return true;
-      return noteTags(note).some(function (tag) { return tag.slice(1) === filter; }) || (note.title + ' ' + note.content).toLowerCase().includes(filter);
+    document.getElementById('delete-note-button')?.addEventListener('click', () => {
+      if (state.notes.length <= 1) {
+        showToast('Keep at least one index card in your deck.');
+        return;
+      }
+      state.notes = state.notes.filter((n) => n.id !== state.activeNoteId);
+      state.activeNoteId = state.notes[0].id;
+      saveState();
+      renderNotes();
+      showToast('Index card removed.');
     });
-    byId('notes-count').textContent = notes.length + ' card' + (notes.length === 1 ? '' : 's');
-    byId('notes-list').innerHTML = notes.length ? notes.map(function (note) {
-      var tags = noteTags(note);
-      return '<button class="note-card' + (note.id === state.activeNoteId ? ' is-active' : '') + '" type="button" data-note-id="' + escapeHtml(note.id) + '"><strong>' + escapeHtml(note.title) + '</strong>' + (note.tldr ? '<span class="note-tldr"><b>Low-Battery TL;DR</b>' + escapeHtml(note.tldr) + '</span>' : '') + '<span>' + escapeHtml(note.content || 'A blank index card') + '</span><small class="note-card-tags">' + escapeHtml(tags.join(' ')) + '</small><small>' + escapeHtml(formatShortDate(keyFromDate(new Date(note.updatedAt)))) + '</small></button>';
-    }).join('') : '<p class="rail-note">No cards match that tag yet.</p>';
-  }
-
-  function renderNoteEditor() {
-    var note = activeNote();
-    byId('note-title').value = note ? note.title : '';
-    byId('note-tldr').value = note ? note.tldr : '';
-    byId('note-content').value = note ? note.content : '';
-    byId('note-preview').innerHTML = markdownToHtml(note ? note.content : '');
-    byId('note-save-status').textContent = note ? 'Saved locally' : 'Create a card to begin';
-    byId('delete-note-button').disabled = !note;
-    byId('highlight-to-task').disabled = !note;
   }
 
   function renderNotes() {
-    if (!activeNote() && state.notes.length) state.activeNoteId = state.notes[0].id;
     renderNotesList();
-    renderNoteEditor();
-  }
-
-  function updateActiveNote() {
-    var note = activeNote();
+    const note = state.notes.find((n) => n.id === state.activeNoteId) || state.notes[0];
     if (!note) return;
-    note.title = byId('note-title').value || 'Untitled index card';
-    note.tldr = byId('note-tldr').value;
-    note.content = byId('note-content').value;
-    note.updatedAt = new Date().toISOString();
-    saveNotes();
-    byId('note-preview').innerHTML = markdownToHtml(note.content);
-    byId('note-save-status').textContent = 'Saved just now';
-    renderNotesList();
-  }
-
-  function newNote() {
-    var note = normalizeNote({ id: makeId('note'), title: 'Untitled index card', content: '', tldr: '' });
-    state.notes.unshift(note);
     state.activeNoteId = note.id;
-    saveNotes();
-    renderNotes();
-    byId('note-title').focus();
-    byId('note-title').select();
+
+    const titleInput = document.getElementById('note-title');
+    const tldrInput = document.getElementById('note-tldr');
+    const contentArea = document.getElementById('note-content');
+
+    if (titleInput) titleInput.value = note.title;
+    if (tldrInput) tldrInput.value = note.tldr || '';
+    if (contentArea) contentArea.value = note.content || '';
+    renderNotePreview(note.content || '');
   }
 
-  function deleteNote() {
-    var note = activeNote();
-    if (!note) return;
-    state.notes = state.notes.filter(function (item) { return item.id !== note.id; });
-    state.activeNoteId = state.notes.length ? state.notes[0].id : null;
-    saveNotes();
-    renderNotes();
-    showToast('Index card deleted.');
-  }
+  function renderNotesList() {
+    const listWrap = document.getElementById('notes-list');
+    const countEl = document.getElementById('notes-count');
+    const filterVal = (document.getElementById('note-tag-filter')?.value || '').trim().toLowerCase();
+    if (!listWrap) return;
 
-  function highlightToTask() {
-    var note = activeNote();
-    var input = byId('note-content');
-    if (!note || input.selectionStart === input.selectionEnd) {
-      showToast('Highlight some text in the Markdown editor first.');
-      return;
-    }
-    var selected = input.value.slice(input.selectionStart, input.selectionEnd).trim();
-    if (!selected) return;
-    addTask(selected, state.energy, note.id);
-    showToast('Highlighted text added as a ' + ENERGY[state.energy].label + ' task. ↗');
-  }
-
-  function safePlaylistUrl(value) {
-    try {
-      var url = new URL(value);
-      var host = url.hostname.toLowerCase();
-      if (!['http:', 'https:'].includes(url.protocol)) return null;
-      if (host === 'youtube.com' || host.endsWith('.youtube.com') || host === 'youtu.be' || host === 'spotify.com' || host.endsWith('.spotify.com')) return url.href;
-    } catch (error) {}
-    return null;
-  }
-
-  function renderPlaylists() {
-    byId('playlist-list').innerHTML = state.playlists.length ? state.playlists.map(function (item, index) {
-      var url = typeof item === 'string' ? item : item.url;
-      var safe = safePlaylistUrl(url);
-      if (!safe) return '';
-      return '<a href="' + escapeHtml(safe) + '" target="_blank" rel="noopener noreferrer" data-playlist-index="' + index + '">' + escapeHtml(url) + '</a>';
-    }).join('') : '<span class="rail-note">No saved links yet.</span>';
-  }
-
-  function savePlaylist() {
-    var input = byId('playlist-url');
-    var safe = safePlaylistUrl(input.value.trim());
-    if (!safe) {
-      showToast('Paste a valid YouTube or Spotify playlist link.');
-      return;
-    }
-    state.playlists.push({ id: makeId('playlist'), url: safe, createdAt: new Date().toISOString() });
-    writeJson(PLAYLISTS_KEY, state.playlists);
-    input.value = '';
-    renderPlaylists();
-    showToast('Playlist link saved in this browser.');
-  }
-
-  function updateRadioStatus() {
-    var status = byId('radio-status');
-    if (!status) return;
-    status.textContent = audioPlaying ? 'Playing ' + byId('sound-select').value + ' · tuned to ' + ENERGY[state.energy].label + '.' : 'Built-in sounds work offline and follow your battery mode.';
-  }
-
-  function ensureAudio() {
-    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) {
-      showToast('Web Audio is not available in this browser.');
-      return null;
-    }
-    if (!audioContext) audioContext = new AudioContextClass();
-    return audioContext;
-  }
-
-  function stopAudio() {
-    audioNodes.forEach(function (node) {
-      try { if (node.stop) node.stop(); } catch (error) {}
-      try { if (node.disconnect) node.disconnect(); } catch (error) {}
+    const filtered = state.notes.filter((n) => {
+      if (!filterVal) return true;
+      return `${n.title} ${n.tldr} ${n.content}`.toLowerCase().includes(filterVal);
     });
-    audioNodes = [];
-    if (audioMaster) {
-      try { audioMaster.disconnect(); } catch (error) {}
-      audioMaster = null;
-    }
-    audioPlaying = false;
-    byId('radio-play').textContent = 'Play';
-    updateRadioStatus();
-  }
 
-  function audioGain(value) {
-    var gain = audioContext.createGain();
-    gain.gain.value = value;
-    return gain;
-  }
+    if (countEl) countEl.textContent = `${filtered.length} card${filtered.length === 1 ? '' : 's'}`;
 
-  function noiseBuffer(kind) {
-    var length = audioContext.sampleRate * 3;
-    var buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
-    var data = buffer.getChannelData(0);
-    var last = 0;
-    for (var index = 0; index < length; index += 1) {
-      var white = Math.random() * 2 - 1;
-      if (kind === 'brown') {
-        last = (last + 0.02 * white) / 1.02;
-        data[index] = last * 3.2;
-      } else {
-        data[index] = white * 0.45;
-      }
-    }
-    return buffer;
-  }
-
-  function buildNoise(kind) {
-    var source = audioContext.createBufferSource();
-    source.buffer = noiseBuffer(kind);
-    source.loop = true;
-    var filter = audioContext.createBiquadFilter();
-    var gain = audioGain(kind === 'brown' ? 0.16 : 0.09);
-    if (kind === 'brown') {
-      filter.type = 'lowpass';
-      filter.frequency.value = state.energy === 'low' ? 500 : state.energy === 'deep' ? 900 : 700;
-    } else {
-      filter.type = 'bandpass';
-      filter.frequency.value = 1800;
-      filter.Q.value = 0.4;
-    }
-    source.connect(filter);
-    filter.connect(gain);
-    gain.connect(audioMaster);
-    source.start();
-    audioNodes.push(source, filter, gain);
-  }
-
-  function buildPads() {
-    var frequencies = state.energy === 'low' ? [110, 146.83] : state.energy === 'deep' ? [130.81, 164.81, 196] : [130.81, 164.81];
-    frequencies.forEach(function (frequency, index) {
-      var oscillator = audioContext.createOscillator();
-      var gain = audioGain(0.025 / (index + 1));
-      oscillator.type = 'sine';
-      oscillator.frequency.value = frequency;
-      oscillator.connect(gain);
-      gain.connect(audioMaster);
-      oscillator.start();
-      audioNodes.push(oscillator, gain);
-    });
-  }
-
-  function buildChiptune() {
-    var oscillator = audioContext.createOscillator();
-    var gain = audioGain(0.035);
-    var lfo = audioContext.createOscillator();
-    var lfoGain = audioGain(0.018);
-    oscillator.type = 'square';
-    oscillator.frequency.value = state.energy === 'low' ? 220 : 440;
-    lfo.type = 'square';
-    lfo.frequency.value = 2;
-    lfo.connect(lfoGain);
-    lfoGain.connect(gain.gain);
-    oscillator.connect(gain);
-    gain.connect(audioMaster);
-    oscillator.start();
-    lfo.start();
-    audioNodes.push(oscillator, gain, lfo, lfoGain);
-  }
-
-  function startAudio(type) {
-    type = type || byId('sound-select').value;
-    if (type === 'chiptune' && !state.unlocks.konami) type = 'brown';
-    if (!ensureAudio()) return;
-    stopAudio();
-    audioType = type;
-    byId('sound-select').value = type;
-    var resume;
-    try {
-      resume = audioContext.resume ? audioContext.resume() : Promise.resolve();
-    } catch (error) {
-      showToast('Tap Play once more to start the audio.');
-      return;
-    }
-    Promise.resolve(resume).then(function () {
-      audioMaster = audioGain(audioVolume);
-      audioMaster.connect(audioContext.destination);
-      if (type === 'brown' || type === 'rain') buildNoise(type);
-      else if (type === 'pads') buildPads();
-      else buildChiptune();
-      audioPlaying = true;
-      byId('radio-play').textContent = 'Pause';
-      updateRadioStatus();
-    }).catch(function () { showToast('Tap Play once more to start the audio.'); });
-  }
-
-  function toggleRadioDock(force) {
-    var dock = byId('radio-dock');
-    var open = typeof force === 'boolean' ? force : !dock.classList.contains('is-open');
-    dock.classList.toggle('is-open', open);
-    dock.setAttribute('aria-hidden', String(!open));
-    byId('radio-toggle').setAttribute('aria-expanded', String(open));
-    if (open) renderPlaylists();
-  }
-
-  function restoreAudioVolume() {
-    if (audioMaster && audioContext) audioMaster.gain.setTargetAtTime(audioVolume, audioContext.currentTime, 0.08);
-  }
-
-  function speakBoost(text) {
-    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance === 'undefined') {
-      showToast('Speech is not available here, but the boost is yours to read. 🌿');
-      return;
-    }
-    window.speechSynthesis.cancel();
-    var utterance = new window.SpeechSynthesisUtterance(text);
-    utterance.rate = 0.92;
-    utterance.pitch = 1;
-    if (audioPlaying && audioMaster && audioContext) audioMaster.gain.setTargetAtTime(audioVolume * 0.25, audioContext.currentTime, 0.08);
-    utterance.onend = restoreAudioVolume;
-    utterance.onerror = restoreAudioVolume;
-    window.speechSynthesis.speak(utterance);
-  }
-
-  function showBoost() {
-    state.boostClicks += 1;
-    var quote;
-    if (state.boostClicks % 3 === 0) {
-      quote = 'Permission to Nap 🛌 You have done enough for this moment. +10 XP, just because you asked.';
-      addXp(10);
-      state.boostClicks = 0;
-    } else {
-      var quotes = ENERGY[state.energy].quotes;
-      quote = quotes[(state.boostClicks - 1) % quotes.length];
-    }
-    state.currentBoost = quote;
-    byId('boost-quote').textContent = quote;
-    byId('boost-slip').hidden = false;
-    speakBoost(quote);
-  }
-
-  function unlockCosmic() {
-    if (state.unlocks.cosmic) return;
-    state.unlocks.cosmic = true;
-    state.unlocks.starlight = true;
-    document.body.classList.add('cosmic-mode');
-    saveUnlocks();
-    renderGarden();
-    showToast('🌌 Cosmic Flow unlocked. A Starlight Sprout appears in your garden.');
-  }
-
-  function unlockKonami() {
-    if (state.unlocks.konami) return;
-    state.unlocks.konami = true;
-    document.body.classList.add('pixel-theme');
-    byId('chiptune-option').hidden = false;
-    saveUnlocks();
-    addXp(50);
-    showToast('8-bit paper theme + chiptune channel unlocked · +50 XP');
-  }
-
-  function handleKonami(key) {
-    var expected = konamiCode[konamiPosition];
-    var normalized = key.length === 1 ? key.toLowerCase() : key;
-    if (normalized === expected) konamiPosition += 1;
-    else konamiPosition = normalized === konamiCode[0] ? 1 : 0;
-    if (konamiPosition === konamiCode.length) {
-      konamiPosition = 0;
-      unlockKonami();
-    }
-  }
-
-  function bindEvents() {
-    all('[data-view]').forEach(function (tab) { tab.addEventListener('click', function () { showView(tab.getAttribute('data-view')); }); });
-    all('.battery-option').forEach(function (button) { button.addEventListener('click', function () { setEnergy(button.getAttribute('data-energy'), true); }); });
-    byId('show-all-tasks').addEventListener('click', function () { state.filter = 'all'; renderTasks(); });
-    byId('theme-toggle').addEventListener('click', toggleTheme);
-    byId('calm-focus-button').addEventListener('click', calmFocusToggle);
-    byId('winddown-button').addEventListener('click', windDown);
-    byId('archive-done-button').addEventListener('click', archiveCompleted);
-    byId('boost-button').addEventListener('click', showBoost);
-    byId('boost-close').addEventListener('click', function () { byId('boost-slip').hidden = true; });
-    byId('boost-speak').addEventListener('click', function () { speakBoost(state.currentBoost); });
-    byId('radio-toggle').addEventListener('click', function () { toggleRadioDock(); });
-    byId('radio-close').addEventListener('click', function () { toggleRadioDock(false); });
-    byId('radio-play').addEventListener('click', function () { if (audioPlaying) stopAudio(); else startAudio(); });
-    byId('sound-select').addEventListener('change', function () { if (audioPlaying) startAudio(byId('sound-select').value); });
-    byId('radio-volume').addEventListener('input', function (event) {
-      audioVolume = Number(event.target.value) / 100;
-      restoreAudioVolume();
-    });
-    byId('save-playlist').addEventListener('click', savePlaylist);
-    byId('task-form').addEventListener('submit', function (event) {
-      event.preventDefault();
-      var input = byId('task-input');
-      if (addTask(input.value, byId('energy-select').value)) {
-        input.value = '';
-        showToast('Task added without a timer. Take your time. 🌿');
-      }
-    });
-    byId('task-input').addEventListener('keydown', function (event) { if (event.key === 'Escape') event.target.blur(); });
-    byId('task-list').addEventListener('click', function (event) {
-      var check = event.target.closest('[data-task-check]');
-      var remove = event.target.closest('[data-task-delete]');
-      if (check) toggleTask(check.getAttribute('data-task-check'), event);
-      if (remove) deleteTask(remove.getAttribute('data-task-delete'));
-    });
-    byId('intent-input').value = readText(INTENT_KEY, '');
-    byId('intent-input').addEventListener('input', function (event) { writeText(INTENT_KEY, event.target.value); });
-    byId('profile-button').addEventListener('click', function () {
-      var name = window.prompt('What should Epact call you?', userName());
-      if (name && name.trim()) {
-        writeText(USER_KEY, name.trim());
-        renderProfile();
-      }
-    });
-    byId('logout-button').addEventListener('click', function () { window.location.href = './index.html'; });
-    byId('calendar-prev').addEventListener('click', function () { turnCalendar(-1); });
-    byId('calendar-next').addEventListener('click', function () { turnCalendar(1); });
-    byId('calendar-current').addEventListener('click', function () { state.calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1, 12); renderCalendar(); });
-    all('.stamp-picker button').forEach(function (button) {
-      button.addEventListener('click', function () {
-        var stamp = button.getAttribute('data-stamp');
-        state.activeStamp = state.activeStamp === stamp ? null : stamp;
-        state.selectedTaskId = null;
-        all('.stamp-picker button').forEach(function (item) { item.classList.toggle('is-active', item === button && Boolean(state.activeStamp)); });
-        renderCalendar();
+    listWrap.innerHTML = '';
+    filtered.forEach((note) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'note-card-item' + (note.id === state.activeNoteId ? ' is-active' : '');
+      btn.innerHTML = `<strong>${escapeHTML(note.title || 'Untitled')}</strong><small>${escapeHTML(note.tldr || 'No TL;DR yet')}</small>`;
+      btn.addEventListener('click', () => {
+        state.activeNoteId = note.id;
+        renderNotes();
       });
-    });
-    byId('calendar-grid').addEventListener('click', function (event) {
-      var sticky = event.target.closest('[data-sticky-id]');
-      var check = event.target.closest('[data-sticky-check]');
-      var day = event.target.closest('[data-calendar-date]');
-      if (check) { event.stopPropagation(); toggleTask(check.getAttribute('data-sticky-check'), event); return; }
-      if (sticky) { event.stopPropagation(); selectSticky(sticky.getAttribute('data-sticky-id')); return; }
-      if (day) {
-        var date = day.getAttribute('data-calendar-date');
-        if (state.activeStamp) toggleStamp(date, state.activeStamp);
-        else if (state.selectedTaskId) moveSticky(state.selectedTaskId, date);
-      }
-    });
-    byId('calendar-grid').addEventListener('keydown', function (event) {
-      var day = event.target.closest('[data-calendar-date]');
-      if (day && (event.key === 'Enter' || event.key === ' ')) {
-        event.preventDefault();
-        day.click();
-      }
-    });
-    document.addEventListener('dragstart', function (event) {
-      var sticky = event.target.closest('[data-sticky-id]');
-      if (!sticky) return;
-      state.selectedTaskId = sticky.getAttribute('data-sticky-id');
-      if (event.dataTransfer) {
-        event.dataTransfer.setData('text/plain', state.selectedTaskId);
-        event.dataTransfer.effectAllowed = 'move';
-      }
-    });
-    byId('calendar-grid').addEventListener('dragover', function (event) {
-      if (event.target.closest('[data-calendar-date]')) event.preventDefault();
-    });
-    byId('calendar-grid').addEventListener('drop', function (event) {
-      var day = event.target.closest('[data-calendar-date]');
-      if (!day) return;
-      event.preventDefault();
-      var id = event.dataTransfer ? event.dataTransfer.getData('text/plain') : state.selectedTaskId;
-      moveSticky(id || state.selectedTaskId, day.getAttribute('data-calendar-date'));
-    });
-    byId('loose-note-list').addEventListener('click', function (event) {
-      var check = event.target.closest('[data-sticky-check]');
-      var sticky = event.target.closest('[data-sticky-id]');
-      if (check) { event.stopPropagation(); toggleTask(check.getAttribute('data-sticky-check'), event); }
-      else if (sticky) selectSticky(sticky.getAttribute('data-sticky-id'));
-    });
-    byId('loose-note-list').addEventListener('dragover', function (event) { event.preventDefault(); });
-    byId('loose-note-list').addEventListener('drop', function (event) {
-      event.preventDefault();
-      var id = event.dataTransfer ? event.dataTransfer.getData('text/plain') : state.selectedTaskId;
-      moveSticky(id || state.selectedTaskId, '');
-    });
-    byId('journal-date').addEventListener('change', function (event) {
-      if (byId('journal-entry').value) saveJournal(false);
-      state.journalDate = validKey(event.target.value) ? event.target.value : todayKey();
-      renderJournal();
-    });
-    byId('journal-prompts').addEventListener('click', function (event) {
-      var prompt = event.target.closest('[data-journal-prompt]');
-      if (!prompt) return;
-      var input = byId('journal-entry');
-      input.value += (input.value ? '\n\n' : '') + prompt.getAttribute('data-journal-prompt') + '\n';
-      input.focus();
-    });
-    byId('journal-save').addEventListener('click', function () { saveJournal(true); });
-    byId('journal-entry').addEventListener('input', function () { byId('journal-save-status').textContent = 'Unsaved changes'; });
-    byId('new-note-button').addEventListener('click', newNote);
-    byId('notes-list').addEventListener('click', function (event) {
-      var card = event.target.closest('[data-note-id]');
-      if (!card) return;
-      state.activeNoteId = card.getAttribute('data-note-id');
-      renderNotes();
-    });
-    byId('note-tag-filter').addEventListener('input', renderNotesList);
-    ['note-title', 'note-tldr', 'note-content'].forEach(function (id) { byId(id).addEventListener('input', updateActiveNote); });
-    byId('delete-note-button').addEventListener('click', deleteNote);
-    byId('highlight-to-task').addEventListener('click', highlightToTask);
-    document.addEventListener('keydown', function (event) {
-      handleKonami(event.key);
-      var target = event.target;
-      var typing = target && (target.matches('input, textarea, select') || target.isContentEditable);
-      if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
-      var key = event.key.toLowerCase();
-      if (key === 'n') { event.preventDefault(); showView('today'); byId('task-input').focus(); }
-      else if (key === 'c') { event.preventDefault(); calmFocusToggle(); }
-      else if (key === '1') setEnergy('low', true);
-      else if (key === '2') setEnergy('steady', true);
-      else if (key === '3') setEnergy('deep', true);
-      else if (key === '4') { state.filter = 'all'; renderTasks(); }
-      else if (key === 'p') { event.preventDefault(); showView('calendar'); }
-      else if (key === 'd') { event.preventDefault(); toggleTheme(); }
-      else if (key === 'q') { event.preventDefault(); showBoost(); }
-      else if (key === 'm') { event.preventDefault(); toggleRadioDock(); }
-      else if (key === 'escape') { byId('boost-slip').hidden = true; toggleRadioDock(false); }
+      listWrap.appendChild(btn);
     });
   }
 
-  function init() {
-    document.body.classList.toggle('cosmic-mode', state.unlocks.cosmic);
-    document.body.classList.toggle('pixel-theme', state.unlocks.konami);
-    byId('chiptune-option').hidden = !state.unlocks.konami;
-    byId('energy-select').value = state.energy;
-    byId('radio-volume').value = String(Math.round(audioVolume * 100));
-    renderProfile();
-    renderTheme();
-    renderTasks();
-    renderCalendar();
-    renderJournal();
-    renderNotes();
+  function renderNotePreview(md) {
+    const preview = document.getElementById('note-preview');
+    if (!preview) return;
+    const html = escapeHTML(md)
+      .replace(/^### (.+)$/gm, '<h4>$1</h4>')
+      .replace(/^## (.+)$/gm, '<h3>$1</h3>')
+      .replace(/^# (.+)$/gm, '<h2>$1</h2>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/(#[a-zA-Z0-9_-]+)/g, '<span class="energy-pill-tag is-steady">$1</span>')
+      .replace(/\n/g, '<br>');
+    preview.innerHTML = html || '<span class="rail-note">Nothing written yet…</span>';
+  }
+
+  /* ========================================================================
+     7. Offline Lo-Fi Radio & Web Audio Soundscapes
+     ======================================================================== */
+  function unlockChiptuneOption() {
+    const opt = document.getElementById('chiptune-option');
+    if (opt) opt.hidden = false;
+  }
+
+  function initRadio() {
+    if (state.chiptuneUnlocked) unlockChiptuneOption();
+
+    const toggleBtn = document.getElementById('radio-toggle');
+    const closeBtn = document.getElementById('radio-close');
+    const dock = document.getElementById('radio-dock');
+    const playBtn = document.getElementById('radio-play');
+    const selectEl = document.getElementById('sound-select');
+    const volEl = document.getElementById('radio-volume');
+    const statusEl = document.getElementById('radio-status');
+
+    const setDockOpen = (open) => {
+      if (!dock || !toggleBtn) return;
+      dock.setAttribute('aria-hidden', String(!open));
+      toggleBtn.setAttribute('aria-expanded', String(open));
+    };
+
+    toggleBtn?.addEventListener('click', () => {
+      const isClosed = dock?.getAttribute('aria-hidden') !== 'false';
+      setDockOpen(isClosed);
+    });
+
+    closeBtn?.addEventListener('click', () => setDockOpen(false));
+
+    const stopSound = () => {
+      clearInterval(chiptuneTimer);
+      chiptuneTimer = null;
+      activeNodes.forEach((n) => {
+        try { n.stop?.(); n.disconnect?.(); } catch {}
+      });
+      activeNodes = [];
+      isPlayingAudio = false;
+      if (playBtn) playBtn.textContent = 'Play';
+      if (statusEl) statusEl.textContent = 'Paused. Ready whenever you want gentle background sound.';
+    };
+
+    const startSound = () => {
+      stopSound();
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const gain = audioCtx.createGain();
+      gain.gain.value = (Number(volEl?.value || 35) / 100) * 0.25;
+      gain.connect(audioCtx.destination);
+      activeNodes.push(gain);
+
+      const mode = selectEl?.value || 'brown';
+      if (mode === 'brown' || mode === 'rain') {
+        const bufferSize = audioCtx.sampleRate * 2;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          if (mode === 'brown') {
+            data[i] = (lastOut + 0.02 * white) / 1.02;
+            lastOut = data[i];
+            data[i] *= 3.2;
+          } else {
+            data[i] = white * 0.45;
+          }
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        noise.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = mode === 'brown' ? 320 : 1200;
+
+        noise.connect(filter);
+        filter.connect(gain);
+        noise.start();
+        activeNodes.push(noise, filter);
+      } else if (mode === 'chiptune') {
+        const notes = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63];
+        let step = 0;
+        const osc = audioCtx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.value = notes[0];
+        osc.connect(gain);
+        osc.start();
+        activeNodes.push(osc);
+        chiptuneTimer = setInterval(() => {
+          step = (step + 1) % notes.length;
+          osc.frequency.setValueAtTime(notes[step], audioCtx.currentTime);
+        }, 420);
+      } else {
+        // Warm ambient chord pads
+        [220, 277.18, 329.63].forEach((freq) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          osc.connect(gain);
+          osc.start();
+          activeNodes.push(osc);
+        });
+      }
+
+      isPlayingAudio = true;
+      if (playBtn) playBtn.textContent = 'Pause';
+      if (statusEl) statusEl.textContent = `Playing offline ${mode} soundscape…`;
+    };
+
+    playBtn?.addEventListener('click', () => {
+      if (isPlayingAudio) stopSound();
+      else startSound();
+    });
+
+    selectEl?.addEventListener('change', () => {
+      if (isPlayingAudio) startSound();
+    });
+
+    volEl?.addEventListener('input', () => {
+      if (activeNodes[0] && activeNodes[0].gain) {
+        activeNodes[0].gain.value = (Number(volEl.value) / 100) * 0.25;
+      }
+    });
+
+    const savePlaylistBtn = document.getElementById('save-playlist');
+    const urlInput = document.getElementById('playlist-url');
+    const renderPlaylists = () => {
+      const wrap = document.getElementById('playlist-list');
+      if (!wrap) return;
+      wrap.innerHTML = state.playlists
+        .map((url, idx) => `<div style="display:flex;justify-content:space-between;align-items:center;"><a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">Saved playlist #${idx + 1}</a><button type="button" class="icon-button" data-del-pl="${idx}">×</button></div>`)
+        .join('');
+      wrap.querySelectorAll('[data-del-pl]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.playlists.splice(Number(btn.dataset.delPl), 1);
+          saveState();
+          renderPlaylists();
+        });
+      });
+    };
     renderPlaylists();
-    bindEvents();
+
+    savePlaylistBtn?.addEventListener('click', () => {
+      const val = urlInput?.value.trim();
+      if (!val) return;
+      state.playlists.push(val);
+      urlInput.value = '';
+      saveState();
+      renderPlaylists();
+    });
   }
 
-  init();
-}());
+  /* ========================================================================
+     8. Global Keyboard Shortcuts
+     ======================================================================== */
+  function initShortcuts() {
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const key = e.key.toLowerCase();
+      if (key === 'n') {
+        e.preventDefault();
+        switchView('today');
+        document.getElementById('task-input')?.focus();
+      } else if (key === 'c') {
+        document.getElementById('calm-focus-button')?.click();
+      } else if (key === '1') {
+        document.querySelector('.battery-option[data-energy="low"]')?.click();
+      } else if (key === '2') {
+        document.querySelector('.battery-option[data-energy="steady"]')?.click();
+      } else if (key === '3') {
+        document.querySelector('.battery-option[data-energy="deep"]')?.click();
+      } else if (key === '4') {
+        document.getElementById('show-all-tasks')?.click();
+      } else if (key === 'p') {
+        switchView('calendar');
+      } else if (key === 'd') {
+        document.getElementById('theme-toggle')?.click();
+      } else if (key === 'q') {
+        document.getElementById('boost-button')?.click();
+      } else if (key === 'm') {
+        document.getElementById('radio-toggle')?.click();
+      }
+    });
+  }
+
+  /* ========================================================================
+     Boot Application
+     ======================================================================== */
+  document.addEventListener('DOMContentLoaded', () => {
+    document.body.setAttribute('data-energy-aura', state.energy);
+    initThemeAndHeader();
+    initRail();
+    initToday();
+    initCalendar();
+    initJournal();
+    initNotes();
+    initRadio();
+    initShortcuts();
+
+    renderProfile();
+    renderRail();
+    renderTasks();
+  });
+})();
