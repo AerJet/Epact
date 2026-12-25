@@ -5,92 +5,191 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="welcome.css">
     <title>Blog — Epact</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('epact_v2_theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        }());
+    </script>
     <style>
+        :root {
+            --blog-bg: #ffffff;
+            --blog-subtle: #f7f7f7;
+            --blog-fg: #111111;
+            --blog-muted: #666666;
+            --blog-faint: #999999;
+            --blog-border: #e5e5e5;
+            --blog-green: #16a34a;
+            --blog-green-soft: rgba(22, 163, 74, 0.12);
+        }
+
+        [data-theme="dark"] {
+            --blog-bg: #121212;
+            --blog-subtle: #1a1a1a;
+            --blog-fg: #f5f5f5;
+            --blog-muted: #a3a3a3;
+            --blog-faint: #737373;
+            --blog-border: #262626;
+            --blog-green: #22c55e;
+            --blog-green-soft: rgba(34, 197, 94, 0.16);
+        }
+
+        body {
+            background-color: var(--blog-bg);
+            color: var(--blog-fg);
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Crisp Minimal Header Override */
+        header {
+            background: var(--blog-bg);
+            border-bottom: 1px solid var(--blog-border);
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--blog-fg);
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            display: inline-grid;
+            place-items: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--blog-green);
+            color: #ffffff;
+            font-size: 0.85rem;
+        }
+
+        .nav-btn {
+            background: var(--blog-fg) !important;
+            color: var(--blog-bg) !important;
+            border: 1px solid var(--blog-fg) !important;
+            border-radius: 6px !important;
+            font-weight: 600;
+            padding: 0.45rem 0.9rem;
+            cursor: pointer;
+        }
+
+        /* Spacious Cardless Editorial Layout */
         .blog-page {
-            max-width: 780px;
+            max-width: 760px;
             margin: 0 auto;
-            padding: 4.5rem 1.5rem 6rem;
+            padding: clamp(3.5rem, 6vw, 5.5rem) 1.5rem 7rem;
         }
 
         .blog-hero {
             padding-bottom: 2.5rem;
-            margin-bottom: 3rem;
-            border-bottom: 1px solid #E6E6E4;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 1.5rem;
-            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--blog-border);
+        }
+
+        .blog-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--blog-muted);
+            margin-bottom: 0.85rem;
+        }
+
+        .green-emoji {
+            display: inline-grid;
+            place-items: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+            background: var(--blog-green-soft);
+            font-size: 0.85rem;
         }
 
         .blog-hero h1 {
-            font-size: clamp(2.2rem, 5vw, 3rem);
-            font-weight: 750;
-            letter-spacing: -0.03em;
+            font-size: clamp(2.25rem, 5vw, 3.1rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
             line-height: 1.12;
-            margin-bottom: 0.75rem;
+            margin: 0 0 0.9rem;
+            color: var(--blog-fg);
         }
 
         .blog-hero p {
-            font-size: 1.1rem;
-            color: #5A5A5A;
-            max-width: 520px;
-            line-height: 1.6;
+            font-size: 1.08rem;
+            color: var(--blog-muted);
+            max-width: 540px;
+            line-height: 1.65;
+            margin: 0;
         }
 
-        /* Category Filter Pills */
+        /* Straightforward Monochrome Filter Pills */
         .blog-filters {
             display: flex;
-            gap: 0.45rem;
+            gap: 0.5rem;
             flex-wrap: wrap;
             margin-bottom: 2.5rem;
         }
 
         .blog-pill {
-            background: #FFFFFF;
-            border: 1px solid #E6E6E4;
-            padding: 0.4rem 0.85rem;
-            border-radius: 7px;
-            font-size: 0.85rem;
+            appearance: none;
+            background: var(--blog-bg);
+            border: 1px solid var(--blog-border);
+            padding: 0.42rem 0.85rem;
+            border-radius: 6px;
+            font: inherit;
+            font-size: 0.84rem;
             font-weight: 500;
-            color: #5A5A5A;
+            color: var(--blog-muted);
             cursor: pointer;
-            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
         }
 
         .blog-pill:hover {
-            border-color: #191919;
-            color: #191919;
+            border-color: var(--blog-fg);
+            color: var(--blog-fg);
         }
 
         .blog-pill.active {
-            background: #191919;
-            color: #FFFFFF;
-            border-color: #191919;
+            background: var(--blog-fg);
+            color: var(--blog-bg);
+            border-color: var(--blog-fg);
+            font-weight: 600;
         }
 
-        /* Post Feed */
+        /* Cardless Unboxed Post Feed (Hairline Dividers Only) */
         .post-list {
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
         }
 
-        .post-card {
-            background: #FFFFFF;
-            border: 1px solid #E6E6E4;
-            border-radius: 12px;
-            padding: 2rem;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        .post-item {
+            padding: 2.25rem 0;
+            border-bottom: 1px solid var(--blog-border);
             cursor: pointer;
+            transition: opacity 0.15s ease;
         }
 
-        .post-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.04);
+        .post-item:first-child {
+            padding-top: 0.5rem;
         }
 
-        .post-card.hidden {
+        .post-item.hidden {
             display: none;
         }
 
@@ -99,63 +198,96 @@
             align-items: center;
             gap: 0.75rem;
             font-size: 0.82rem;
-            color: #888884;
-            margin-bottom: 0.75rem;
+            color: var(--blog-faint);
+            margin-bottom: 0.65rem;
         }
 
         .post-tag {
-            background: #F5F5F4;
-            color: #191919;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
             font-weight: 600;
-            padding: 0.18rem 0.55rem;
-            border-radius: 5px;
+            color: var(--blog-fg);
         }
 
-        .post-card h2 {
-            font-size: 1.38rem;
+        .post-tag-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--blog-green);
+        }
+
+        .post-item h2 {
+            font-size: 1.45rem;
             font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.65rem;
-            line-height: 1.3;
+            letter-spacing: -0.025em;
+            margin: 0 0 0.65rem;
+            line-height: 1.28;
+            color: var(--blog-fg);
+            transition: color 0.15s ease;
+        }
+
+        .post-item:hover h2 {
+            color: var(--blog-green);
         }
 
         .post-excerpt {
-            font-size: 0.98rem;
-            color: #5A5A5A;
-            line-height: 1.65;
-            margin-bottom: 1.25rem;
+            font-size: 1rem;
+            color: var(--blog-muted);
+            line-height: 1.7;
+            margin: 0 0 1.15rem;
+            max-width: 660px;
         }
 
         .read-more {
-            font-size: 0.9rem;
+            appearance: none;
+            background: transparent;
+            border: 1px solid var(--blog-border);
+            color: var(--blog-fg);
+            font: inherit;
+            font-size: 0.82rem;
             font-weight: 600;
-            color: #191919;
+            padding: 0.38rem 0.75rem;
+            border-radius: 6px;
             display: inline-flex;
             align-items: center;
-            gap: 0.3rem;
+            gap: 0.35rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
         }
 
-        /* Expandable Article Reader */
+        .post-item:hover .read-more {
+            border-color: var(--blog-fg);
+            background: var(--blog-subtle);
+        }
+
+        /* Expandable Inline Article Reader */
         .post-full {
             display: none;
-            margin-top: 1.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid #E6E6E4;
-            color: #2E2E2E;
-            font-size: 1rem;
-            line-height: 1.75;
+            margin-top: 1.75rem;
+            padding-left: 1.25rem;
+            border-left: 3px solid var(--blog-green);
+            color: var(--blog-fg);
+            font-size: 1.02rem;
+            line-height: 1.8;
         }
 
-        .post-card.expanded .post-full {
+        .post-item.expanded .post-full {
             display: block;
+            animation: fadeIn 0.2s ease;
         }
 
         .post-full p {
-            margin-bottom: 1rem;
+            margin: 0 0 1.15rem;
         }
 
         .post-full p:last-child {
             margin-bottom: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
@@ -163,14 +295,17 @@
     <!-- Sticky Top Navigation -->
     <header>
         <div class="header-inner">
-            <a href="index.html" class="logo">🌿 Epact</a>
+            <a href="index.html" class="logo">
+                <span class="logo-badge" aria-hidden="true">🌿</span>
+                <span>Epact</span>
+            </a>
             <nav>
-                <a href="about.html" class="nav-link"><span aria-hidden="true">💡</span> About</a>
-                <a href="features.html" class="nav-link"><span aria-hidden="true">✨</span> Features</a>
-                <a href="pricing.html" class="nav-link"><span aria-hidden="true">🏷️</span> Pricing</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="features.html" class="nav-link">Features</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
                 <div class="divider"></div>
-                <button class="nav-link">Log in</button>
-                <button class="nav-btn">Get Epact free</button>
+                <a href="app.html" class="nav-link">Open workspace</a>
+                <a href="app.html" class="nav-btn" style="text-decoration: none;">Get Epact free</a>
             </nav>
         </div>
     </header>
@@ -178,29 +313,30 @@
     <main class="blog-page">
         <!-- Hero -->
         <section class="blog-hero reveal">
-            <div>
-                <span class="eyebrow">✍️ Journal & Notes</span>
-                <h1>Thoughts on calm work</h1>
-                <p>
-                    Essays on energy-aware productivity, indie software craft, and building Epact by Aerjet.
-                </p>
-            </div>
+            <span class="blog-eyebrow">
+                <span class="green-emoji" aria-hidden="true">✍️</span>
+                Journal &amp; Notes
+            </span>
+            <h1>Thoughts on calm work</h1>
+            <p>
+                Essays on energy-aware productivity, indie software craft, and building Epact by Aerjet.
+            </p>
         </section>
 
         <!-- Category Filters -->
         <div class="blog-filters reveal" role="tablist">
-            <button class="blog-pill active" data-cat="all">All posts</button>
-            <button class="blog-pill" data-cat="philosophy">🌿 Philosophy</button>
-            <button class="blog-pill" data-cat="building">🛠️ Building Epact</button>
-            <button class="blog-pill" data-cat="guides">⚡ Guides</button>
+            <button class="blog-pill active" type="button" data-cat="all">All posts</button>
+            <button class="blog-pill" type="button" data-cat="philosophy">🌿 Philosophy</button>
+            <button class="blog-pill" type="button" data-cat="building">🛠️ Building Epact</button>
+            <button class="blog-pill" type="button" data-cat="guides">⚡ Guides</button>
         </div>
 
-        <!-- Blog Posts Feed -->
+        <!-- Cardless Blog Posts Feed -->
         <section class="post-list reveal">
             <!-- Post 1 -->
-            <article class="post-card" data-cat="philosophy">
+            <article class="post-item" data-cat="philosophy">
                 <div class="post-meta">
-                    <span class="post-tag">🌿 Philosophy</span>
+                    <span class="post-tag"><span class="post-tag-dot"></span> Philosophy</span>
                     <span>14 December 2026</span>
                     <span>· 3 min read</span>
                 </div>
@@ -208,7 +344,7 @@
                 <p class="post-excerpt">
                     When a task turns bright red at midnight, it stops being a helpful reminder and becomes a source of friction. Here is why removing overdue shame helps you finish more.
                 </p>
-                <span class="read-more">Read note ↓</span>
+                <button class="read-more" type="button">Read note ↓</button>
                 <div class="post-full">
                     <p>
                         Traditional to-do apps rely on urgency to motivate you. If you set a task for Tuesday and life gets busy, Wednesday morning greets you with a wall of crimson text. Instead of inspiring action, that visual guilt makes most people avoid opening the app altogether.
@@ -220,9 +356,9 @@
             </article>
 
             <!-- Post 2 -->
-            <article class="post-card" data-cat="guides">
+            <article class="post-item" data-cat="guides">
                 <div class="post-meta">
-                    <span class="post-tag">⚡ Guides</span>
+                    <span class="post-tag"><span class="post-tag-dot"></span> Guides</span>
                     <span>10 December 2026</span>
                     <span>· 4 min read</span>
                 </div>
@@ -230,7 +366,7 @@
                 <p class="post-excerpt">
                     Instead of ranking tasks from P1 to P4, try sorting your list by Low Battery, Steady Flow, and Deep Focus.
                 </p>
-                <span class="read-more">Read note ↓</span>
+                <button class="read-more" type="button">Read note ↓</button>
                 <div class="post-full">
                     <p>
                         Priority labels tell you what is important, not what you are currently capable of doing. If you are exhausted at 3 PM, staring at a "High Priority" architectural task only leads to procrastination.
@@ -242,9 +378,9 @@
             </article>
 
             <!-- Post 3 -->
-            <article class="post-card" data-cat="building">
+            <article class="post-item" data-cat="building">
                 <div class="post-meta">
-                    <span class="post-tag">🛠️ Building Epact</span>
+                    <span class="post-tag"><span class="post-tag-dot"></span> Building Epact</span>
                     <span>4 December 2026</span>
                     <span>· 3 min read</span>
                 </div>
@@ -252,7 +388,7 @@
                 <p class="post-excerpt">
                     Notes from Aerjet on building a lightweight, local-first productivity tool without heavy frameworks or cluttered menus.
                 </p>
-                <span class="read-more">Read note ↓</span>
+                <button class="read-more" type="button">Read note ↓</button>
                 <div class="post-full">
                     <p>
                         When I started building Epact, my main rule was simple: the app has to feel calmer than a blank sheet of paper. That meant skipping noisy dashboards, complex nested folders, and slow loading spinners.
@@ -269,7 +405,10 @@
     <footer>
         <div class="footer-inner">
             <div class="footer-brand">
-                <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">🌿 Epact</a>
+                <a href="index.html" class="logo">
+                    <span class="logo-badge" aria-hidden="true">🌿</span>
+                    <span>Epact</span>
+                </a>
                 <p>Calm, energy-aware productivity for everyday life.</p>
                 <span class="copyright">© 2026 Epact · Created by Aerjet</span>
             </div>
@@ -307,23 +446,24 @@
                 pill.classList.add('active');
 
                 const cat = pill.getAttribute('data-cat');
-                document.querySelectorAll('.post-card').forEach((card) => {
-                    if (cat === 'all' || card.getAttribute('data-cat') === cat) {
-                        card.classList.remove('hidden');
+                document.querySelectorAll('.post-item').forEach((item) => {
+                    if (cat === 'all' || item.getAttribute('data-cat') === cat) {
+                        item.classList.remove('hidden');
                     } else {
-                        card.classList.add('hidden');
+                        item.classList.add('hidden');
                     }
                 });
             });
         });
 
-        // Click card to expand/collapse full post inline
-        document.querySelectorAll('.post-card').forEach((card) => {
-            card.addEventListener('click', () => {
-                const isExpanded = card.classList.toggle('expanded');
-                const label = card.querySelector('.read-more');
-                if (label) {
-                    label.textContent = isExpanded ? 'Close note ↑' : 'Read note ↓';
+        // Click post to expand/collapse full article inline
+        document.querySelectorAll('.post-item').forEach((item) => {
+            item.addEventListener('click', (e) => {
+                if (e.target.closest('.post-full')) return;
+                const isExpanded = item.classList.toggle('expanded');
+                const btn = item.querySelector('.read-more');
+                if (btn) {
+                    btn.textContent = isExpanded ? 'Close note ↑' : 'Read note ↓';
                 }
             });
         });
