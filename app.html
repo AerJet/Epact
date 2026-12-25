@@ -27,47 +27,69 @@
 
   <a class="skip-link" href="#workspace">Skip to workspace</a>
 
-  <!-- Top Glassmorphic App Bar -->
+  <!-- Top Notion-Style Minimal Glass App Bar -->
   <header class="app-header">
     <div class="app-header-inner">
-      <a id="brand-logo" class="app-brand" href="./index.html" aria-label="Epact home">
-        <span class="brand-leaf" aria-hidden="true">🌿</span> Epact <span class="version-pill">v2</span>
-      </a>
+      <div class="header-left">
+        <a id="brand-logo" class="app-brand" href="./index.html" aria-label="Epact home">
+          <span class="brand-leaf" aria-hidden="true">🌿</span>
+          <span class="brand-name">Epact</span>
+          <span class="version-pill">v2</span>
+        </a>
 
-      <nav class="app-tabs" aria-label="Workspace views">
-        <button class="app-tab is-active" type="button" data-view="today" aria-current="page">
-          <span class="tab-dot"></span>Today
-        </button>
-        <button class="app-tab" type="button" data-view="calendar">
-          <span class="tab-dot"></span>Paper Calendar
-        </button>
-        <button class="app-tab" type="button" data-view="journal">
-          <span class="tab-dot"></span>Journal
-        </button>
-        <button class="app-tab" type="button" data-view="notes">
-          <span class="tab-dot"></span>Notes
-        </button>
-      </nav>
+        <nav class="app-tabs" aria-label="Workspace views">
+          <button class="app-tab is-active" type="button" data-view="today" aria-current="page">
+            <span class="tab-dot"></span>Today
+          </button>
+          <button class="app-tab" type="button" data-view="calendar">
+            <span class="tab-dot"></span>Paper Calendar
+          </button>
+          <button class="app-tab" type="button" data-view="journal">
+            <span class="tab-dot"></span>Journal
+          </button>
+          <button class="app-tab" type="button" data-view="notes">
+            <span class="tab-dot"></span>Notes
+          </button>
+        </nav>
+      </div>
 
       <div class="app-header-actions">
+        <!-- New Feature: Gentle Session Timer -->
+        <div class="focus-timer-pill" role="group" aria-label="Gentle focus session">
+          <button id="focus-timer-toggle" class="header-action timer-trigger" type="button" title="Start a calm, unticked focus block">
+            <span aria-hidden="true">⏳</span>
+            <span id="focus-timer-label">25m Drift</span>
+          </button>
+          <button id="focus-timer-cycle" class="header-action timer-cycle" type="button" title="Switch duration (15m / 25m / 45m)" aria-label="Switch duration">↻</button>
+        </div>
+
+        <!-- New Feature: Quick Scratchpad Drawer Trigger -->
+        <button id="scratchpad-toggle" class="header-action" type="button" title="Quick fleeting thoughts pad">
+          <span aria-hidden="true">📝</span>
+          <span>Scratchpad</span>
+        </button>
+
         <button id="cmd-trigger" class="header-action cmd-btn" type="button" title="Quick actions (⌘K / Ctrl+K)">
           <span>⌘K</span>
         </button>
+
         <button id="theme-toggle" class="header-action" type="button" aria-label="Toggle dark mode" aria-pressed="false">
           <span id="theme-icon" aria-hidden="true">🌙</span>
           <span id="theme-label">Dark</span>
         </button>
-        <a class="header-action" href="./index.html">Home</a>
-        <button id="logout-button" class="header-action" type="button">Log out</button>
+
+        <div class="header-divider" aria-hidden="true"></div>
+        <a class="header-action subtle-link" href="./index.html">Home</a>
+        <button id="logout-button" class="header-action subtle-link" type="button">Log out</button>
       </div>
     </div>
   </header>
 
   <div class="workspace-shell">
-    <!-- Left Tactile Control Rail -->
+    <!-- Left Quiet Notion-Style Sidebar Rail -->
     <aside class="workspace-rail" aria-label="Workspace controls">
       <section class="rail-card battery-card">
-        <div class="rail-kicker">Battery Switcher</div>
+        <div class="rail-kicker">Energy State</div>
         <h2>How is your battery?</h2>
         <div class="battery-switcher" role="group" aria-label="Energy mode">
           <button type="button" class="battery-option" data-energy="low">
@@ -83,8 +105,9 @@
             <span><strong>Deep focus</strong><small>Meaningful deep work</small></span>
           </button>
         </div>
-        <button id="show-all-tasks" class="text-button" type="button">
-          Show all tasks <span id="all-tasks-badge" class="pill-count">0</span>
+        <button id="show-all-tasks" class="text-button rail-full-btn" type="button">
+          <span>Show all tasks</span>
+          <span id="all-tasks-badge" class="pill-count">0</span>
         </button>
       </section>
 
@@ -106,7 +129,8 @@
       </section>
 
       <!-- Quick Ritual Actions -->
-      <section class="rail-card rail-actions-card">
+      <section class="rail-card rail-actions-card" aria-label="Calm rituals">
+        <div class="rail-kicker">Rituals</div>
         <button id="calm-focus-button" class="rail-action" type="button" aria-pressed="false">
           <span>🎯 Calm Focus (Top 3)</span><span class="key-cap">C</span>
         </button>
@@ -126,16 +150,16 @@
           <span id="user-avatar">A</span>
           <span id="user-label">Aerjet</span>
         </button>
-        <a href="./manifesto.html">📜 Manifesto</a>
+        <a class="manifesto-link" href="./manifesto.html">📜 Manifesto</a>
       </div>
     </aside>
 
-    <!-- Main Workspace Viewport -->
+    <!-- Main Spacious Notion-Like Document Canvas -->
     <main id="workspace" class="app-main">
       <!-- VIEW 1: TODAY -->
       <section id="view-today" class="view is-active" data-view-panel="today" aria-labelledby="today-heading">
-        <div class="view-heading">
-          <div>
+        <header class="view-heading notion-page-header">
+          <div class="page-title-block">
             <p id="today-date" class="date-line"></p>
             <h1 id="today-heading">Welcome back 🌿</h1>
             <p id="night-owl-message" class="night-owl-message" hidden></p>
@@ -144,16 +168,21 @@
             <span id="progress-indicator">🌱 A gentle beginning</span>
             <small id="task-summary">Your list, at your pace</small>
           </div>
-        </div>
+        </header>
 
-        <section class="daily-spark" aria-label="Daily intention">
+        <!-- Notion-Style Callout Block for Daily Spark -->
+        <section class="daily-spark notion-callout" aria-label="Daily intention">
           <div class="spark-mark" aria-hidden="true">🌿</div>
           <div class="spark-copy">
-            <span class="eyebrow">Today's spark</span>
+            <div class="spark-header-row">
+              <span class="eyebrow">Today's spark</span>
+              <span id="daily-quote" class="daily-quote-pill">A small win is still a win.</span>
+            </div>
             <h2 id="spark-nudge">Make room for what matters.</h2>
-            <p id="daily-quote">A small win is still a win.</p>
-            <label class="intent-label" for="intent-input">Today I'm showing up for…</label>
-            <input id="intent-input" class="intent-input" maxlength="80" placeholder="A little progress, no pressure" />
+            <div class="intent-field">
+              <label class="intent-label" for="intent-input">Today I'm showing up for</label>
+              <input id="intent-input" class="intent-input" maxlength="80" placeholder="A little progress, no pressure…" />
+            </div>
           </div>
         </section>
 
@@ -173,35 +202,41 @@
 
           <form id="task-form" class="task-form">
             <label class="sr-only" for="task-input">New task</label>
-            <input id="task-input" type="text" required maxlength="240" autocomplete="off" placeholder="Add one realistic task… (N)" />
-            <label class="sr-only" for="energy-select">Energy required</label>
-            <select id="energy-select">
-              <option value="low">🪫 Low battery</option>
-              <option value="steady" selected>⚡ Steady flow</option>
-              <option value="deep">🚀 Deep focus</option>
-            </select>
-            <button class="primary-button" type="submit">Add task</button>
+            <input id="task-input" type="text" required maxlength="240" autocomplete="off" placeholder="Add one realistic task… (Press N)" />
+            <div class="task-form-controls">
+              <label class="sr-only" for="energy-select">Energy required</label>
+              <select id="energy-select">
+                <option value="low">🪫 Low battery</option>
+                <option value="steady" selected>⚡ Steady flow</option>
+                <option value="deep">🚀 Deep focus</option>
+              </select>
+              <button class="primary-button" type="submit">Add task</button>
+            </div>
           </form>
 
           <div id="task-list" class="task-list" aria-live="polite"></div>
 
           <div id="empty-tasks" class="empty-state">
-            <span aria-hidden="true">🕊</span>
+            <div class="empty-icon" aria-hidden="true">🕊</div>
             <h3>Your list is quiet.</h3>
             <p>Add one realistic task above, or enjoy the breathing room.</p>
           </div>
         </section>
 
-        <div class="shortcut-footer">
-          <span><strong>⌘K</strong> menu</span>
-          <span><strong>N</strong> new</span>
-          <span><strong>C</strong> Calm Focus</span>
-          <span><strong>1–4</strong> energy</span>
-          <span><strong>P</strong> Calendar</span>
-          <span><strong>W</strong> Wind-Down</span>
-          <span><strong>Q</strong> Boost</span>
-          <span><strong>M</strong> Radio</span>
-        </div>
+        <!-- Clean Collapsible Keyboard Shortcuts -->
+        <details class="shortcut-drawer">
+          <summary>Keyboard shortcuts</summary>
+          <div class="shortcut-footer">
+            <span><kbd>⌘K</kbd> Command menu</span>
+            <span><kbd>N</kbd> New task</span>
+            <span><kbd>C</kbd> Calm Focus</span>
+            <span><kbd>1–4</kbd> Energy mode</span>
+            <span><kbd>P</kbd> Paper Calendar</span>
+            <span><kbd>W</kbd> Wind-Down</span>
+            <span><kbd>Q</kbd> Gentle Boost</span>
+            <span><kbd>M</kbd> Lo-Fi Radio</span>
+          </div>
+        </details>
       </section>
 
       <!-- VIEW 2: PAPER CALENDAR -->
@@ -210,7 +245,7 @@
           <div>
             <p class="date-line">A softer way to see the days</p>
             <h1 id="calendar-heading">Paper Calendar</h1>
-            <p>Move sticky notes between days. There are no overdue warnings here.</p>
+            <p class="view-subtitle">Move sticky notes between days. There are no overdue warnings here.</p>
           </div>
           <div class="calendar-controls">
             <button id="calendar-prev" class="secondary-button" type="button" aria-label="Previous month">←</button>
@@ -220,12 +255,12 @@
         </div>
 
         <div class="paper-toolbar">
-          <div>
+          <div class="toolbar-status">
             <strong id="calendar-month-label"></strong>
             <span id="calendar-selection-label">Select a stamp or sticky note, then click a day.</span>
           </div>
           <div class="stamp-picker" role="group" aria-label="Rubber ink stamps">
-            <span>Ink Stamps:</span>
+            <span class="stamp-label">Ink Stamps</span>
             <button type="button" data-stamp="done">🌿 DONE</button>
             <button type="button" data-stamp="flow">✨ FLOW</button>
             <button type="button" data-stamp="rest">🕊 REST</button>
@@ -250,9 +285,9 @@
           <div>
             <p class="date-line">Paper &amp; ink daily reflection</p>
             <h1 id="journal-heading">Journal</h1>
-            <p>Prompts meet you where your energy is.</p>
+            <p class="view-subtitle">Prompts meet you where your energy is.</p>
           </div>
-          <label class="date-picker">Date <input id="journal-date" type="date" /></label>
+          <label class="date-picker"><span>Date</span> <input id="journal-date" type="date" /></label>
         </div>
 
         <div class="journal-paper">
@@ -289,7 +324,7 @@
           <div>
             <p class="date-line">Index-card markdown notes</p>
             <h1 id="notes-heading">Notes</h1>
-            <p>Keep thoughts tactile, tagged, and ready to become a task.</p>
+            <p class="view-subtitle">Keep thoughts tactile, tagged, and ready to become a task.</p>
           </div>
           <button id="new-note-button" class="primary-button" type="button">+ New index card</button>
         </div>
@@ -314,7 +349,8 @@
               <label for="note-content">Markdown</label>
               <button id="highlight-to-task" class="text-button" type="button">Highlight to Task ↗</button>
             </div>
-            <textarea id="note-content" placeholder="# A thought&#10;Write with **markdown**, add #tags, then highlight text to make a task."></textarea>
+            <textarea id="note-content" placeholder="# A thought
+Write with **markdown**, add #tags, then highlight text to make a task."></textarea>
             <div class="note-preview-heading">Live Preview</div>
             <div id="note-preview" class="note-preview"></div>
             <div class="note-editor-footer">
@@ -326,6 +362,23 @@
       </section>
     </main>
   </div>
+
+  <!-- New Feature: Slide-Over Fleeting Scratchpad Drawer -->
+  <aside id="scratchpad-drawer" class="scratchpad-drawer" aria-label="Quick scratchpad" aria-hidden="true">
+    <div class="scratchpad-head">
+      <div>
+        <span class="eyebrow">Parking lot</span>
+        <h2>📝 Fleeting Scratchpad</h2>
+      </div>
+      <button id="scratchpad-close" class="icon-button" type="button" aria-label="Close scratchpad">×</button>
+    </div>
+    <p class="scratchpad-sub">Drop stray thoughts here so your Today list stays calm. Auto-saved locally.</p>
+    <textarea id="scratchpad-textarea" placeholder="- Something to look up later…&#10;- A gentle reminder…"></textarea>
+    <div class="scratchpad-footer">
+      <span id="scratchpad-status">Saved</span>
+      <button id="scratchpad-clear" class="text-button" type="button">Clear pad</button>
+    </div>
+  </aside>
 
   <!-- Interactive Lo-Fi Radio Dock with Live Audio Canvas -->
   <aside id="radio-dock" class="radio-dock" aria-label="Lo-Fi Radio and ambient sound dock" aria-hidden="true">
@@ -409,7 +462,96 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
   <script src="./app.js"></script>
+  <!-- Lightweight Self-Contained Enhancer for Scratchpad & Gentle Focus Timer -->
+  <script>
+    (function () {
+      // 1. Fleeting Scratchpad Drawer
+      var padDrawer = document.getElementById('scratchpad-drawer');
+      var padToggle = document.getElementById('scratchpad-toggle');
+      var padClose = document.getElementById('scratchpad-close');
+      var padArea = document.getElementById('scratchpad-textarea');
+      var padClear = document.getElementById('scratchpad-clear');
+      var padStatus = document.getElementById('scratchpad-status');
+
+      if (padDrawer && padToggle && padArea) {
+        padArea.value = localStorage.getItem('epact_v2_scratchpad') || '';
+        var openPad = function (open) {
+          padDrawer.classList.toggle('is-open', open);
+          padDrawer.setAttribute('aria-hidden', String(!open));
+          if (open) setTimeout(function () { padArea.focus(); }, 180);
+        };
+        padToggle.addEventListener('click', function () {
+          openPad(!padDrawer.classList.contains('is-open'));
+        });
+        padClose.addEventListener('click', function () { openPad(false); });
+        padArea.addEventListener('input', function () {
+          localStorage.setItem('epact_v2_scratchpad', padArea.value);
+          padStatus.textContent = 'Saved just now';
+        });
+        padClear.addEventListener('click', function () {
+          padArea.value = '';
+          localStorage.removeItem('epact_v2_scratchpad');
+          padStatus.textContent = 'Cleared';
+        });
+      }
+
+      // 2. Gentle Unticked Focus Timer (15m / 25m / 45m)
+      var durations = [15, 25, 45];
+      var idx = 1;
+      var timerId = null;
+      var remaining = 0;
+      var timerBtn = document.getElementById('focus-timer-toggle');
+      var timerLabel = document.getElementById('focus-timer-label');
+      var cycleBtn = document.getElementById('focus-timer-cycle');
+
+      function updateLabel() {
+        if (!timerId) {
+          timerLabel.textContent = durations[idx] + 'm Drift';
+          timerBtn.classList.remove('is-running');
+        } else {
+          var mins = Math.ceil(remaining / 60);
+          timerLabel.textContent = '~' + mins + 'm left';
+          timerBtn.classList.add('is-running');
+        }
+      }
+
+      if (timerBtn && cycleBtn) {
+        cycleBtn.addEventListener('click', function () {
+          if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+          }
+          idx = (idx + 1) % durations.length;
+          updateLabel();
+        });
+
+        timerBtn.addEventListener('click', function () {
+          if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+            updateLabel();
+            return;
+          }
+          remaining = durations[idx] * 60;
+          updateLabel();
+          timerId = setInterval(function () {
+            remaining -= 1;
+            if (remaining <= 0) {
+              clearInterval(timerId);
+              timerId = null;
+              timerLabel.textContent = 'Session complete 🌿';
+              timerBtn.classList.remove('is-running');
+              setTimeout(updateLabel, 4000);
+            } else {
+              updateLabel();
+            }
+          }, 1000);
+        });
+      }
+    }());
+  </script>
 </body>
 </html>
 
