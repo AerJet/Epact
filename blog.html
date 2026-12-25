@@ -17,50 +17,55 @@
     </script>
     <style>
         /* ==========================================================================
-           EPACT BLOG — NETLIFY-INSPIRED ARCHITECTURAL EDITORIAL SYSTEM
+           EPACT BLOG — VIBRANT NETLIFY-INSPIRED ARCHITECTURAL SYSTEM
            ========================================================================== */
         :root {
             --bg: #ffffff;
-            --bg-grid: #fafafa;
+            --bg-grid: #f8fafc;
             --bg-card: #ffffff;
             --fg: #0b0d0e;
-            --fg-secondary: #4a5056;
-            --fg-muted: #767e87;
-            --border: #e2e6ea;
-            --border-strong: #111417;
+            --fg-secondary: #424952;
+            --fg-muted: #6b7280;
+            --border: #e2e8f0;
+            --border-strong: #0b0d0e;
 
-            /* Netlify-inspired vibrant emerald & teal accents */
-            --green: #059669;
-            --green-bright: #10b981;
-            --green-soft: #ecfdf5;
-            --teal-soft: #f0fdfa;
-            --gradient-card: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 50%, #f5f3ff 100%);
-            --gradient-card-2: linear-gradient(135deg, #f0fdf4 0%, #fefce8 55%, #ecfeff 100%);
-            --gradient-card-3: linear-gradient(135deg, #eef2ff 0%, #ecfdf5 60%, #f0fdfa 100%);
+            /* Vibrant Netlify-Inspired Spectrum */
+            --teal: #00c7b7;
+            --teal-deep: #00998c;
+            --violet: #7c3aed;
+            --amber: #f59e0b;
+            --blue: #0284c7;
+
+            --hero-aurora:
+                radial-gradient(circle at 18% 22%, rgba(0, 199, 183, 0.24), transparent 44%),
+                radial-gradient(circle at 82% 18%, rgba(124, 58, 237, 0.22), transparent 46%),
+                radial-gradient(circle at 68% 82%, rgba(245, 158, 11, 0.16), transparent 44%);
+
+            --grad-teal: linear-gradient(135deg, #00c7b7 0%, #0ea5e9 55%, #6366f1 100%);
+            --grad-amber: linear-gradient(135deg, #f59e0b 0%, #ec4899 55%, #8b5cf6 100%);
+            --grad-violet: linear-gradient(135deg, #7c3aed 0%, #2563eb 55%, #00c7b7 100%);
+            --grad-cta: linear-gradient(135deg, #00c7b7 0%, #2563eb 50%, #7c3aed 100%);
 
             --radius: 10px;
-            --radius-lg: 16px;
+            --radius-lg: 18px;
             --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
 
         [data-theme="dark"] {
-            --bg: #0b0d0e;
-            --bg-grid: #111417;
-            --bg-card: #14181c;
+            --bg: #090b0e;
+            --bg-grid: #10141a;
+            --bg-card: #131820;
             --fg: #f8fafc;
-            --fg-secondary: #94a3b8;
-            --fg-muted: #64748b;
-            --border: #222830;
+            --fg-secondary: #cbd5e1;
+            --fg-muted: #94a3b8;
+            --border: #1e2633;
             --border-strong: #f8fafc;
 
-            --green: #10b981;
-            --green-bright: #34d399;
-            --green-soft: rgba(16, 185, 129, 0.14);
-            --teal-soft: rgba(20, 184, 166, 0.14);
-            --gradient-card: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(14,165,233,0.12));
-            --gradient-card-2: linear-gradient(135deg, rgba(34,197,94,0.16), rgba(234,179,8,0.1));
-            --gradient-card-3: linear-gradient(135deg, rgba(99,102,241,0.16), rgba(16,185,129,0.14));
+            --hero-aurora:
+                radial-gradient(circle at 18% 22%, rgba(0, 199, 183, 0.26), transparent 46%),
+                radial-gradient(circle at 82% 18%, rgba(124, 58, 237, 0.28), transparent 48%),
+                radial-gradient(circle at 68% 82%, rgba(245, 158, 11, 0.16), transparent 46%);
         }
 
         *, *::before, *::after {
@@ -81,35 +86,40 @@
         }
 
         /* ==========================================================================
-           1. TOP ANNOUNCEMENT BAR (NETLIFY STYLE)
+           1. VIBRANT TOP ANNOUNCEMENT BAR
            ========================================================================== */
         .announcement-bar {
-            background: var(--fg);
-            color: var(--bg);
-            font-size: 0.82rem;
-            padding: 0.55rem 1.25rem;
+            background: linear-gradient(90deg, #0b0d0e 0%, #171c26 50%, #0b0d0e 100%);
+            color: #ffffff;
+            font-size: 0.84rem;
+            padding: 0.6rem 1.25rem;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 0.75rem;
             text-align: center;
+            border-bottom: 1px solid rgba(0, 199, 183, 0.35);
         }
 
         .announcement-pill {
-            background: var(--green-bright);
-            color: #052e16;
-            font-weight: 700;
-            font-size: 0.7rem;
+            background: var(--teal);
+            color: #042f2c;
+            font-weight: 800;
+            font-size: 0.68rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 0.12rem 0.48rem;
-            border-radius: 4px;
+            letter-spacing: 0.06em;
+            padding: 0.16rem 0.52rem;
+            border-radius: 5px;
         }
 
         .announcement-bar a {
-            color: inherit;
+            color: var(--teal);
             font-weight: 600;
-            text-underline-offset: 3px;
+            text-decoration: none;
+        }
+
+        .announcement-bar a:hover {
+            text-decoration: underline;
         }
 
         /* ==========================================================================
@@ -119,8 +129,8 @@
             position: sticky;
             top: 0;
             z-index: 50;
-            background: color-mix(in srgb, var(--bg) 90%, transparent);
-            backdrop-filter: blur(12px);
+            background: color-mix(in srgb, var(--bg) 86%, transparent);
+            backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
         }
 
@@ -138,22 +148,23 @@
             display: inline-flex;
             align-items: center;
             gap: 0.55rem;
-            font-weight: 700;
-            font-size: 1.05rem;
+            font-weight: 800;
+            font-size: 1.08rem;
             color: var(--fg);
             text-decoration: none;
             letter-spacing: -0.02em;
         }
 
         .logo-mark {
-            width: 28px;
-            height: 28px;
-            border-radius: 7px;
-            background: var(--green);
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--grad-teal);
             color: #ffffff;
             display: grid;
             place-items: center;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(0, 199, 183, 0.35);
         }
 
         nav {
@@ -171,7 +182,7 @@
             font-size: 0.9rem;
             font-weight: 500;
             padding: 0.45rem 0.8rem;
-            border-radius: 7px;
+            border-radius: 8px;
             text-decoration: none;
             cursor: pointer;
             transition: color 0.15s ease, background-color 0.15s ease;
@@ -188,35 +199,36 @@
             gap: 0.6rem;
         }
 
-        .btn-solid {
+        .btn-vibrant {
             appearance: none;
-            border: 1px solid var(--fg);
-            background: var(--fg);
-            color: var(--bg);
+            border: 0;
+            background: var(--grad-cta);
+            color: #ffffff;
             font: inherit;
             font-size: 0.88rem;
-            font-weight: 600;
-            padding: 0.52rem 1.05rem;
+            font-weight: 700;
+            padding: 0.56rem 1.15rem;
             border-radius: 8px;
             text-decoration: none;
             cursor: pointer;
-            transition: transform 0.15s ease, opacity 0.15s ease;
+            box-shadow: 0 6px 20px rgba(0, 199, 183, 0.28);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
 
-        .btn-solid:hover {
-            opacity: 0.88;
+        .btn-vibrant:hover {
             transform: translateY(-1px);
+            box-shadow: 0 10px 26px rgba(124, 58, 237, 0.35);
         }
 
         .btn-outline {
             appearance: none;
             border: 1px solid var(--border);
-            background: var(--bg);
+            background: var(--bg-card);
             color: var(--fg);
             font: inherit;
             font-size: 0.88rem;
             font-weight: 600;
-            padding: 0.52rem 1.05rem;
+            padding: 0.52rem 1rem;
             border-radius: 8px;
             text-decoration: none;
             cursor: pointer;
@@ -224,25 +236,22 @@
         }
 
         .btn-outline:hover {
-            border-color: var(--fg);
-            background: var(--bg-grid);
+            border-color: var(--teal);
         }
 
         /* ==========================================================================
-           3. NETLIFY-STYLE ARCHITECTURAL HERO & PROMPT SEARCH BAR
+           3. VIBRANT MESH HERO + ARCHITECTURAL GRID + FLOATING ART
            ========================================================================== */
         .hero-section {
             position: relative;
             border-bottom: 1px solid var(--border);
+            background-color: var(--bg);
             background-image:
+                var(--hero-aurora),
                 linear-gradient(to right, var(--border) 1px, transparent 1px),
                 linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-            background-size: 64px 64px;
-            background-position: center top;
-        }
-
-        .hero-mask {
-            background: radial-gradient(circle at 50% 35%, transparent 15%, var(--bg) 78%);
+            background-size: 100% 100%, 56px 56px, 56px 56px;
+            overflow: hidden;
         }
 
         .hero-inner {
@@ -250,7 +259,7 @@
             margin: 0 auto;
             padding: clamp(4rem, 7vw, 6.5rem) 1.5rem;
             display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
+            grid-template-columns: 1.18fr 0.82fr;
             gap: 3rem;
             align-items: center;
         }
@@ -260,23 +269,35 @@
             align-items: center;
             gap: 0.5rem;
             font-family: var(--font-mono);
-            font-size: 0.78rem;
-            font-weight: 600;
+            font-size: 0.76rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--green);
-            background: var(--green-soft);
-            padding: 0.3rem 0.7rem;
-            border-radius: 6px;
-            margin-bottom: 1.15rem;
+            letter-spacing: 0.06em;
+            color: var(--teal-deep);
+            background: rgba(0, 199, 183, 0.14);
+            border: 1px solid rgba(0, 199, 183, 0.35);
+            padding: 0.32rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+        }
+
+        [data-theme="dark"] .hero-kicker {
+            color: var(--teal);
         }
 
         .hero-inner h1 {
             margin: 0 0 1.15rem;
-            font-size: clamp(2.6rem, 5.2vw, 4rem);
+            font-size: clamp(2.6rem, 5.4vw, 4.1rem);
             font-weight: 800;
             letter-spacing: -0.04em;
-            line-height: 1.06;
+            line-height: 1.05;
+        }
+
+        .gradient-text {
+            background: var(--grad-cta);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
         .hero-sub {
@@ -284,20 +305,26 @@
             font-size: 1.15rem;
             color: var(--fg-secondary);
             max-width: 540px;
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
-        /* Netlify-inspired Interactive Prompt / Search Box */
+        /* Netlify-Style Prompt Search Box */
         .prompt-box {
             background: var(--bg-card);
-            border: 1.5px solid var(--border-strong);
-            border-radius: 12px;
-            padding: 0.55rem 0.65rem 0.55rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 0.5rem 0.55rem 0.5rem 1.05rem;
             display: flex;
             align-items: center;
             gap: 0.75rem;
             max-width: 560px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 16px 40px rgba(0, 199, 183, 0.14), 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .prompt-box:focus-within {
+            border-color: var(--teal);
+            box-shadow: 0 18px 44px rgba(124, 58, 237, 0.2);
         }
 
         .prompt-box input {
@@ -315,18 +342,18 @@
         }
 
         .prompt-badge {
-            background: var(--green);
+            background: var(--grad-teal);
             color: #ffffff;
             border: 0;
             font: inherit;
             font-size: 0.85rem;
-            font-weight: 600;
-            padding: 0.55rem 1rem;
-            border-radius: 8px;
+            font-weight: 700;
+            padding: 0.6rem 1.1rem;
+            border-radius: 9px;
             cursor: pointer;
         }
 
-        /* Isometric Geometric Wireframe Art (Right Side) */
+        /* Vibrant Isometric Illustration Card */
         .hero-art {
             display: flex;
             justify-content: center;
@@ -335,20 +362,28 @@
 
         .iso-canvas {
             width: 100%;
-            max-width: 380px;
+            max-width: 390px;
             aspect-ratio: 1 / 1;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            background: var(--bg-card);
+            border: 1px solid rgba(0, 199, 183, 0.35);
+            border-radius: 22px;
+            background:
+                radial-gradient(circle at 30% 25%, rgba(0, 199, 183, 0.25), transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(124, 58, 237, 0.24), transparent 55%),
+                var(--bg-card);
             padding: 1.5rem;
             display: grid;
             place-items: center;
-            position: relative;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 24px 60px rgba(124, 58, 237, 0.15);
+            animation: floatCard 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatCard {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-10px); }
         }
 
         /* ==========================================================================
-           4. METRICS & PRINCIPLES STRIP (NETLIFY NUMBERS BAR)
+           4. COLORFUL METRICS STRIP
            ========================================================================== */
         .metrics-strip {
             border-bottom: 1px solid var(--border);
@@ -358,20 +393,28 @@
         .metrics-inner {
             max-width: 1220px;
             margin: 0 auto;
-            padding: 2.25rem 1.5rem;
+            padding: 2.35rem 1.5rem;
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 2rem;
         }
 
         .metric-block {
-            border-left: 2px solid var(--green);
             padding-left: 1.15rem;
+            border-left: 3px solid var(--teal);
+        }
+
+        .metric-block:nth-child(2) {
+            border-left-color: var(--violet);
+        }
+
+        .metric-block:nth-child(3) {
+            border-left-color: var(--amber);
         }
 
         .metric-value {
             display: block;
-            font-size: 1.85rem;
+            font-size: 1.9rem;
             font-weight: 800;
             letter-spacing: -0.03em;
             line-height: 1.1;
@@ -383,7 +426,7 @@
         }
 
         /* ==========================================================================
-           5. CATEGORY FILTER BAR & EDITORIAL STORY CARDS
+           5. FILTER PILLS & VIBRANT STORY CARDS
            ========================================================================== */
         .container {
             max-width: 1220px;
@@ -397,12 +440,12 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 1.5rem;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2.75rem;
         }
 
         .section-head h2 {
             margin: 0;
-            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
             font-weight: 800;
             letter-spacing: -0.03em;
         }
@@ -410,7 +453,7 @@
         .filter-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
+            gap: 0.55rem;
         }
 
         .filter-pill {
@@ -421,28 +464,29 @@
             font: inherit;
             font-size: 0.85rem;
             font-weight: 600;
-            padding: 0.45rem 0.95rem;
-            border-radius: 8px;
+            padding: 0.48rem 1rem;
+            border-radius: 999px;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: all 0.18s ease;
         }
 
         .filter-pill:hover {
-            border-color: var(--fg);
+            border-color: var(--teal);
             color: var(--fg);
         }
 
         .filter-pill.active {
-            background: var(--fg);
-            color: var(--bg);
-            border-color: var(--fg);
+            background: var(--grad-cta);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 6px 16px rgba(0, 199, 183, 0.25);
         }
 
-        /* Netlify Case-Study Inspired Story Grid */
+        /* 3-Column Vibrant Story Grid */
         .stories-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.75rem;
+            gap: 1.85rem;
         }
 
         .story-card {
@@ -452,14 +496,14 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
             cursor: pointer;
         }
 
         .story-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--fg);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+            transform: translateY(-6px);
+            border-color: var(--teal);
+            box-shadow: 0 22px 48px rgba(0, 199, 183, 0.14);
         }
 
         .story-card.hidden {
@@ -467,42 +511,45 @@
         }
 
         .story-banner {
-            height: 148px;
-            padding: 1.25rem;
+            height: 164px;
+            padding: 1.35rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            border-bottom: 1px solid var(--border);
-            background: var(--gradient-card);
+            background: var(--grad-teal);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
         }
 
         .story-card:nth-child(2) .story-banner {
-            background: var(--gradient-card-2);
+            background: var(--grad-amber);
         }
 
         .story-card:nth-child(3) .story-banner {
-            background: var(--gradient-card-3);
+            background: var(--grad-violet);
         }
 
         .story-step {
             font-family: var(--font-mono);
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            color: var(--green);
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 0.2rem 0.55rem;
-            border-radius: 5px;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.26);
+            backdrop-filter: blur(6px);
+            padding: 0.24rem 0.6rem;
+            border-radius: 6px;
             align-self: flex-start;
         }
 
         .story-glyph {
-            font-size: 2rem;
+            font-size: 2.35rem;
             line-height: 1;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
         }
 
         .story-body {
-            padding: 1.65rem;
+            padding: 1.75rem;
             display: flex;
             flex-direction: column;
             flex: 1;
@@ -519,7 +566,7 @@
 
         .story-body h3 {
             margin: 0 0 0.75rem;
-            font-size: 1.32rem;
+            font-size: 1.35rem;
             font-weight: 700;
             letter-spacing: -0.02em;
             line-height: 1.28;
@@ -539,22 +586,23 @@
             gap: 0.4rem;
             font-size: 0.88rem;
             font-weight: 700;
-            color: var(--fg);
+            color: var(--teal-deep);
         }
 
-        .story-card:hover .story-cta {
-            color: var(--green);
+        [data-theme="dark"] .story-cta {
+            color: var(--teal);
         }
 
         /* ==========================================================================
-           6. EXPANDED ARTICLE READER DRAWER / INLINE PANEL
+           6. EXPANDED ARTICLE READER PANEL
            ========================================================================== */
         .reader-panel {
-            margin-top: 2.5rem;
-            border: 1.5px solid var(--fg);
+            margin-top: 2.75rem;
+            border: 2px solid var(--teal);
             border-radius: var(--radius-lg);
             background: var(--bg-card);
             padding: clamp(1.75rem, 4vw, 3rem);
+            box-shadow: 0 24px 60px rgba(0, 199, 183, 0.14);
             display: none;
         }
 
@@ -591,14 +639,17 @@
         }
 
         /* ==========================================================================
-           7. NETLIFY-STYLE PULL QUOTE CALLOUT
+           7. VIBRANT PULL QUOTE CALLOUT
            ========================================================================== */
         .quote-section {
             margin-top: 5rem;
-            padding: 3.5rem 2rem;
-            border: 1px solid var(--border);
+            padding: 3.75rem 2rem;
+            border: 1px solid rgba(0, 199, 183, 0.35);
             border-radius: var(--radius-lg);
-            background: var(--bg-grid);
+            background:
+                radial-gradient(circle at 15% 20%, rgba(0, 199, 183, 0.16), transparent 50%),
+                radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.16), transparent 50%),
+                var(--bg-grid);
             text-align: center;
         }
 
@@ -606,22 +657,22 @@
             max-width: 780px;
             margin: 0 auto 1.25rem;
             font-size: clamp(1.35rem, 2.8vw, 1.95rem);
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: -0.025em;
             line-height: 1.3;
         }
 
         .quote-section blockquote span {
-            background: var(--green-soft);
-            color: var(--green);
-            padding: 0.05rem 0.4rem;
+            background: var(--grad-teal);
+            color: #ffffff;
+            padding: 0.08rem 0.5rem;
             border-radius: 6px;
         }
 
         .quote-author {
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             color: var(--fg-secondary);
-            font-weight: 500;
+            font-weight: 600;
         }
 
         /* ==========================================================================
@@ -681,7 +732,7 @@
         }
 
         .footer-col a:hover {
-            color: var(--fg);
+            color: var(--teal);
         }
 
         @media (max-width: 960px) {
@@ -698,7 +749,7 @@
     </style>
 </head>
 <body>
-    <!-- Top Netlify-Style Announcement Strip -->
+    <!-- Vibrant Top Announcement Strip -->
     <div class="announcement-bar">
         <span class="announcement-pill">New</span>
         <span>Epact v2 is live: explore the cardless Notion &amp; Evernote-style workspace.</span>
@@ -717,52 +768,62 @@
                 <a href="about.html" class="nav-link">About</a>
                 <a href="features.html" class="nav-link">Features</a>
                 <a href="pricing.html" class="nav-link">Pricing</a>
-                <a href="blog.html" class="nav-link" style="color: var(--fg); font-weight: 600;">Blog</a>
+                <a href="blog.html" class="nav-link" style="color: var(--fg); font-weight: 700;">Blog</a>
             </nav>
 
             <div class="nav-actions">
                 <button id="theme-toggle" class="btn-outline" type="button">Dark</button>
-                <a href="app.html" class="btn-solid">Start building</a>
+                <a href="app.html" class="btn-vibrant">Start building</a>
             </div>
         </div>
     </header>
 
-    <!-- Netlify-Inspired Architectural Grid Hero -->
+    <!-- Vibrant Netlify-Inspired Grid Hero -->
     <section class="hero-section">
-        <div class="hero-mask">
-            <div class="hero-inner">
-                <div>
-                    <div class="hero-kicker">✍️ Journal &amp; Engineering Notes</div>
-                    <h1>Where calm ideas come to life</h1>
-                    <p class="hero-sub">
-                        Essays on energy-aware productivity, zero-shame task design, and building fast, local-first software at Aerjet.
-                    </p>
+        <div class="hero-inner">
+            <div>
+                <div class="hero-kicker">✍️ Journal &amp; Engineering Notes</div>
+                <h1>Where <span class="gradient-text">calm ideas</span> come to life</h1>
+                <p class="hero-sub">
+                    Essays on energy-aware productivity, zero-shame task design, and building fast, local-first software at Aerjet.
+                </p>
 
-                    <!-- Interactive Search / Prompt Filter -->
-                    <div class="prompt-box">
-                        <span aria-hidden="true">🌿</span>
-                        <input id="blog-search" type="search" placeholder="Search essays (e.g. overdue, battery, local-first)…" aria-label="Search blog posts" />
-                        <button id="clear-search" class="prompt-badge" type="button">Explore</button>
-                    </div>
+                <!-- Interactive Search / Prompt Filter -->
+                <div class="prompt-box">
+                    <span aria-hidden="true">✨</span>
+                    <input id="blog-search" type="search" placeholder="Search essays (e.g. overdue, battery, local-first)…" aria-label="Search blog posts" />
+                    <button id="clear-search" class="prompt-badge" type="button">Explore</button>
                 </div>
+            </div>
 
-                <!-- Clean Geometric Wireframe Illustration -->
-                <div class="hero-art" aria-hidden="true">
-                    <div class="iso-canvas">
-                        <svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://w3.org">
-                            <rect x="24" y="24" width="192" height="192" rx="16" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="4 4"/>
-                            <polygon points="120,44 192,86 120,128 48,86" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="2"/>
-                            <polygon points="120,86 192,128 120,170 48,128" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"/>
-                            <polygon points="120,128 192,170 120,212 48,170" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5"/>
-                            <circle cx="120" cy="86" r="6" fill="#10b981"/>
-                        </svg>
-                    </div>
+            <!-- Vibrant Floating Geometric Illustration -->
+            <div class="hero-art" aria-hidden="true">
+                <div class="iso-canvas">
+                    <svg width="250" height="250" viewBox="0 0 250 250" fill="none" xmlns="http://w3.org">
+                        <defs>
+                            <linearGradient id="isoTeal" x1="40" y1="40" x2="210" y2="140" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#00c7b7"/>
+                                <stop offset="100%" stop-color="#0ea5e9"/>
+                            </linearGradient>
+                            <linearGradient id="isoViolet" x1="50" y1="90" x2="200" y2="190" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#7c3aed"/>
+                                <stop offset="100%" stop-color="#ec4899"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="20" y="20" width="210" height="210" rx="20" stroke="#00c7b7" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5 5"/>
+                        <polygon points="125,42 202,86 125,130 48,86" fill="url(#isoTeal)" fill-opacity="0.28" stroke="url(#isoTeal)" stroke-width="2.5"/>
+                        <polygon points="125,86 202,130 125,174 48,130" fill="url(#isoViolet)" fill-opacity="0.2" stroke="url(#isoViolet)" stroke-width="2"/>
+                        <polygon points="125,130 202,174 125,218 48,174" stroke="#f59e0b" stroke-opacity="0.75" stroke-width="1.75"/>
+                        <circle cx="125" cy="86" r="7" fill="#00c7b7"/>
+                        <circle cx="202" cy="130" r="5" fill="#7c3aed"/>
+                        <circle cx="48" cy="130" r="5" fill="#f59e0b"/>
+                    </svg>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Metrics / Core Philosophy Strip -->
+    <!-- Colorful Metrics Strip -->
     <section class="metrics-strip" aria-label="Epact philosophy metrics">
         <div class="metrics-inner">
             <div class="metric-block">
@@ -784,7 +845,7 @@
     <main class="container">
         <div class="section-head">
             <div>
-                <h2>Go from cluttered lists to calm clarity</h2>
+                <h2>Go from cluttered lists to <span class="gradient-text">calm clarity</span></h2>
             </div>
 
             <div class="filter-row" role="tablist">
@@ -795,7 +856,7 @@
             </div>
         </div>
 
-        <!-- 3-Column Netlify Case-Study Style Cards -->
+        <!-- 3-Column Vibrant Story Grid -->
         <section class="stories-grid" id="stories-grid">
             <!-- Story 1 -->
             <article class="story-card" data-cat="philosophy" data-post="0">
@@ -867,7 +928,7 @@
             <div id="reader-content" class="reader-content"></div>
         </section>
 
-        <!-- Netlify-Style Pull Quote Callout -->
+        <!-- Vibrant Pull Quote Callout -->
         <section class="quote-section">
             <blockquote>
                 “Epact lets you match your work to your real energy <span>within seconds</span>, instead of fighting a wall of red overdue alerts.”
