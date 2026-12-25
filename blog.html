@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog — Epact | Calm Software & Energy-Aware Craft</title>
+    <title>Blog — Epact</title>
     <script>
         (function () {
             try {
@@ -16,132 +16,72 @@
         }());
     </script>
     <style>
-        /* ==========================================================================
-           EPACT BLOG — VIBRANT NETLIFY-INSPIRED ARCHITECTURAL SYSTEM
-           ========================================================================== */
         :root {
             --bg: #ffffff;
-            --bg-grid: #f8fafc;
+            --bg-subtle: #f8fafc;
             --bg-card: #ffffff;
             --fg: #0b0d0e;
-            --fg-secondary: #424952;
-            --fg-muted: #6b7280;
+            --fg-secondary: #475569;
+            --fg-muted: #64748b;
             --border: #e2e8f0;
-            --border-strong: #0b0d0e;
 
-            /* Vibrant Netlify-Inspired Spectrum */
             --teal: #00c7b7;
-            --teal-deep: #00998c;
             --violet: #7c3aed;
             --amber: #f59e0b;
-            --blue: #0284c7;
 
-            --hero-aurora:
-                radial-gradient(circle at 18% 22%, rgba(0, 199, 183, 0.24), transparent 44%),
-                radial-gradient(circle at 82% 18%, rgba(124, 58, 237, 0.22), transparent 46%),
-                radial-gradient(circle at 68% 82%, rgba(245, 158, 11, 0.16), transparent 44%);
+            --grad-1: linear-gradient(135deg, #00c7b7 0%, #0ea5e9 55%, #6366f1 100%);
+            --grad-2: linear-gradient(135deg, #f59e0b 0%, #ec4899 55%, #8b5cf6 100%);
+            --grad-3: linear-gradient(135deg, #7c3aed 0%, #2563eb 55%, #00c7b7 100%);
 
-            --grad-teal: linear-gradient(135deg, #00c7b7 0%, #0ea5e9 55%, #6366f1 100%);
-            --grad-amber: linear-gradient(135deg, #f59e0b 0%, #ec4899 55%, #8b5cf6 100%);
-            --grad-violet: linear-gradient(135deg, #7c3aed 0%, #2563eb 55%, #00c7b7 100%);
-            --grad-cta: linear-gradient(135deg, #00c7b7 0%, #2563eb 50%, #7c3aed 100%);
-
-            --radius: 10px;
-            --radius-lg: 18px;
+            --radius: 14px;
             --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
         }
 
         [data-theme="dark"] {
-            --bg: #090b0e;
-            --bg-grid: #10141a;
-            --bg-card: #131820;
+            --bg: #0b0d0e;
+            --bg-subtle: #11141a;
+            --bg-card: #141820;
             --fg: #f8fafc;
             --fg-secondary: #cbd5e1;
             --fg-muted: #94a3b8;
             --border: #1e2633;
-            --border-strong: #f8fafc;
-
-            --hero-aurora:
-                radial-gradient(circle at 18% 22%, rgba(0, 199, 183, 0.26), transparent 46%),
-                radial-gradient(circle at 82% 18%, rgba(124, 58, 237, 0.28), transparent 48%),
-                radial-gradient(circle at 68% 82%, rgba(245, 158, 11, 0.16), transparent 46%);
         }
 
         *, *::before, *::after {
             box-sizing: border-box;
         }
 
-        html {
-            font-size: 16px;
-            -webkit-font-smoothing: antialiased;
-        }
-
         body {
             margin: 0;
+            min-height: 100vh;
             background: var(--bg);
             color: var(--fg);
             font-family: var(--font-sans);
-            line-height: 1.6;
-        }
-
-        /* ==========================================================================
-           1. VIBRANT TOP ANNOUNCEMENT BAR
-           ========================================================================== */
-        .announcement-bar {
-            background: linear-gradient(90deg, #0b0d0e 0%, #171c26 50%, #0b0d0e 100%);
-            color: #ffffff;
-            font-size: 0.84rem;
-            padding: 0.6rem 1.25rem;
+            line-height: 1.65;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            text-align: center;
-            border-bottom: 1px solid rgba(0, 199, 183, 0.35);
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .announcement-pill {
-            background: var(--teal);
-            color: #042f2c;
-            font-weight: 800;
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: 0.16rem 0.52rem;
-            border-radius: 5px;
-        }
-
-        .announcement-bar a {
-            color: var(--teal);
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .announcement-bar a:hover {
-            text-decoration: underline;
-        }
-
-        /* ==========================================================================
-           2. STICKY NAVIGATION HEADER
-           ========================================================================== */
+        /* Minimal Sticky Header */
         header {
             position: sticky;
             top: 0;
-            z-index: 50;
-            background: color-mix(in srgb, var(--bg) 86%, transparent);
-            backdrop-filter: blur(14px);
+            z-index: 40;
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
         }
 
         .header-inner {
-            max-width: 1220px;
+            max-width: 920px;
             margin: 0 auto;
             padding: 0.85rem 1.5rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1.25rem;
+            gap: 1rem;
         }
 
         .logo {
@@ -149,28 +89,26 @@
             align-items: center;
             gap: 0.55rem;
             font-weight: 800;
-            font-size: 1.08rem;
+            font-size: 1.02rem;
             color: var(--fg);
             text-decoration: none;
-            letter-spacing: -0.02em;
         }
 
         .logo-mark {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            background: var(--grad-teal);
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: var(--grad-1);
             color: #ffffff;
             display: grid;
             place-items: center;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 12px rgba(0, 199, 183, 0.35);
+            font-size: 0.85rem;
         }
 
         nav {
             display: flex;
             align-items: center;
-            gap: 0.35rem;
+            gap: 0.5rem;
         }
 
         .nav-link {
@@ -179,281 +117,89 @@
             background: transparent;
             color: var(--fg-secondary);
             font: inherit;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 500;
-            padding: 0.45rem 0.8rem;
+            padding: 0.4rem 0.75rem;
             border-radius: 8px;
             text-decoration: none;
             cursor: pointer;
-            transition: color 0.15s ease, background-color 0.15s ease;
         }
 
         .nav-link:hover {
             color: var(--fg);
-            background: var(--bg-grid);
+            background: var(--bg-subtle);
         }
 
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .btn-vibrant {
-            appearance: none;
-            border: 0;
-            background: var(--grad-cta);
+        .nav-btn {
+            background: var(--grad-1);
             color: #ffffff;
-            font: inherit;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 700;
-            padding: 0.56rem 1.15rem;
+            padding: 0.45rem 0.95rem;
             border-radius: 8px;
             text-decoration: none;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(0, 199, 183, 0.28);
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
 
-        .btn-vibrant:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 10px 26px rgba(124, 58, 237, 0.35);
-        }
-
-        .btn-outline {
-            appearance: none;
-            border: 1px solid var(--border);
-            background: var(--bg-card);
-            color: var(--fg);
-            font: inherit;
-            font-size: 0.88rem;
-            font-weight: 600;
-            padding: 0.52rem 1rem;
-            border-radius: 8px;
-            text-decoration: none;
-            cursor: pointer;
-            transition: border-color 0.15s ease, background-color 0.15s ease;
-        }
-
-        .btn-outline:hover {
-            border-color: var(--teal);
-        }
-
-        /* ==========================================================================
-           3. VIBRANT MESH HERO + ARCHITECTURAL GRID + FLOATING ART
-           ========================================================================== */
-        .hero-section {
-            position: relative;
-            border-bottom: 1px solid var(--border);
-            background-color: var(--bg);
-            background-image:
-                var(--hero-aurora),
-                linear-gradient(to right, var(--border) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-            background-size: 100% 100%, 56px 56px, 56px 56px;
-            overflow: hidden;
-        }
-
-        .hero-inner {
-            max-width: 1220px;
+        /* Blog Container */
+        .blog-main {
+            flex: 1;
+            width: 100%;
+            max-width: 920px;
             margin: 0 auto;
-            padding: clamp(4rem, 7vw, 6.5rem) 1.5rem;
-            display: grid;
-            grid-template-columns: 1.18fr 0.82fr;
-            gap: 3rem;
-            align-items: center;
+            padding: 4rem 1.5rem 6rem;
         }
 
-        .hero-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
+        .blog-header {
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background:
+                radial-gradient(circle at 12% 20%, rgba(0, 199, 183, 0.2), transparent 48%),
+                radial-gradient(circle at 88% 80%, rgba(124, 58, 237, 0.2), transparent 48%),
+                var(--bg-subtle);
+        }
+
+        .blog-kicker {
+            display: inline-block;
             font-family: var(--font-mono);
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: var(--teal-deep);
-            background: rgba(0, 199, 183, 0.14);
-            border: 1px solid rgba(0, 199, 183, 0.35);
-            padding: 0.32rem 0.75rem;
-            border-radius: 999px;
-            margin-bottom: 1.25rem;
-        }
-
-        [data-theme="dark"] .hero-kicker {
             color: var(--teal);
+            margin-bottom: 0.65rem;
         }
 
-        .hero-inner h1 {
-            margin: 0 0 1.15rem;
-            font-size: clamp(2.6rem, 5.4vw, 4.1rem);
+        .blog-header h1 {
+            margin: 0 0 0.65rem;
+            font-size: clamp(2rem, 4.5vw, 3rem);
             font-weight: 800;
-            letter-spacing: -0.04em;
-            line-height: 1.05;
-        }
-
-        .gradient-text {
-            background: var(--grad-cta);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .hero-sub {
-            margin: 0 0 2rem;
-            font-size: 1.15rem;
-            color: var(--fg-secondary);
-            max-width: 540px;
-            line-height: 1.65;
-        }
-
-        /* Netlify-Style Prompt Search Box */
-        .prompt-box {
-            background: var(--bg-card);
-            border: 1.5px solid var(--border);
-            border-radius: 14px;
-            padding: 0.5rem 0.55rem 0.5rem 1.05rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            max-width: 560px;
-            box-shadow: 0 16px 40px rgba(0, 199, 183, 0.14), 0 4px 12px rgba(0, 0, 0, 0.05);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .prompt-box:focus-within {
-            border-color: var(--teal);
-            box-shadow: 0 18px 44px rgba(124, 58, 237, 0.2);
-        }
-
-        .prompt-box input {
-            flex: 1;
-            border: 0;
-            background: transparent;
-            color: var(--fg);
-            font: inherit;
-            font-size: 0.96rem;
-            padding: 0.45rem 0;
-        }
-
-        .prompt-box input:focus {
-            outline: none;
-        }
-
-        .prompt-badge {
-            background: var(--grad-teal);
-            color: #ffffff;
-            border: 0;
-            font: inherit;
-            font-size: 0.85rem;
-            font-weight: 700;
-            padding: 0.6rem 1.1rem;
-            border-radius: 9px;
-            cursor: pointer;
-        }
-
-        /* Vibrant Isometric Illustration Card */
-        .hero-art {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .iso-canvas {
-            width: 100%;
-            max-width: 390px;
-            aspect-ratio: 1 / 1;
-            border: 1px solid rgba(0, 199, 183, 0.35);
-            border-radius: 22px;
-            background:
-                radial-gradient(circle at 30% 25%, rgba(0, 199, 183, 0.25), transparent 55%),
-                radial-gradient(circle at 75% 75%, rgba(124, 58, 237, 0.24), transparent 55%),
-                var(--bg-card);
-            padding: 1.5rem;
-            display: grid;
-            place-items: center;
-            box-shadow: 0 24px 60px rgba(124, 58, 237, 0.15);
-            animation: floatCard 6s ease-in-out infinite alternate;
-        }
-
-        @keyframes floatCard {
-            from { transform: translateY(0px); }
-            to { transform: translateY(-10px); }
-        }
-
-        /* ==========================================================================
-           4. COLORFUL METRICS STRIP
-           ========================================================================== */
-        .metrics-strip {
-            border-bottom: 1px solid var(--border);
-            background: var(--bg-grid);
-        }
-
-        .metrics-inner {
-            max-width: 1220px;
-            margin: 0 auto;
-            padding: 2.35rem 1.5rem;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 2rem;
-        }
-
-        .metric-block {
-            padding-left: 1.15rem;
-            border-left: 3px solid var(--teal);
-        }
-
-        .metric-block:nth-child(2) {
-            border-left-color: var(--violet);
-        }
-
-        .metric-block:nth-child(3) {
-            border-left-color: var(--amber);
-        }
-
-        .metric-value {
-            display: block;
-            font-size: 1.9rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
+            letter-spacing: -0.035em;
             line-height: 1.1;
         }
 
-        .metric-label {
-            font-size: 0.88rem;
+        .blog-header p {
+            margin: 0;
+            font-size: 1.05rem;
             color: var(--fg-secondary);
+            max-width: 540px;
         }
 
-        /* ==========================================================================
-           5. FILTER PILLS & VIBRANT STORY CARDS
-           ========================================================================== */
-        .container {
-            max-width: 1220px;
-            margin: 0 auto;
-            padding: 4.5rem 1.5rem 6rem;
-        }
-
-        .section-head {
+        /* Filter Bar & Search */
+        .blog-controls {
             display: flex;
-            align-items: flex-end;
+            align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 1.5rem;
-            margin-bottom: 2.75rem;
+            gap: 1rem;
+            margin-bottom: 2.25rem;
         }
 
-        .section-head h2 {
-            margin: 0;
-            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-        }
-
-        .filter-row {
+        .filter-pills {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.55rem;
+            gap: 0.45rem;
         }
 
         .filter-pill {
@@ -462,12 +208,12 @@
             background: var(--bg-card);
             color: var(--fg-secondary);
             font: inherit;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
-            padding: 0.48rem 1rem;
+            padding: 0.42rem 0.9rem;
             border-radius: 999px;
             cursor: pointer;
-            transition: all 0.18s ease;
+            transition: all 0.15s ease;
         }
 
         .filter-pill:hover {
@@ -476,507 +222,297 @@
         }
 
         .filter-pill.active {
-            background: var(--grad-cta);
+            background: var(--grad-1);
             color: #ffffff;
             border-color: transparent;
-            box-shadow: 0 6px 16px rgba(0, 199, 183, 0.25);
         }
 
-        /* 3-Column Vibrant Story Grid */
-        .stories-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.85rem;
-        }
-
-        .story-card {
+        .blog-search {
             border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
             background: var(--bg-card);
-            overflow: hidden;
+            color: var(--fg);
+            font: inherit;
+            font-size: 0.88rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            min-width: 220px;
+        }
+
+        .blog-search:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
+
+        /* Vibrant Post List */
+        .post-feed {
             display: flex;
             flex-direction: column;
-            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+            gap: 1.5rem;
+        }
+
+        .post-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-card);
+            overflow: hidden;
             cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .story-card:hover {
-            transform: translateY(-6px);
+        .post-card:hover {
+            transform: translateY(-3px);
             border-color: var(--teal);
-            box-shadow: 0 22px 48px rgba(0, 199, 183, 0.14);
+            box-shadow: 0 16px 36px rgba(0, 199, 183, 0.12);
         }
 
-        .story-card.hidden {
+        .post-card.hidden {
             display: none;
         }
 
-        .story-banner {
-            height: 164px;
-            padding: 1.35rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background: var(--grad-teal);
-            color: #ffffff;
-            position: relative;
-            overflow: hidden;
+        .post-accent-bar {
+            height: 6px;
+            background: var(--grad-1);
         }
 
-        .story-card:nth-child(2) .story-banner {
-            background: var(--grad-amber);
+        .post-card[data-cat="guides"] .post-accent-bar {
+            background: var(--grad-2);
         }
 
-        .story-card:nth-child(3) .story-banner {
-            background: var(--grad-violet);
+        .post-card[data-cat="building"] .post-accent-bar {
+            background: var(--grad-3);
         }
 
-        .story-step {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #ffffff;
-            background: rgba(0, 0, 0, 0.26);
-            backdrop-filter: blur(6px);
-            padding: 0.24rem 0.6rem;
-            border-radius: 6px;
-            align-self: flex-start;
+        .post-inner {
+            padding: 1.75rem 2rem;
         }
 
-        .story-glyph {
-            font-size: 2.35rem;
-            line-height: 1;
-            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
-        }
-
-        .story-body {
-            padding: 1.75rem;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .story-meta {
-            font-size: 0.8rem;
-            color: var(--fg-muted);
-            margin-bottom: 0.55rem;
+        .post-meta {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.65rem;
+            font-size: 0.8rem;
+            color: var(--fg-muted);
+            margin-bottom: 0.6rem;
         }
 
-        .story-body h3 {
-            margin: 0 0 0.75rem;
-            font-size: 1.35rem;
+        .post-badge {
             font-weight: 700;
+            color: #ffffff;
+            background: var(--grad-1);
+            padding: 0.16rem 0.55rem;
+            border-radius: 5px;
+            font-size: 0.74rem;
+        }
+
+        .post-card[data-cat="guides"] .post-badge {
+            background: var(--grad-2);
+        }
+
+        .post-card[data-cat="building"] .post-badge {
+            background: var(--grad-3);
+        }
+
+        .post-inner h2 {
+            margin: 0 0 0.55rem;
+            font-size: 1.4rem;
+            font-weight: 750;
             letter-spacing: -0.02em;
             line-height: 1.28;
         }
 
-        .story-excerpt {
-            margin: 0 0 1.5rem;
-            font-size: 0.95rem;
+        .post-excerpt {
+            margin: 0 0 1.15rem;
             color: var(--fg-secondary);
-            line-height: 1.65;
-            flex: 1;
+            font-size: 0.96rem;
         }
 
-        .story-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.88rem;
+        .read-toggle {
+            font-size: 0.86rem;
             font-weight: 700;
-            color: var(--teal-deep);
-        }
-
-        [data-theme="dark"] .story-cta {
             color: var(--teal);
         }
 
-        /* ==========================================================================
-           6. EXPANDED ARTICLE READER PANEL
-           ========================================================================== */
-        .reader-panel {
-            margin-top: 2.75rem;
-            border: 2px solid var(--teal);
-            border-radius: var(--radius-lg);
-            background: var(--bg-card);
-            padding: clamp(1.75rem, 4vw, 3rem);
-            box-shadow: 0 24px 60px rgba(0, 199, 183, 0.14);
+        .post-body {
             display: none;
+            margin-top: 1.35rem;
+            padding-top: 1.35rem;
+            border-top: 1px solid var(--border);
+            color: var(--fg);
+            font-size: 1rem;
+            line-height: 1.78;
         }
 
-        .reader-panel.is-open {
+        .post-card.expanded .post-body {
             display: block;
-            animation: slideUp 0.25s ease;
         }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .reader-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding-bottom: 1.25rem;
-            margin-bottom: 1.75rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .reader-content {
-            max-width: 720px;
-            font-size: 1.06rem;
-            line-height: 1.8;
-        }
-
-        .reader-content h2 {
+        .post-body p {
             margin: 0 0 1rem;
-            font-size: clamp(1.65rem, 3vw, 2.25rem);
-            letter-spacing: -0.03em;
         }
 
-        /* ==========================================================================
-           7. VIBRANT PULL QUOTE CALLOUT
-           ========================================================================== */
-        .quote-section {
-            margin-top: 5rem;
-            padding: 3.75rem 2rem;
-            border: 1px solid rgba(0, 199, 183, 0.35);
-            border-radius: var(--radius-lg);
-            background:
-                radial-gradient(circle at 15% 20%, rgba(0, 199, 183, 0.16), transparent 50%),
-                radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.16), transparent 50%),
-                var(--bg-grid);
-            text-align: center;
+        .post-body p:last-child {
+            margin-bottom: 0;
         }
 
-        .quote-section blockquote {
-            max-width: 780px;
-            margin: 0 auto 1.25rem;
-            font-size: clamp(1.35rem, 2.8vw, 1.95rem);
-            font-weight: 800;
-            letter-spacing: -0.025em;
-            line-height: 1.3;
-        }
-
-        .quote-section blockquote span {
-            background: var(--grad-teal);
-            color: #ffffff;
-            padding: 0.08rem 0.5rem;
-            border-radius: 6px;
-        }
-
-        .quote-author {
-            font-size: 0.92rem;
-            color: var(--fg-secondary);
-            font-weight: 600;
-        }
-
-        /* ==========================================================================
-           8. FOOTER
-           ========================================================================== */
+        /* Minimal Footer */
         footer {
             border-top: 1px solid var(--border);
-            background: var(--bg);
-            padding: 4rem 1.5rem;
+            padding: 2.5rem 1.5rem;
+            font-size: 0.85rem;
+            color: var(--fg-muted);
         }
 
         .footer-inner {
-            max-width: 1220px;
+            max-width: 920px;
             margin: 0 auto;
             display: flex;
+            align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 3rem;
-        }
-
-        .footer-brand p {
-            margin: 0.75rem 0 0.5rem;
-            font-size: 0.9rem;
-            color: var(--fg-secondary);
-        }
-
-        .copyright {
-            font-size: 0.8rem;
-            color: var(--fg-muted);
+            gap: 1rem;
         }
 
         .footer-links {
             display: flex;
-            flex-wrap: wrap;
-            gap: 3.5rem;
+            gap: 1.25rem;
         }
 
-        .footer-col {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .footer-col h5 {
-            margin: 0 0 0.35rem;
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--fg-muted);
-        }
-
-        .footer-col a {
-            font-size: 0.88rem;
+        .footer-links a {
             color: var(--fg-secondary);
             text-decoration: none;
         }
 
-        .footer-col a:hover {
+        .footer-links a:hover {
             color: var(--teal);
-        }
-
-        @media (max-width: 960px) {
-            .hero-inner {
-                grid-template-columns: 1fr;
-            }
-            .stories-grid {
-                grid-template-columns: 1fr;
-            }
-            .metrics-inner {
-                grid-template-columns: 1fr;
-            }
         }
     </style>
 </head>
 <body>
-    <!-- Vibrant Top Announcement Strip -->
-    <div class="announcement-bar">
-        <span class="announcement-pill">New</span>
-        <span>Epact v2 is live: explore the cardless Notion &amp; Evernote-style workspace.</span>
-        <a href="app.html">Launch app →</a>
-    </div>
-
-    <!-- Sticky Header -->
     <header>
         <div class="header-inner">
             <a href="index.html" class="logo">
                 <span class="logo-mark" aria-hidden="true">🌿</span>
                 <span>Epact</span>
             </a>
-
-            <nav aria-label="Primary">
+            <nav>
                 <a href="about.html" class="nav-link">About</a>
                 <a href="features.html" class="nav-link">Features</a>
-                <a href="pricing.html" class="nav-link">Pricing</a>
                 <a href="blog.html" class="nav-link" style="color: var(--fg); font-weight: 700;">Blog</a>
+                <button id="theme-toggle" class="nav-link" type="button">Dark</button>
+                <a href="app.html" class="nav-btn">Open App</a>
             </nav>
-
-            <div class="nav-actions">
-                <button id="theme-toggle" class="btn-outline" type="button">Dark</button>
-                <a href="app.html" class="btn-vibrant">Start building</a>
-            </div>
         </div>
     </header>
 
-    <!-- Vibrant Netlify-Inspired Grid Hero -->
-    <section class="hero-section">
-        <div class="hero-inner">
-            <div>
-                <div class="hero-kicker">✍️ Journal &amp; Engineering Notes</div>
-                <h1>Where <span class="gradient-text">calm ideas</span> come to life</h1>
-                <p class="hero-sub">
-                    Essays on energy-aware productivity, zero-shame task design, and building fast, local-first software at Aerjet.
-                </p>
-
-                <!-- Interactive Search / Prompt Filter -->
-                <div class="prompt-box">
-                    <span aria-hidden="true">✨</span>
-                    <input id="blog-search" type="search" placeholder="Search essays (e.g. overdue, battery, local-first)…" aria-label="Search blog posts" />
-                    <button id="clear-search" class="prompt-badge" type="button">Explore</button>
-                </div>
-            </div>
-
-            <!-- Vibrant Floating Geometric Illustration -->
-            <div class="hero-art" aria-hidden="true">
-                <div class="iso-canvas">
-                    <svg width="250" height="250" viewBox="0 0 250 250" fill="none" xmlns="http://w3.org">
-                        <defs>
-                            <linearGradient id="isoTeal" x1="40" y1="40" x2="210" y2="140" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#00c7b7"/>
-                                <stop offset="100%" stop-color="#0ea5e9"/>
-                            </linearGradient>
-                            <linearGradient id="isoViolet" x1="50" y1="90" x2="200" y2="190" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#7c3aed"/>
-                                <stop offset="100%" stop-color="#ec4899"/>
-                            </linearGradient>
-                        </defs>
-                        <rect x="20" y="20" width="210" height="210" rx="20" stroke="#00c7b7" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5 5"/>
-                        <polygon points="125,42 202,86 125,130 48,86" fill="url(#isoTeal)" fill-opacity="0.28" stroke="url(#isoTeal)" stroke-width="2.5"/>
-                        <polygon points="125,86 202,130 125,174 48,130" fill="url(#isoViolet)" fill-opacity="0.2" stroke="url(#isoViolet)" stroke-width="2"/>
-                        <polygon points="125,130 202,174 125,218 48,174" stroke="#f59e0b" stroke-opacity="0.75" stroke-width="1.75"/>
-                        <circle cx="125" cy="86" r="7" fill="#00c7b7"/>
-                        <circle cx="202" cy="130" r="5" fill="#7c3aed"/>
-                        <circle cx="48" cy="130" r="5" fill="#f59e0b"/>
-                    </svg>
-                </div>
-            </div>
+    <main class="blog-main">
+        <div class="blog-header">
+            <span class="blog-kicker">✍️ Journal &amp; Notes</span>
+            <h1>Thoughts on calm work</h1>
+            <p>Essays on energy-aware productivity, indie software craft, and building Epact by Aerjet.</p>
         </div>
-    </section>
 
-    <!-- Colorful Metrics Strip -->
-    <section class="metrics-strip" aria-label="Epact philosophy metrics">
-        <div class="metrics-inner">
-            <div class="metric-block">
-                <span class="metric-value">0</span>
-                <span class="metric-label">Red overdue warnings or guilt badges</span>
-            </div>
-            <div class="metric-block">
-                <span class="metric-value">3 Levels</span>
-                <span class="metric-label">Battery-matched energy filtering</span>
-            </div>
-            <div class="metric-block">
-                <span class="metric-value">&lt; 50ms</span>
-                <span class="metric-label">Instant local-first browser storage</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Editorial Content -->
-    <main class="container">
-        <div class="section-head">
-            <div>
-                <h2>Go from cluttered lists to <span class="gradient-text">calm clarity</span></h2>
-            </div>
-
-            <div class="filter-row" role="tablist">
-                <button class="filter-pill active" type="button" data-cat="all">All essays</button>
+        <div class="blog-controls">
+            <div class="filter-pills" role="tablist">
+                <button class="filter-pill active" type="button" data-cat="all">All posts</button>
                 <button class="filter-pill" type="button" data-cat="philosophy">🌿 Philosophy</button>
                 <button class="filter-pill" type="button" data-cat="guides">⚡ Guides</button>
-                <button class="filter-pill" type="button" data-cat="building">🛠️ Engineering</button>
+                <button class="filter-pill" type="button" data-cat="building">🛠️ Building Epact</button>
             </div>
+            <input id="blog-search" class="blog-search" type="search" placeholder="Filter articles…" aria-label="Filter articles" />
         </div>
 
-        <!-- 3-Column Vibrant Story Grid -->
-        <section class="stories-grid" id="stories-grid">
-            <!-- Story 1 -->
-            <article class="story-card" data-cat="philosophy" data-post="0">
-                <div class="story-banner">
-                    <span class="story-step">01 · PHILOSOPHY</span>
-                    <span class="story-glyph" aria-hidden="true">🌿</span>
-                </div>
-                <div class="story-body">
-                    <div class="story-meta">
-                        <span>14 Dec 2026</span>
-                        <span>·</span>
-                        <span>3 min read</span>
+        <section class="post-feed">
+            <!-- Post 1 -->
+            <article class="post-card" data-cat="philosophy">
+                <div class="post-accent-bar"></div>
+                <div class="post-inner">
+                    <div class="post-meta">
+                        <span class="post-badge">🌿 Philosophy</span>
+                        <span>14 December 2026</span>
+                        <span>· 3 min read</span>
                     </div>
-                    <h3>Why red overdue badges kill your momentum</h3>
-                    <p class="story-excerpt">
-                        When a task turns bright red at midnight, it stops being a helpful reminder and becomes a source of friction.
+                    <h2>Why red overdue badges kill your momentum</h2>
+                    <p class="post-excerpt">
+                        When a task turns bright red at midnight, it stops being a helpful reminder and becomes a source of friction. Here is why removing overdue shame helps you finish more.
                     </p>
-                    <span class="story-cta">Read the story →</span>
+                    <span class="read-toggle">Read post ↓</span>
+                    <div class="post-body">
+                        <p>
+                            Traditional to-do apps rely on urgency to motivate you. If you set a task for Tuesday and life gets busy, Wednesday morning greets you with a wall of crimson text. Instead of inspiring action, that visual guilt makes most people avoid opening the app altogether.
+                        </p>
+                        <p>
+                            In Epact, unfinished tasks never turn red. When you hit <strong>Gentle Wind-Down</strong>, open items roll forward softly so you can pick them up when your energy matches the work.
+                        </p>
+                    </div>
                 </div>
             </article>
 
-            <!-- Story 2 -->
-            <article class="story-card" data-cat="guides" data-post="1">
-                <div class="story-banner">
-                    <span class="story-step">02 · WORKFLOW GUIDE</span>
-                    <span class="story-glyph" aria-hidden="true">⚡</span>
-                </div>
-                <div class="story-body">
-                    <div class="story-meta">
-                        <span>10 Dec 2026</span>
-                        <span>·</span>
-                        <span>4 min read</span>
+            <!-- Post 2 -->
+            <article class="post-card" data-cat="guides">
+                <div class="post-accent-bar"></div>
+                <div class="post-inner">
+                    <div class="post-meta">
+                        <span class="post-badge">⚡ Guides</span>
+                        <span>10 December 2026</span>
+                        <span>· 4 min read</span>
                     </div>
-                    <h3>How to plan your day around a 3-level battery</h3>
-                    <p class="story-excerpt">
-                        Instead of ranking tasks from P1 to P4, sort your list by Low Battery, Steady Flow, and Deep Focus.
+                    <h2>How to plan your day around a 3-level battery</h2>
+                    <p class="post-excerpt">
+                        Instead of ranking tasks from P1 to P4, try sorting your list by Low Battery, Steady Flow, and Deep Focus.
                     </p>
-                    <span class="story-cta">Read the story →</span>
+                    <span class="read-toggle">Read post ↓</span>
+                    <div class="post-body">
+                        <p>
+                            Priority labels tell you what is important, not what you are currently capable of doing. If you are exhausted at 3 PM, staring at a "High Priority" architectural task only leads to procrastination.
+                        </p>
+                        <p>
+                            Tagging tasks by mental effort lets you switch to <strong>🪫 Low Battery</strong> mode on tired afternoons, knock out two easy admin tasks, and still end the day feeling accomplished.
+                        </p>
+                    </div>
                 </div>
             </article>
 
-            <!-- Story 3 -->
-            <article class="story-card" data-cat="building" data-post="2">
-                <div class="story-banner">
-                    <span class="story-step">03 · ENGINEERING</span>
-                    <span class="story-glyph" aria-hidden="true">🛠️</span>
-                </div>
-                <div class="story-body">
-                    <div class="story-meta">
-                        <span>4 Dec 2026</span>
-                        <span>·</span>
-                        <span>3 min read</span>
+            <!-- Post 3 -->
+            <article class="post-card" data-cat="building">
+                <div class="post-accent-bar"></div>
+                <div class="post-inner">
+                    <div class="post-meta">
+                        <span class="post-badge">🛠️ Building Epact</span>
+                        <span>4 December 2026</span>
+                        <span>· 3 min read</span>
                     </div>
-                    <h3>Shipping Epact: Keeping web software fast and quiet</h3>
-                    <p class="story-excerpt">
-                        Notes from Aerjet on building a lightweight, local-first workspace without heavy frameworks or noisy menus.
+                    <h2>Shipping Epact: Keeping web software fast and quiet</h2>
+                    <p class="post-excerpt">
+                        Notes from Aerjet on building a lightweight, local-first productivity tool without heavy frameworks or cluttered menus.
                     </p>
-                    <span class="story-cta">Read the story →</span>
+                    <span class="read-toggle">Read post ↓</span>
+                    <div class="post-body">
+                        <p>
+                            When I started building Epact, my main rule was simple: the app has to feel calmer than a blank sheet of paper. That meant skipping noisy dashboards, complex nested folders, and slow loading spinners.
+                        </p>
+                        <p>
+                            Epact stores your workspace right in your browser so every click, filter, and check-off happens instantaneously.
+                        </p>
+                    </div>
                 </div>
             </article>
-        </section>
-
-        <!-- Expandable Full Article Reader -->
-        <section id="reader-panel" class="reader-panel" aria-live="polite">
-            <div class="reader-top">
-                <span id="reader-kicker" class="hero-kicker" style="margin: 0;"></span>
-                <button id="reader-close" class="btn-outline" type="button">Close article ×</button>
-            </div>
-            <div id="reader-content" class="reader-content"></div>
-        </section>
-
-        <!-- Vibrant Pull Quote Callout -->
-        <section class="quote-section">
-            <blockquote>
-                “Epact lets you match your work to your real energy <span>within seconds</span>, instead of fighting a wall of red overdue alerts.”
-            </blockquote>
-            <div class="quote-author">Aerjet — Creator of Epact</div>
         </section>
     </main>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-inner">
-            <div class="footer-brand">
-                <a href="index.html" class="logo">
-                    <span class="logo-mark" aria-hidden="true">🌿</span>
-                    <span>Epact</span>
-                </a>
-                <p>Calm, energy-aware productivity for everyday life.</p>
-                <span class="copyright">© 2026 Epact · Created by Aerjet</span>
-            </div>
-
+            <span>© 2026 Epact · Created by Aerjet</span>
             <div class="footer-links">
-                <div class="footer-col">
-                    <h5>Product</h5>
-                    <a href="index.html#how-it-works">How it works</a>
-                    <a href="features.html">Features</a>
-                    <a href="pricing.html">Pricing</a>
-                    <a href="app.html">Open App</a>
-                </div>
-                <div class="footer-col">
-                    <h5>Company</h5>
-                    <a href="about.html">About</a>
-                    <a href="manifesto.html">Manifesto</a>
-                    <a href="blog.html">Blog</a>
-                    <a href="contact.html">Contact</a>
-                </div>
-                <div class="footer-col">
-                    <h5>Legal</h5>
-                    <a href="privacy.html">Privacy</a>
-                    <a href="terms.html">Terms</a>
-                    <a href="security.html">Security</a>
-                </div>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="features.html">Features</a>
+                <a href="privacy.html">Privacy</a>
             </div>
         </div>
     </footer>
 
     <script>
         (function () {
-            // Theme toggle synced with app.html
             var themeBtn = document.getElementById('theme-toggle');
             function syncTheme() {
                 var dark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -992,58 +528,15 @@
                 });
             }
 
-            // Full article data
-            var articles = [
-                {
-                    kicker: '01 · Philosophy · 14 Dec 2026',
-                    title: 'Why red overdue badges kill your momentum',
-                    body: '<p>Traditional to-do apps rely on urgency to motivate you. If you set a task for Tuesday and life gets busy, Wednesday morning greets you with a wall of crimson text. Instead of inspiring action, that visual guilt makes most people avoid opening the app altogether.</p><p>In Epact, unfinished tasks never turn red. When you hit <strong>Gentle Wind-Down</strong>, open items roll forward softly so you can pick them up when your energy matches the work.</p>'
-                },
-                {
-                    kicker: '02 · Workflow Guide · 10 Dec 2026',
-                    title: 'How to plan your day around a 3-level battery',
-                    body: '<p>Priority labels tell you what is important, not what you are currently capable of doing. If you are exhausted at 3 PM, staring at a "High Priority" architectural task only leads to procrastination.</p><p>Tagging tasks by mental effort lets you switch to <strong>🪫 Low Battery</strong> mode on tired afternoons, knock out two easy admin tasks, and still end the day feeling accomplished.</p>'
-                },
-                {
-                    kicker: '03 · Engineering · 4 Dec 2026',
-                    title: 'Shipping Epact: Keeping web software fast and quiet',
-                    body: '<p>When I started building Epact, my main rule was simple: the app has to feel calmer than a blank sheet of paper. That meant skipping noisy dashboards, complex nested folders, and slow loading spinners.</p><p>Epact stores your workspace right in your browser so every click, filter, and check-off happens instantaneously—even offline.</p>'
-                }
-            ];
-
-            var readerPanel = document.getElementById('reader-panel');
-            var readerKicker = document.getElementById('reader-kicker');
-            var readerContent = document.getElementById('reader-content');
-            var readerClose = document.getElementById('reader-close');
-
-            document.querySelectorAll('.story-card').forEach(function (card) {
-                card.addEventListener('click', function () {
-                    var idx = Number(card.getAttribute('data-post'));
-                    var art = articles[idx];
-                    if (!art) return;
-                    readerKicker.textContent = art.kicker;
-                    readerContent.innerHTML = '<h2>' + art.title + '</h2>' + art.body;
-                    readerPanel.classList.add('is-open');
-                    readerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                });
-            });
-
-            if (readerClose) {
-                readerClose.addEventListener('click', function () {
-                    readerPanel.classList.remove('is-open');
-                });
-            }
-
-            // Category filter pills + live search box
             var activeCat = 'all';
             var searchInput = document.getElementById('blog-search');
 
-            function filterCards() {
+            function filterPosts() {
                 var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-                document.querySelectorAll('.story-card').forEach(function (card) {
-                    var catMatch = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
-                    var textMatch = !q || card.textContent.toLowerCase().includes(q);
-                    card.classList.toggle('hidden', !(catMatch && textMatch));
+                document.querySelectorAll('.post-card').forEach(function (card) {
+                    var catOk = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
+                    var textOk = !q || card.textContent.toLowerCase().includes(q);
+                    card.classList.toggle('hidden', !(catOk && textOk));
                 });
             }
 
@@ -1052,13 +545,20 @@
                     document.querySelectorAll('.filter-pill').forEach(function (p) { p.classList.remove('active'); });
                     pill.classList.add('active');
                     activeCat = pill.getAttribute('data-cat');
-                    filterCards();
+                    filterPosts();
                 });
             });
 
-            if (searchInput) {
-                searchInput.addEventListener('input', filterCards);
-            }
+            if (searchInput) searchInput.addEventListener('input', filterPosts);
+
+            document.querySelectorAll('.post-card').forEach(function (card) {
+                card.addEventListener('click', function (e) {
+                    if (e.target.closest('.post-body')) return;
+                    var open = card.classList.toggle('expanded');
+                    var label = card.querySelector('.read-toggle');
+                    if (label) label.textContent = open ? 'Close post ↑' : 'Read post ↓';
+                });
+            });
         }());
     </script>
 </body>
