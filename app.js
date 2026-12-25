@@ -1,241 +1,195 @@
 /* ==========================================================================
-   EPACT v2 — app.js
-   Calm, energy-aware client-side workspace engine
+   EPACT v2 — CALM, ENERGY-AWARE WORKSPACE ENGINE
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'epact_v2_workspace_state';
-  const THEME_KEY = 'epact_v1_theme';
-
-  const QUOTES = [
-    'A small win is still a win.',
-    'Match your effort to the battery you actually have.',
-    'Unfinished tasks are not failures—just tomorrow’s options.',
-    'Slow progress is still forward motion.',
-    'Rest is part of the rhythm, not an interruption to it.'
-  ];
-
-  const SPARK_NUDGES = {
-    low: 'Keep it gentle—tiny steps still count.',
-    steady: 'Make room for what matters.',
-    deep: 'Protect your focus and enjoy the flow.'
-  };
-
-  const BOOST_FORTUNES = [
-    'Pick the smallest possible version of one task and stop as soon as it’s done.',
-    'You do not have to clear the whole list today. One meaningful step is plenty.',
-    'Drink a glass of water, drop your shoulders, and choose just one gentle thing.',
-    'Your worth is not measured by overdue badges. Move at human speed.',
-    'If your battery is at 20%, doing a 15% task is a complete victory.'
-  ];
-
-  const JOURNAL_PROMPTS = {
-    low: [
-      'What can I gently let go of today?',
-      'What is one tiny comfort I can give myself right now?',
-      'What did I survive or handle quietly today?'
-    ],
-    steady: [
-      'What felt smooth or natural today?',
-      'Which single task deserves my steady attention next?',
-      'What am I grateful to have moved forward?'
-    ],
-    deep: [
-      'What meaningful problem am I excited to sink into?',
-      'What distraction can I mute for the next 45 minutes?',
-      'What will make today feel deeply satisfying?'
-    ]
-  };
+  const STORAGE_KEY = 'epact_v2_state';
+  const THEME_KEY = 'epact_v2_theme';
+  const SCRATCHPAD_KEY = 'epact_v2_scratchpad';
 
   const todayISO = () => new Date().toISOString().slice(0, 10);
 
-  const defaultState = () => ({
+  const defaultState = {
     userName: 'Aerjet',
     energy: 'steady',
     showAllTasks: false,
     calmFocus: false,
-    intent: '',
-    xp: 20,
-    chiptuneUnlocked: false,
+    xp: 25,
+    intentByDate: {},
     tasks: [
-      { id: 't1', title: 'Tidy workspace & refill water bottle', energy: 'low', done: false, createdDate: todayISO() },
-      { id: 't2', title: 'Review messages & reply to priority notes', energy: 'steady', done: false, createdDate: todayISO() },
-      { id: 't3', title: 'Outline next feature milestone in quiet focus', energy: 'deep', done: false, createdDate: todayISO() }
+      {
+        id: 't-welcome-1',
+        text: 'Take three slow breaths before opening your inbox',
+        energy: 'low',
+        done: false,
+        date: todayISO(),
+        completedDate: null
+      },
+      {
+        id: 't-welcome-2',
+        text: 'Draft the outline for your main priority today',
+        energy: 'steady',
+        done: false,
+        date: todayISO(),
+        completedDate: null
+      },
+      {
+        id: 't-welcome-3',
+        text: 'Deep focus block: 25 minutes with zero notifications',
+        energy: 'deep',
+        done: false,
+        date: todayISO(),
+        completedDate: null
+      }
     ],
+    calendarStamps: {},
     stickyNotes: [
-      { id: 's1', text: 'Plan quiet weekend reset', date: null },
-      { id: 's2', text: 'Read 10 pages before bed', date: todayISO() }
+      { id: 'sn-1', text: 'Gentle walk outside', color: '#e9f3ec', date: null },
+      { id: 'sn-2', text: 'Read 10 pages', color: '#f6efe2', date: null },
+      { id: 'sn-3', text: 'Rest & recharge', color: '#e8eff7', date: null }
     ],
-    stamps: {},
     journals: {},
     notes: [
       {
-        id: 'n1',
-        title: 'Welcome to Epact v2',
-        tldr: 'Switch your battery mode on the left to filter tasks without guilt.',
-        content: '# How Epact works\nWrite notes with **markdown**, tag them with #calm or #idea, and highlight any line to turn it into a task.'
+        id: 'n-1',
+        title: 'Welcome to Index-Card Notes',
+        tldr: 'Keep ideas small, tagged, and calm.',
+        content: '# A calm workspace\nWrite freely with **markdown** and #tags.\n\nHighlight any line and click **Highlight to Task ↗** to send it to your Today list.',
+        updatedAt: Date.now()
       }
     ],
-    activeNoteId: 'n1',
+    activeNoteId: 'n-1',
     playlists: []
-  });
+  };
 
   let state = loadState();
+  let activeView = 'today';
   let calendarCursor = new Date();
-  calendarCursor.setDate(1);
+  let selectedStamp = null;
   let selectedStickyId = null;
-  let activeStamp = 'done';
-
-  // Web Audio Offline Soundscape Engine
-  let audioCtx = null;
-  let activeNodes = [];
-  let chiptuneTimer = null;
-  let isPlayingAudio = false;
+  let breathInterval = null;
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      return Object.assign(defaultState(), JSON.parse(raw));
-    } catch {
-      return defaultState();
+      if (!raw) return structuredClone(defaultState);
+      return Object.assign(structuredClone(defaultState), JSON.parse(raw));
+    } catch (e) {
+      return structuredClone(defaultState);
     }
   }
 
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
+    } catch (e) {
       // Ignore storage quota errors
     }
   }
 
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
   function showToast(msg) {
-    const toast = document.getElementById('toast');
+    const toast = $('#toast');
     if (!toast) return;
     toast.textContent = msg;
     toast.hidden = false;
     clearTimeout(toast._timer);
     toast._timer = setTimeout(() => {
       toast.hidden = true;
-    }, 2800);
+    }, 3000);
   }
 
-  function escapeHTML(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  /* ========================================================================
-     Gentle Celebration Sparks (#spark-layer)
-     ======================================================================== */
-  function spawnSparks(originEl) {
-    const layer = document.getElementById('spark-layer');
-    if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const rect = originEl
-      ? originEl.getBoundingClientRect()
-      : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const glyphs = ['🌿', '✨', '🍃', '🫧'];
-
-    for (let i = 0; i < 8; i++) {
-      const spark = document.createElement('span');
-      spark.textContent = glyphs[i % glyphs.length];
-      spark.style.position = 'fixed';
-      spark.style.left = `${cx}px`;
-      spark.style.top = `${cy}px`;
-      spark.style.pointerEvents = 'none';
-      spark.style.fontSize = '0.95rem';
-      spark.style.zIndex = '1500';
-      spark.style.transition = 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease';
-      layer.appendChild(spark);
-
-      const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.4 - 0.2);
-      const dist = 36 + Math.random() * 34;
-      const dx = Math.cos(angle) * dist;
-      const dy = Math.sin(angle) * dist - 14;
-
+  function spawnSpark(x, y) {
+    const layer = $('#spark-layer');
+    if (!layer) return;
+    const glyphs = ['🌿', '✨', '🌱', '🍃'];
+    for (let i = 0; i < 6; i++) {
+      const el = document.createElement('span');
+      el.textContent = glyphs[i % glyphs.length];
+      el.style.position = 'fixed';
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.style.fontSize = '14px';
+      el.style.pointerEvents = 'none';
+      el.style.transition = 'transform 0.8s cubic-bezier(0.22,1,0.36,1), opacity 0.8s ease';
+      layer.appendChild(el);
+      const dx = (Math.random() - 0.5) * 90;
+      const dy = -25 - Math.random() * 60;
       requestAnimationFrame(() => {
-        spark.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(0.75)`;
-        spark.style.opacity = '0';
+        el.style.transform = `translate(${dx}px, ${dy}px) scale(0.7)`;
+        el.style.opacity = '0';
       });
-
-      setTimeout(() => spark.remove(), 800);
+      setTimeout(() => el.remove(), 850);
     }
   }
 
   /* ========================================================================
-     1. Header, Theme, Profile & View Switching
+     1. THEME & USER PROFILE
      ======================================================================== */
-  function initThemeAndHeader() {
-    const themeBtn = document.getElementById('theme-toggle');
-    const themeLabel = document.getElementById('theme-label');
+  function initTheme() {
+    const btn = $('#theme-toggle');
+    const icon = $('#theme-icon');
+    const label = $('#theme-label');
 
-    const syncThemeUI = () => {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
-      if (themeBtn) themeBtn.setAttribute('aria-pressed', String(isDark));
+    const sync = () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (icon) icon.textContent = dark ? '☀️' : '🌙';
+      if (label) label.textContent = dark ? 'Light' : 'Dark';
+      if (btn) btn.setAttribute('aria-pressed', String(dark));
     };
-    syncThemeUI();
 
-    themeBtn?.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
+    sync();
+    btn?.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem(THEME_KEY, next); } catch {}
-      syncThemeUI();
+      localStorage.setItem(THEME_KEY, next);
+      sync();
     });
+  }
 
-    document.querySelectorAll('.app-tab').forEach((tab) => {
-      tab.addEventListener('click', () => switchView(tab.dataset.view));
-    });
+  function renderProfile() {
+    const label = $('#user-label');
+    const avatar = $('#user-avatar');
+    const heading = $('#today-heading');
+    const name = state.userName || 'Friend';
+    if (label) label.textContent = name;
+    if (avatar) avatar.textContent = name.charAt(0).toUpperCase();
+    if (heading) heading.textContent = `Welcome back, ${name} 🌿`;
+  }
 
-    document.getElementById('profile-button')?.addEventListener('click', () => {
-      const nextName = prompt('What name would you like Epact to use?', state.userName);
-      if (nextName && nextName.trim()) {
-        state.userName = nextName.trim().slice(0, 28);
+  function initProfile() {
+    renderProfile();
+    $('#profile-button')?.addEventListener('click', () => {
+      const next = prompt('How should Epact address you?', state.userName || 'Aerjet');
+      if (next && next.trim()) {
+        state.userName = next.trim().slice(0, 32);
         saveState();
         renderProfile();
-        showToast(`Welcome, ${state.userName} 🌿`);
-      }
-    });
-
-    document.getElementById('logout-button')?.addEventListener('click', () => {
-      showToast('Your workspace is saved locally on this device.');
-    });
-
-    // Secret click Easter egg on Digital Garden plant to unlock 8-bit chiptune
-    let gardenClicks = 0;
-    document.getElementById('garden-plant')?.addEventListener('click', () => {
-      gardenClicks += 1;
-      if (gardenClicks >= 5 && !state.chiptuneUnlocked) {
-        state.chiptuneUnlocked = true;
-        saveState();
-        unlockChiptuneOption();
-        showToast('🎮 Secret unlocked: 8-bit chiptune added to Lo-Fi Radio!');
+        showToast(`Updated name to ${state.userName}`);
       }
     });
   }
 
+  /* ========================================================================
+     2. VIEW NAVIGATION
+     ======================================================================== */
   function switchView(viewName) {
-    document.querySelectorAll('.app-tab').forEach((tab) => {
-      const active = tab.dataset.view === viewName;
-      tab.classList.toggle('is-active', active);
-      if (active) tab.setAttribute('aria-current', 'page');
+    activeView = viewName;
+    $$('.app-tab').forEach((tab) => {
+      const match = tab.dataset.view === viewName;
+      tab.classList.toggle('is-active', match);
+      if (match) tab.setAttribute('aria-current', 'page');
       else tab.removeAttribute('aria-current');
     });
 
-    document.querySelectorAll('.view').forEach((panel) => {
-      const active = panel.dataset.viewPanel === viewName;
-      panel.classList.toggle('is-active', active);
-      panel.hidden = !active;
+    $$('[data-view-panel]').forEach((panel) => {
+      const match = panel.dataset.viewPanel === viewName;
+      panel.hidden = !match;
+      panel.classList.toggle('is-active', match);
     });
 
     if (viewName === 'calendar') renderCalendar();
@@ -243,423 +197,411 @@
     if (viewName === 'notes') renderNotes();
   }
 
-  function renderProfile() {
-    const label = document.getElementById('user-label');
-    const avatar = document.getElementById('user-avatar');
-    const heading = document.getElementById('today-heading');
-    if (label) label.textContent = state.userName;
-    if (avatar) avatar.textContent = (state.userName[0] || 'A').toUpperCase();
-    if (heading) heading.textContent = `Welcome back, ${state.userName} 🌿`;
-  }
-
   /* ========================================================================
-     2. Battery Switcher, Digital Garden & Rail Actions
+     3. BATTERY ENERGY SWITCHER & LIVING SANCTUARY GARDEN
      ======================================================================== */
-  function initRail() {
-    document.querySelectorAll('.battery-option').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.energy = btn.dataset.energy;
-        state.showAllTasks = false;
-        document.body.setAttribute('data-energy-aura', state.energy);
-        const nudgeEl = document.getElementById('spark-nudge');
-        if (nudgeEl) nudgeEl.textContent = SPARK_NUDGES[state.energy] || SPARK_NUDGES.steady;
-        saveState();
-        renderRail();
-        renderTasks();
-        renderJournal();
-      });
+  const SPARK_CONTENT = {
+    low: {
+      nudge: 'Protect your energy. One tiny, gentle win is plenty.',
+      quote: 'Rest is productive when your battery is low.',
+      journalTitle: 'Low-battery gentle check-in',
+      badge: '🪫 Low battery',
+      prompts: [
+        'What can I gently let go of today?',
+        'One tiny thing that would feel good to finish:',
+        'How can I be kind to my body right now?'
+      ]
+    },
+    steady: {
+      nudge: 'Make room for what matters at a comfortable pace.',
+      quote: 'A small win is still a win.',
+      journalTitle: 'Steady flow prompts',
+      badge: '⚡ Steady flow',
+      prompts: [
+        'What gave me quiet momentum today?',
+        'One thing I noticed or appreciated:',
+        'What is enough for today?'
+      ]
+    },
+    deep: {
+      nudge: 'Channel your clarity into meaningful, unhurried deep work.',
+      quote: 'Depth comes from presence, not rush.',
+      journalTitle: 'Deep focus reflections',
+      badge: '🚀 Deep focus',
+      prompts: [
+        'What problem or creation absorbed my focus today?',
+        'What insight do I want to carry forward?',
+        'How will I decompress after deep work?'
+      ]
+    }
+  };
+
+  function setEnergy(mode) {
+    if (!SPARK_CONTENT[mode]) return;
+    state.energy = mode;
+    document.body.setAttribute('data-energy-aura', mode);
+
+    $$('.battery-option').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.energy === mode);
     });
 
-    document.getElementById('show-all-tasks')?.addEventListener('click', () => {
-      state.showAllTasks = !state.showAllTasks;
-      saveState();
-      renderRail();
-      renderTasks();
-    });
+    const select = $('#energy-select');
+    if (select) select.value = mode;
 
-    document.getElementById('calm-focus-button')?.addEventListener('click', () => {
-      state.calmFocus = !state.calmFocus;
-      saveState();
-      renderRail();
-      renderTasks();
-      showToast(state.calmFocus ? '🎯 Calm Focus on: showing up to 3 tasks' : 'Calm Focus off');
-    });
+    const info = SPARK_CONTENT[mode];
+    const nudge = $('#spark-nudge');
+    const quote = $('#daily-quote');
+    if (nudge) nudge.textContent = info.nudge;
+    if (quote) quote.textContent = info.quote;
 
-    document.getElementById('winddown-button')?.addEventListener('click', () => {
-      const doneCount = state.tasks.filter((t) => t.done).length;
-      showToast(`🕊 Gentle Wind-Down: ${doneCount} completed today. Unfinished items roll forward softly.`);
-    });
-
-    const boostSlip = document.getElementById('boost-slip');
-    const boostQuote = document.getElementById('boost-quote');
-    document.getElementById('boost-button')?.addEventListener('click', () => {
-      if (!boostSlip || !boostQuote) return;
-      boostQuote.textContent = BOOST_FORTUNES[Math.floor(Math.random() * BOOST_FORTUNES.length)];
-      boostSlip.hidden = false;
-    });
-
-    document.getElementById('boost-close')?.addEventListener('click', () => {
-      if (boostSlip) boostSlip.hidden = true;
-    });
-
-    document.getElementById('boost-speak')?.addEventListener('click', () => {
-      if ('speechSynthesis' in window && boostQuote) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(boostQuote.textContent);
-        utter.rate = 0.94;
-        window.speechSynthesis.speak(utter);
-      } else {
-        showToast('Speech synthesis is unavailable in this browser.');
-      }
-    });
+    saveState();
+    renderTasks();
+    if (activeView === 'journal') renderJournal();
   }
 
-  function renderRail() {
-    document.querySelectorAll('.battery-option').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.energy === state.energy);
-    });
-
-    const showAllBtn = document.getElementById('show-all-tasks');
-    if (showAllBtn) {
-      const activeCount = state.tasks.filter((t) => !t.done).length;
-      showAllBtn.innerHTML = `${state.showAllTasks ? 'Filter by battery' : 'Show all tasks'} <span aria-hidden="true">${activeCount}</span>`;
-    }
-
-    const calmBtn = document.getElementById('calm-focus-button');
-    if (calmBtn) calmBtn.setAttribute('aria-pressed', String(state.calmFocus));
-
+  function renderGarden() {
     const stages = [
       { min: 0, icon: '🌱', name: 'New sprout' },
-      { min: 40, icon: '🌿', name: 'Leafy fern' },
-      { min: 90, icon: '🪴', name: 'Thriving houseplant' },
-      { min: 150, icon: '🌳', name: 'Calm oak' }
+      { min: 40, icon: '🌿', name: 'Young fern' },
+      { min: 90, icon: '🪴', name: 'Thriving botanical' },
+      { min: 150, icon: '🌳', name: 'Ancient sanctuary tree' }
     ];
-    const stage = [...stages].reverse().find((s) => state.xp >= s.min) || stages[0];
-    const plantEl = document.getElementById('garden-plant');
-    const nameEl = document.getElementById('garden-name');
-    const xpLabel = document.getElementById('xp-label');
-    const xpBar = document.getElementById('xp-bar');
-    const xpTrack = document.querySelector('.xp-track');
+    let current = stages[0];
+    for (const s of stages) {
+      if (state.xp >= s.min) current = s;
+    }
 
-    if (plantEl) plantEl.textContent = stage.icon;
-    if (nameEl) nameEl.textContent = stage.name;
-    if (xpLabel) xpLabel.textContent = `${state.xp} XP · growing gently`;
-    if (xpBar) xpBar.style.width = `${Math.min(100, (state.xp / 150) * 100)}%`;
-    if (xpTrack) xpTrack.setAttribute('aria-valuenow', String(Math.min(150, state.xp)));
+    const vis = $('#garden-visual');
+    const name = $('#garden-name');
+    const label = $('#xp-label');
+    const bar = $('#xp-bar');
+    const track = $('.xp-track');
+
+    if (vis) vis.textContent = current.icon;
+    if (name) name.textContent = current.name;
+    if (label) label.textContent = `${state.xp} XP · growing gently`;
+    const pct = Math.min(100, Math.round((state.xp % 150) / 1.5) || (state.xp >= 150 ? 100 : 0));
+    if (bar) bar.style.width = `${pct}%`;
+    if (track) track.setAttribute('aria-valuenow', String(state.xp));
+  }
+
+  function addXP(amount) {
+    state.xp = (state.xp || 0) + amount;
+    saveState();
+    renderGarden();
   }
 
   /* ========================================================================
-     3. Today View: Date, Daily Spark & Tasks
+     4. TODAY VIEW & CALM TASK LIST
      ======================================================================== */
-  function initToday() {
-    const dateEl = document.getElementById('today-date');
-    const now = new Date();
+  function initTodayHeader() {
+    const dateEl = $('#today-date');
     if (dateEl) {
-      dateEl.textContent = now.toLocaleDateString(undefined, {
+      dateEl.textContent = new Date().toLocaleDateString(undefined, {
         weekday: 'long',
         month: 'long',
         day: 'numeric'
       });
     }
 
-    const hour = now.getHours();
-    const owlMsg = document.getElementById('night-owl-message');
-    if (owlMsg && (hour >= 22 || hour < 5)) {
-      owlMsg.hidden = false;
-      owlMsg.textContent = '🌙 Late hours detected—keep things light and rest when ready.';
+    const hour = new Date().getHours();
+    const nightEl = $('#night-owl-message');
+    if (nightEl && (hour >= 22 || hour < 5)) {
+      nightEl.hidden = false;
+      nightEl.textContent = '🌙 Late hours detected — keep expectations soft and gentle.';
     }
 
-    const quoteEl = document.getElementById('daily-quote');
-    if (quoteEl) {
-      quoteEl.textContent = QUOTES[now.getDate() % QUOTES.length];
-    }
-
-    const nudgeEl = document.getElementById('spark-nudge');
-    if (nudgeEl) {
-      nudgeEl.textContent = SPARK_NUDGES[state.energy] || SPARK_NUDGES.steady;
-    }
-
-    const intentInput = document.getElementById('intent-input');
+    const intentInput = $('#intent-input');
     if (intentInput) {
-      intentInput.value = state.intent || '';
+      intentInput.value = state.intentByDate[todayISO()] || '';
       intentInput.addEventListener('input', () => {
-        state.intent = intentInput.value;
+        state.intentByDate[todayISO()] = intentInput.value;
         saveState();
       });
     }
-
-    const form = document.getElementById('task-form');
-    const input = document.getElementById('task-input');
-    const select = document.getElementById('energy-select');
-
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = input.value.trim();
-      if (!title) return;
-      addTask(title, select.value);
-      input.value = '';
-    });
-
-    document.getElementById('archive-done-button')?.addEventListener('click', () => {
-      state.tasks = state.tasks.filter((t) => !t.done);
-      saveState();
-      renderTasks();
-      renderRail();
-      showToast('Completed tasks tucked away.');
-    });
   }
 
-  function addTask(title, energy = 'steady') {
-    state.tasks.unshift({
-      id: 't_' + Date.now(),
-      title,
-      energy,
-      done: false,
-      createdDate: todayISO()
-    });
-    saveState();
-    renderTasks();
-    renderRail();
+  function energyWeight(e) {
+    return e === 'low' ? 1 : e === 'steady' ? 2 : 3;
   }
 
   function renderTasks() {
-    const listEl = document.getElementById('task-list');
-    const emptyEl = document.getElementById('empty-tasks');
-    const archiveBtn = document.getElementById('archive-done-button');
-    const callout = document.getElementById('focus-callout');
-    const calloutText = document.getElementById('callout-text');
-    const calloutMeta = document.getElementById('callout-meta');
-    const progressInd = document.getElementById('progress-indicator');
-    const taskSummary = document.getElementById('task-summary');
+    const list = $('#task-list');
+    const empty = $('#empty-tasks');
+    const badge = $('#all-tasks-badge');
+    const archiveBtn = $('#archive-done-button');
+    const progressEl = $('#progress-indicator');
+    const summaryEl = $('#task-summary');
+    const callout = $('#focus-callout');
+    const calloutText = $('#callout-text');
+    const calloutMeta = $('#callout-meta');
 
-    if (!listEl) return;
+    if (!list) return;
 
-    const energyRank = { low: 1, steady: 2, deep: 3 };
-    const currentRank = energyRank[state.energy] || 2;
+    const todayTasks = state.tasks.filter((t) => !t.archived);
+    if (badge) badge.textContent = String(todayTasks.length);
 
-    let visible = state.tasks.filter((t) => {
-      if (state.showAllTasks) return true;
-      return (energyRank[t.energy] || 2) <= currentRank;
-    });
+    const maxWeight = energyWeight(state.energy);
+    let visible = state.showAllTasks
+      ? todayTasks
+      : todayTasks.filter((t) => energyWeight(t.energy) <= maxWeight || t.done);
 
     if (state.calmFocus) {
-      visible = visible.filter((t) => !t.done).slice(0, 3);
-    }
-
-    const doneTotal = state.tasks.filter((t) => t.done).length;
-    if (archiveBtn) archiveBtn.hidden = doneTotal === 0;
-
-    if (progressInd) {
-      progressInd.textContent = doneTotal === 0
-        ? '🌱 A gentle beginning'
-        : `🌿 ${doneTotal} small win${doneTotal === 1 ? '' : 's'} today`;
-    }
-    if (taskSummary) {
-      taskSummary.textContent = `${visible.length} surfaced for ${state.energy} mode`;
-    }
-
-    if (callout && calloutText && calloutMeta) {
-      if (state.calmFocus) {
+      const openOnly = visible.filter((t) => !t.done).slice(0, 3);
+      visible = openOnly;
+      if (callout) {
         callout.hidden = false;
-        calloutText.textContent = '🎯 Calm Focus active — only your top 3 matching tasks are shown.';
+        calloutText.textContent = '🎯 Calm Focus active — showing up to 3 gentle priorities.';
         calloutMeta.textContent = 'Press C to exit';
-      } else if (!state.showAllTasks && visible.length < state.tasks.length) {
-        callout.hidden = false;
-        calloutText.textContent = `Filtered to fit your ${state.energy} battery.`;
-        calloutMeta.textContent = `${state.tasks.length - visible.length} higher-energy hidden`;
+      }
+    } else if (callout) {
+      callout.hidden = true;
+    }
+
+    const doneCount = todayTasks.filter((t) => t.done).length;
+    if (archiveBtn) archiveBtn.hidden = doneCount === 0;
+
+    if (progressEl && summaryEl) {
+      if (doneCount === 0) {
+        progressEl.textContent = '🌱 A gentle beginning';
+        summaryEl.textContent = 'Your list, at your pace';
       } else {
-        callout.hidden = true;
+        progressEl.textContent = `🌿 ${doneCount} gentle ${doneCount === 1 ? 'win' : 'wins'} today`;
+        summaryEl.textContent = 'Every step counts';
       }
     }
 
-    listEl.innerHTML = '';
-    if (visible.length === 0) {
-      if (emptyEl) emptyEl.hidden = false;
-      return;
-    }
-    if (emptyEl) emptyEl.hidden = true;
+    list.innerHTML = '';
+    if (empty) empty.hidden = visible.length > 0;
 
-    const labels = {
-      low: '🪫 Low battery',
-      steady: '⚡ Steady flow',
-      deep: '🚀 Deep focus'
+    const energyBadges = {
+      low: '🪫 Low',
+      steady: '⚡ Steady',
+      deep: '🚀 Deep'
     };
 
     visible.forEach((task) => {
       const row = document.createElement('div');
-      row.className = 'task-item' + (task.done ? ' is-done' : '');
+      row.className = 'task-item';
+      if (task.done) row.style.opacity = '0.62';
 
-      const check = document.createElement('button');
-      check.type = 'button';
-      check.className = 'task-check';
-      check.setAttribute('aria-label', task.done ? 'Mark incomplete' : 'Complete task');
-      check.textContent = task.done ? '✓' : '';
-      check.addEventListener('click', () => {
-        task.done = !task.done;
+      const left = document.createElement('label');
+      left.style.display = 'flex';
+      left.style.alignItems = 'center';
+      left.style.gap = '0.8rem';
+      left.style.flex = '1';
+      left.style.cursor = 'pointer';
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = task.done;
+      cb.style.width = '18px';
+      cb.style.height = '18px';
+      cb.style.accentColor = 'var(--accent)';
+      cb.addEventListener('change', (e) => {
+        task.done = cb.checked;
+        task.completedDate = task.done ? todayISO() : null;
         if (task.done) {
-          task.completedDate = todayISO();
-          state.xp += 10;
-          spawnSparks(check);
-          showToast('🌿 +10 XP — gentle progress!');
+          addXP(15);
+          const rect = cb.getBoundingClientRect();
+          spawnSpark(rect.left + 8, rect.top + 8);
+          showToast('Gentle win logged (+15 XP) 🌿');
         }
         saveState();
         renderTasks();
-        renderRail();
       });
 
-      const titleSpan = document.createElement('span');
-      titleSpan.className = 'task-title';
-      titleSpan.textContent = task.title;
+      const title = document.createElement('span');
+      title.textContent = task.text;
+      if (task.done) title.style.textDecoration = 'line-through';
 
-      const tag = document.createElement('span');
-      tag.className = `energy-pill-tag is-${task.energy}`;
-      tag.textContent = labels[task.energy] || labels.steady;
+      left.append(cb, title);
 
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'icon-button';
-      delBtn.setAttribute('aria-label', 'Remove task');
-      delBtn.textContent = '×';
-      delBtn.addEventListener('click', () => {
+      const right = document.createElement('div');
+      right.style.display = 'flex';
+      right.style.alignItems = 'center';
+      right.style.gap = '0.5rem';
+
+      const pill = document.createElement('span');
+      pill.textContent = energyBadges[task.energy] || '⚡ Steady';
+      pill.style.fontSize = '0.76rem';
+      pill.style.padding = '0.2rem 0.6rem';
+      pill.style.borderRadius = '999px';
+      pill.style.background = 'var(--bg-subtle)';
+      pill.style.color = 'var(--text-secondary)';
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'icon-button';
+      del.setAttribute('aria-label', 'Remove task');
+      del.textContent = '×';
+      del.style.width = '26px';
+      del.style.height = '26px';
+      del.addEventListener('click', () => {
         state.tasks = state.tasks.filter((t) => t.id !== task.id);
         saveState();
         renderTasks();
-        renderRail();
       });
 
-      row.append(check, titleSpan, tag, delBtn);
-      listEl.appendChild(row);
+      right.append(pill, del);
+      row.append(left, right);
+      list.appendChild(row);
+    });
+  }
+
+  function addTask(text, energy = state.energy) {
+    const clean = text.trim();
+    if (!clean) return;
+    state.tasks.unshift({
+      id: `t-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      text: clean,
+      energy,
+      done: false,
+      date: todayISO(),
+      completedDate: null
+    });
+    saveState();
+    renderTasks();
+  }
+
+  function initTasks() {
+    $('#task-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = $('#task-input');
+      const select = $('#energy-select');
+      if (!input) return;
+      addTask(input.value, select?.value || state.energy);
+      input.value = '';
+    });
+
+    $('#show-all-tasks')?.addEventListener('click', () => {
+      state.showAllTasks = !state.showAllTasks;
+      const btn = $('#show-all-tasks');
+      if (btn) {
+        btn.firstElementChild.textContent = state.showAllTasks ? 'Filter by battery' : 'Show all tasks';
+      }
+      saveState();
+      renderTasks();
+    });
+
+    $('#archive-done-button')?.addEventListener('click', () => {
+      state.tasks.forEach((t) => {
+        if (t.done) t.archived = true;
+      });
+      saveState();
+      renderTasks();
+      showToast('Completed tasks tucked away peacefully.');
     });
   }
 
   /* ========================================================================
-     4. Paper Calendar View
+     5. PAPER CALENDAR (INK STAMPS & STICKY NOTES)
      ======================================================================== */
-  function initCalendar() {
-    document.getElementById('calendar-prev')?.addEventListener('click', () => {
-      calendarCursor.setMonth(calendarCursor.getMonth() - 1);
-      renderCalendar();
-    });
-
-    document.getElementById('calendar-next')?.addEventListener('click', () => {
-      calendarCursor.setMonth(calendarCursor.getMonth() + 1);
-      renderCalendar();
-    });
-
-    document.getElementById('calendar-current')?.addEventListener('click', () => {
-      calendarCursor = new Date();
-      calendarCursor.setDate(1);
-      renderCalendar();
-    });
-
-    document.querySelectorAll('.stamp-picker button').forEach((btn) => {
-      if (btn.dataset.stamp === activeStamp) btn.classList.add('is-active');
-      btn.addEventListener('click', () => {
-        activeStamp = btn.dataset.stamp;
-        document.querySelectorAll('.stamp-picker button').forEach((b) => {
-          b.classList.toggle('is-active', b === btn);
-        });
-      });
-    });
-  }
-
   function renderCalendar() {
-    const monthLabel = document.getElementById('calendar-month-label');
-    const grid = document.getElementById('calendar-grid');
-    const looseList = document.getElementById('loose-note-list');
-    if (!grid || !looseList) return;
+    const grid = $('#calendar-grid');
+    const monthLabel = $('#calendar-month-label');
+    const looseList = $('#loose-note-list');
+    if (!grid || !monthLabel) return;
 
     const year = calendarCursor.getFullYear();
     const month = calendarCursor.getMonth();
+    monthLabel.textContent = calendarCursor.toLocaleDateString(undefined, {
+      month: 'long',
+      year: 'numeric'
+    });
 
-    if (monthLabel) {
-      monthLabel.textContent = calendarCursor.toLocaleDateString(undefined, {
-        month: 'long',
-        year: 'numeric'
-      });
+    // Render loose sticky notes
+    if (looseList) {
+      looseList.innerHTML = '';
+      state.stickyNotes
+        .filter((n) => !n.date)
+        .forEach((note) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.textContent = `🗒 ${note.text}`;
+          chip.style.padding = '0.45rem 0.8rem';
+          chip.style.borderRadius = '8px';
+          chip.style.border = selectedStickyId === note.id ? '2px solid var(--accent)' : '1px solid var(--border-hairline)';
+          chip.style.background = 'var(--bg-callout)';
+          chip.style.color = 'var(--text-primary)';
+          chip.style.cursor = 'pointer';
+          chip.addEventListener('click', () => {
+            selectedStickyId = selectedStickyId === note.id ? null : note.id;
+            selectedStamp = null;
+            renderCalendar();
+          });
+          looseList.appendChild(chip);
+        });
     }
-
-    looseList.innerHTML = '';
-    state.stickyNotes
-      .filter((n) => !n.date)
-      .forEach((note) => {
-        looseList.appendChild(createStickyEl(note));
-      });
-
-    const addStickyBtn = document.createElement('button');
-    addStickyBtn.type = 'button';
-    addStickyBtn.className = 'secondary-button';
-    addStickyBtn.textContent = '+ Sticky note';
-    addStickyBtn.addEventListener('click', () => {
-      const txt = prompt('Write a short sticky note:');
-      if (txt && txt.trim()) {
-        state.stickyNotes.push({ id: 's_' + Date.now(), text: txt.trim().slice(0, 60), date: null });
-        saveState();
-        renderCalendar();
-      }
-    });
-    looseList.appendChild(addStickyBtn);
-
-    grid.innerHTML = '';
-    ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach((dow) => {
-      const head = document.createElement('div');
-      head.className = 'calendar-dow';
-      head.textContent = dow;
-      grid.appendChild(head);
-    });
 
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const todayStr = todayISO();
+    grid.innerHTML = '';
 
     for (let i = 0; i < firstDay; i++) {
-      const empty = document.createElement('div');
-      empty.className = 'calendar-cell is-empty';
-      grid.appendChild(empty);
+      const blank = document.createElement('div');
+      blank.style.opacity = '0.35';
+      grid.appendChild(blank);
     }
 
     const stampIcons = { done: '🌿 DONE', flow: '✨ FLOW', rest: '🕊 REST' };
 
-    for (let day = 1; day <= daysInMonth; day++) {
-      const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
       const cell = document.createElement('div');
-      cell.className = 'calendar-cell' + (dateStr === todayStr ? ' is-today' : '');
+      cell.style.cursor = 'pointer';
+      cell.style.display = 'flex';
+      cell.style.flexDirection = 'column';
+      cell.style.justifyContent = 'space-between';
 
-      const top = document.createElement('div');
-      top.className = 'calendar-cell-top';
-      const num = document.createElement('span');
-      num.textContent = String(day);
-      top.appendChild(num);
-
-      if (state.stamps[dateStr]) {
-        const st = document.createElement('span');
-        st.className = 'cell-stamp';
-        st.textContent = stampIcons[state.stamps[dateStr]] || '';
-        top.appendChild(st);
+      if (iso === todayISO()) {
+        cell.style.borderColor = 'var(--accent)';
+        cell.style.background = 'var(--accent-soft)';
       }
 
-      const notesWrap = document.createElement('div');
-      notesWrap.className = 'cell-notes';
+      const num = document.createElement('strong');
+      num.textContent = String(d);
+      num.style.fontSize = '0.84rem';
+      cell.appendChild(num);
+
+      const stamp = state.calendarStamps[iso];
+      if (stamp && stampIcons[stamp]) {
+        const badge = document.createElement('span');
+        badge.textContent = stampIcons[stamp];
+        badge.style.fontSize = '0.72rem';
+        badge.style.fontWeight = '700';
+        badge.style.color = 'var(--accent)';
+        cell.appendChild(badge);
+      }
+
       state.stickyNotes
-        .filter((n) => n.date === dateStr)
-        .forEach((note) => notesWrap.appendChild(createStickyEl(note)));
+        .filter((n) => n.date === iso)
+        .forEach((n) => {
+          const tag = document.createElement('div');
+          tag.textContent = n.text;
+          tag.style.fontSize = '0.72rem';
+          tag.style.padding = '0.2rem 0.4rem';
+          tag.style.marginTop = '0.25rem';
+          tag.style.borderRadius = '5px';
+          tag.style.background = 'var(--bg-subtle)';
+          cell.appendChild(tag);
+        });
 
-      cell.append(top, notesWrap);
-
-      cell.addEventListener('dragover', (e) => e.preventDefault());
-      cell.addEventListener('drop', (e) => {
-        e.preventDefault();
-        const id = e.dataTransfer?.getData('text/plain') || selectedStickyId;
-        moveSticky(id, dateStr);
-      });
-
-      cell.addEventListener('click', (e) => {
-        if (e.target.closest('.sticky-note')) return;
+      cell.addEventListener('click', () => {
         if (selectedStickyId) {
-          moveSticky(selectedStickyId, dateStr);
+          const sn = state.stickyNotes.find((n) => n.id === selectedStickyId);
+          if (sn) sn.date = iso;
           selectedStickyId = null;
-        } else {
-          state.stamps[dateStr] = state.stamps[dateStr] === activeStamp ? null : activeStamp;
+          saveState();
+          renderCalendar();
+          return;
+        }
+        if (selectedStamp) {
+          state.calendarStamps[iso] = state.calendarStamps[iso] === selectedStamp ? null : selectedStamp;
+          saveState();
+          renderCalendar();
+        } else if (state.calendarStamps[iso]) {
+          delete state.calendarStamps[iso];
           saveState();
           renderCalendar();
         }
@@ -669,164 +611,195 @@
     }
   }
 
-  function createStickyEl(note) {
-    const el = document.createElement('button');
-    el.type = 'button';
-    el.draggable = true;
-    el.className = 'sticky-note' + (selectedStickyId === note.id ? ' is-selected' : '');
-    el.textContent = note.text;
-    el.addEventListener('dragstart', (e) => {
-      e.dataTransfer?.setData('text/plain', note.id);
-    });
-    el.addEventListener('click', (e) => {
-      e.stopPropagation();
-      selectedStickyId = selectedStickyId === note.id ? null : note.id;
+  function initCalendar() {
+    $('#calendar-prev')?.addEventListener('click', () => {
+      calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() - 1, 1);
       renderCalendar();
     });
-    return el;
-  }
+    $('#calendar-next')?.addEventListener('click', () => {
+      calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + 1, 1);
+      renderCalendar();
+    });
+    $('#calendar-current')?.addEventListener('click', () => {
+      calendarCursor = new Date();
+      renderCalendar();
+    });
 
-  function moveSticky(id, targetDate) {
-    const note = state.stickyNotes.find((n) => n.id === id);
-    if (!note) return;
-    note.date = targetDate;
-    saveState();
-    renderCalendar();
+    $$('.stamp-picker button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const st = btn.dataset.stamp;
+        selectedStamp = selectedStamp === st ? null : st;
+        selectedStickyId = null;
+        $$('.stamp-picker button').forEach((b) => {
+          b.style.borderColor = b.dataset.stamp === selectedStamp ? 'var(--accent)' : 'var(--border-hairline)';
+        });
+        const label = $('#calendar-selection-label');
+        if (label) {
+          label.textContent = selectedStamp
+            ? `Stamp active: ${btn.textContent} — click any day to stamp.`
+            : 'Select a stamp or sticky note, then click a day.';
+        }
+      });
+    });
   }
 
   /* ========================================================================
-     5. Journal View
+     6. JOURNAL VIEW
      ======================================================================== */
-  function initJournal() {
-    const dateInput = document.getElementById('journal-date');
-    const entryArea = document.getElementById('journal-entry');
-    const saveBtn = document.getElementById('journal-save');
-    const statusEl = document.getElementById('journal-save-status');
-
-    if (dateInput) {
-      dateInput.value = todayISO();
-      dateInput.addEventListener('change', renderJournal);
-    }
-
-    const persistEntry = () => {
-      if (!dateInput || !entryArea) return;
-      state.journals[dateInput.value] = entryArea.value;
-      saveState();
-      if (statusEl) statusEl.textContent = 'Saved on this device ✓';
-    };
-
-    entryArea?.addEventListener('input', () => {
-      if (statusEl) statusEl.textContent = 'Saving…';
-      persistEntry();
-    });
-
-    saveBtn?.addEventListener('click', () => {
-      persistEntry();
-      showToast('Reflection saved gently 🌿');
-    });
-  }
-
   function renderJournal() {
-    const dateInput = document.getElementById('journal-date');
-    const promptTitle = document.getElementById('journal-prompt-title');
-    const energyBadge = document.getElementById('journal-energy-badge');
-    const promptsWrap = document.getElementById('journal-prompts');
-    const entryArea = document.getElementById('journal-entry');
-    const logWrap = document.getElementById('journal-completed-log');
+    const dateInput = $('#journal-date');
+    const entry = $('#journal-entry');
+    const promptsBox = $('#journal-prompts');
+    const titleEl = $('#journal-prompt-title');
+    const badgeEl = $('#journal-energy-badge');
+    const logEl = $('#journal-completed-log');
 
-    const selectedDate = (dateInput && dateInput.value) || todayISO();
-    const titles = {
-      low: ['Low battery prompts', '🪫 Low battery'],
-      steady: ['Steady flow prompts', '⚡ Steady flow'],
-      deep: ['Deep focus prompts', '🚀 Deep focus']
-    };
-    const [heading, badge] = titles[state.energy] || titles.steady;
+    if (!dateInput || !entry) return;
+    if (!dateInput.value) dateInput.value = todayISO();
+    const dateKey = dateInput.value;
 
-    if (promptTitle) promptTitle.textContent = heading;
-    if (energyBadge) energyBadge.textContent = badge;
+    const info = SPARK_CONTENT[state.energy] || SPARK_CONTENT.steady;
+    if (titleEl) titleEl.textContent = info.journalTitle;
+    if (badgeEl) badgeEl.textContent = info.badge;
 
-    if (promptsWrap) {
-      promptsWrap.innerHTML = '';
-      (JOURNAL_PROMPTS[state.energy] || JOURNAL_PROMPTS.steady).forEach((p) => {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'prompt-chip';
-        chip.textContent = p;
-        chip.addEventListener('click', () => {
-          if (!entryArea) return;
-          entryArea.value += (entryArea.value ? '\n\n' : '') + p + '\n';
-          entryArea.focus();
-          state.journals[selectedDate] = entryArea.value;
-          saveState();
+    if (promptsBox) {
+      promptsBox.innerHTML = '';
+      info.prompts.forEach((p) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = `+ ${p}`;
+        b.addEventListener('click', () => {
+          entry.value = `${entry.value ? entry.value + '\n\n' : ''}### ${p}\n`;
+          entry.focus();
         });
-        promptsWrap.appendChild(chip);
+        promptsBox.appendChild(b);
       });
     }
 
-    if (entryArea) {
-      entryArea.value = state.journals[selectedDate] || '';
-    }
+    entry.value = state.journals[dateKey] || '';
 
-    if (logWrap) {
-      const doneOnDate = state.tasks.filter((t) => t.done && t.completedDate === selectedDate);
-      logWrap.innerHTML = doneOnDate.length
-        ? doneOnDate.map((t) => `<div class="completed-log-item">✓ ${escapeHTML(t.title)}</div>`).join('')
-        : '<p class="rail-note">No tasks logged on this date yet—rest counts too.</p>';
+    if (logEl) {
+      const completed = state.tasks.filter((t) => t.completedDate === dateKey);
+      logEl.innerHTML = completed.length
+        ? completed.map((t) => `<div class="task-item"><span>🌿 ${t.text}</span></div>`).join('')
+        : '<p style="color:var(--text-muted);font-size:0.88rem;">No completed tasks recorded on this date.</p>';
     }
   }
 
-  /* ========================================================================
-     6. Index-Card Markdown Notes View
-     ======================================================================== */
-  function initNotes() {
-    const titleInput = document.getElementById('note-title');
-    const tldrInput = document.getElementById('note-tldr');
-    const contentArea = document.getElementById('note-content');
-    const tagFilter = document.getElementById('note-tag-filter');
+  function initJournal() {
+    const dateInput = $('#journal-date');
+    const entry = $('#journal-entry');
+    const status = $('#journal-save-status');
 
-    document.getElementById('new-note-button')?.addEventListener('click', () => {
-      const newNote = {
-        id: 'n_' + Date.now(),
-        title: 'Untitled index card',
+    dateInput?.addEventListener('change', renderJournal);
+    $('#journal-save')?.addEventListener('click', () => {
+      const key = dateInput?.value || todayISO();
+      state.journals[key] = entry?.value || '';
+      saveState();
+      addXP(10);
+      if (status) status.textContent = 'Saved just now 🌿';
+      showToast('Reflection saved (+10 XP)');
+    });
+  }
+
+  /* ========================================================================
+     7. INDEX-CARD NOTES VIEW
+     ======================================================================== */
+  function renderSimpleMarkdown(md) {
+    return md
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/^### (.*)$/gm, '<h4>$1</h4>')
+      .replace(/^## (.*)$/gm, '<h3>$1</h3>')
+      .replace(/^# (.*)$/gm, '<h2>$1</h2>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(#\w+)/g, '<span style="color:var(--accent);font-weight:600;">$1</span>')
+      .replace(/\n/g, '<br>');
+  }
+
+  function renderNotes() {
+    const list = $('#notes-list');
+    const filter = ($('#note-tag-filter')?.value || '').trim().toLowerCase();
+    const countEl = $('#notes-count');
+    const titleInput = $('#note-title');
+    const tldrInput = $('#note-tldr');
+    const contentInput = $('#note-content');
+    const preview = $('#note-preview');
+
+    if (!list) return;
+
+    const filtered = state.notes.filter((n) => {
+      if (!filter) return true;
+      return `${n.title} ${n.tldr} ${n.content}`.toLowerCase().includes(filter);
+    });
+
+    if (countEl) countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'card' : 'cards'}`;
+    list.innerHTML = '';
+
+    filtered.forEach((note) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.style.textAlign = 'left';
+      card.style.padding = '0.9rem 1rem';
+      card.style.borderRadius = 'var(--radius-md)';
+      card.style.border = note.id === state.activeNoteId ? '1px solid var(--accent)' : '1px solid var(--border-hairline)';
+      card.style.background = note.id === state.activeNoteId ? 'var(--accent-soft)' : 'var(--bg-surface)';
+      card.style.color = 'var(--text-primary)';
+      card.style.cursor = 'pointer';
+      card.innerHTML = `<strong style="display:block;font-size:0.9rem;">${note.title || 'Untitled card'}</strong>
+        <small style="color:var(--text-secondary);font-size:0.78rem;">${note.tldr || 'Index card'}</small>`;
+      card.addEventListener('click', () => {
+        state.activeNoteId = note.id;
+        renderNotes();
+      });
+      list.appendChild(card);
+    });
+
+    const active = state.notes.find((n) => n.id === state.activeNoteId) || state.notes[0];
+    if (active && titleInput && tldrInput && contentInput && preview) {
+      state.activeNoteId = active.id;
+      titleInput.value = active.title;
+      tldrInput.value = active.tldr;
+      contentInput.value = active.content;
+      preview.innerHTML = renderSimpleMarkdown(active.content || '_Empty card_');
+    }
+  }
+
+  function initNotes() {
+    const syncActive = () => {
+      const active = state.notes.find((n) => n.id === state.activeNoteId);
+      if (!active) return;
+      active.title = $('#note-title')?.value || '';
+      active.tldr = $('#note-tldr')?.value || '';
+      active.content = $('#note-content')?.value || '';
+      active.updatedAt = Date.now();
+      const preview = $('#note-preview');
+      if (preview) preview.innerHTML = renderSimpleMarkdown(active.content || '_Empty card_');
+      const status = $('#note-save-status');
+      if (status) status.textContent = 'Saved locally';
+      saveState();
+    };
+
+    $('#note-title')?.addEventListener('input', () => { syncActive(); renderNotes(); });
+    $('#note-tldr')?.addEventListener('input', syncActive);
+    $('#note-content')?.addEventListener('input', syncActive);
+    $('#note-tag-filter')?.addEventListener('input', renderNotes);
+
+    $('#new-note-button')?.addEventListener('click', () => {
+      const id = `n-${Date.now()}`;
+      state.notes.unshift({
+        id,
+        title: 'New index card',
         tldr: '',
-        content: ''
-      };
-      state.notes.unshift(newNote);
-      state.activeNoteId = newNote.id;
+        content: '',
+        updatedAt: Date.now()
+      });
+      state.activeNoteId = id;
       saveState();
       renderNotes();
     });
 
-    const updateActiveNote = () => {
-      const note = state.notes.find((n) => n.id === state.activeNoteId);
-      if (!note) return;
-      if (titleInput) note.title = titleInput.value;
-      if (tldrInput) note.tldr = tldrInput.value;
-      if (contentArea) note.content = contentArea.value;
-      saveState();
-      renderNotePreview(note.content);
-      renderNotesList();
-    };
-
-    titleInput?.addEventListener('input', updateActiveNote);
-    tldrInput?.addEventListener('input', updateActiveNote);
-    contentArea?.addEventListener('input', updateActiveNote);
-    tagFilter?.addEventListener('input', renderNotesList);
-
-    document.getElementById('highlight-to-task')?.addEventListener('click', () => {
-      if (!contentArea) return;
-      const start = contentArea.selectionStart;
-      const end = contentArea.selectionEnd;
-      const selected = contentArea.value.slice(start, end).trim();
-      if (!selected) {
-        showToast('Highlight a phrase in your note first.');
-        return;
-      }
-      addTask(selected.slice(0, 180), state.energy);
-      showToast(`Added to Today (${state.energy}) ↗`);
-    });
-
-    document.getElementById('delete-note-button')?.addEventListener('click', () => {
+    $('#delete-note-button')?.addEventListener('click', () => {
       if (state.notes.length <= 1) {
         showToast('Keep at least one index card in your deck.');
         return;
@@ -835,276 +808,367 @@
       state.activeNoteId = state.notes[0].id;
       saveState();
       renderNotes();
-      showToast('Index card removed.');
-    });
-  }
-
-  function renderNotes() {
-    renderNotesList();
-    const note = state.notes.find((n) => n.id === state.activeNoteId) || state.notes[0];
-    if (!note) return;
-    state.activeNoteId = note.id;
-
-    const titleInput = document.getElementById('note-title');
-    const tldrInput = document.getElementById('note-tldr');
-    const contentArea = document.getElementById('note-content');
-
-    if (titleInput) titleInput.value = note.title;
-    if (tldrInput) tldrInput.value = note.tldr || '';
-    if (contentArea) contentArea.value = note.content || '';
-    renderNotePreview(note.content || '');
-  }
-
-  function renderNotesList() {
-    const listWrap = document.getElementById('notes-list');
-    const countEl = document.getElementById('notes-count');
-    const filterVal = (document.getElementById('note-tag-filter')?.value || '').trim().toLowerCase();
-    if (!listWrap) return;
-
-    const filtered = state.notes.filter((n) => {
-      if (!filterVal) return true;
-      return `${n.title} ${n.tldr} ${n.content}`.toLowerCase().includes(filterVal);
+      showToast('Index card deleted');
     });
 
-    if (countEl) countEl.textContent = `${filtered.length} card${filtered.length === 1 ? '' : 's'}`;
-
-    listWrap.innerHTML = '';
-    filtered.forEach((note) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'note-card-item' + (note.id === state.activeNoteId ? ' is-active' : '');
-      btn.innerHTML = `<strong>${escapeHTML(note.title || 'Untitled')}</strong><small>${escapeHTML(note.tldr || 'No TL;DR yet')}</small>`;
-      btn.addEventListener('click', () => {
-        state.activeNoteId = note.id;
-        renderNotes();
-      });
-      listWrap.appendChild(btn);
+    $('#highlight-to-task')?.addEventListener('click', () => {
+      const area = $('#note-content');
+      if (!area) return;
+      const selected = area.value.slice(area.selectionStart, area.selectionEnd).trim();
+      if (!selected) {
+        showToast('Highlight a line in your note first.');
+        return;
+      }
+      addTask(selected, state.energy);
+      showToast('Sent highlighted text to Today list 🌿');
     });
-  }
-
-  function renderNotePreview(md) {
-    const preview = document.getElementById('note-preview');
-    if (!preview) return;
-    const html = escapeHTML(md)
-      .replace(/^### (.+)$/gm, '<h4>$1</h4>')
-      .replace(/^## (.+)$/gm, '<h3>$1</h3>')
-      .replace(/^# (.+)$/gm, '<h2>$1</h2>')
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.+?)\*/g, '<em>$1</em>')
-      .replace(/(#[a-zA-Z0-9_-]+)/g, '<span class="energy-pill-tag is-steady">$1</span>')
-      .replace(/\n/g, '<br>');
-    preview.innerHTML = html || '<span class="rail-note">Nothing written yet…</span>';
   }
 
   /* ========================================================================
-     7. Offline Lo-Fi Radio & Web Audio Soundscapes
+     8. RITUALS: CALM FOCUS, WIND-DOWN, GENTLE BOOST, LO-FI RADIO
      ======================================================================== */
-  function unlockChiptuneOption() {
-    const opt = document.getElementById('chiptune-option');
-    if (opt) opt.hidden = false;
+  function toggleCalmFocus() {
+    state.calmFocus = !state.calmFocus;
+    document.body.classList.toggle('is-calm-focus', state.calmFocus);
+    const btn = $('#calm-focus-button');
+    if (btn) btn.setAttribute('aria-pressed', String(state.calmFocus));
+    saveState();
+    renderTasks();
   }
 
-  function initRadio() {
-    if (state.chiptuneUnlocked) unlockChiptuneOption();
+  function openWindDown(open) {
+    const modal = $('#winddown-modal');
+    const phase = $('#breath-phase');
+    if (!modal) return;
+    modal.hidden = !open;
+    clearInterval(breathInterval);
+    if (open && phase) {
+      let inhale = true;
+      phase.textContent = 'Breathe in';
+      breathInterval = setInterval(() => {
+        inhale = !inhale;
+        phase.textContent = inhale ? 'Breathe in' : 'Breathe out';
+      }, 4000);
+    }
+  }
 
-    const toggleBtn = document.getElementById('radio-toggle');
-    const closeBtn = document.getElementById('radio-close');
-    const dock = document.getElementById('radio-dock');
-    const playBtn = document.getElementById('radio-play');
-    const selectEl = document.getElementById('sound-select');
-    const volEl = document.getElementById('radio-volume');
-    const statusEl = document.getElementById('radio-status');
+  const BOOST_QUOTES = [
+    'You do not have to finish everything to be worthy of rest.',
+    'Lower the bar until you can step over it effortlessly.',
+    'Progress at 20% battery is still real progress.',
+    'Pause, unclench your jaw, and drop your shoulders.'
+  ];
 
-    const setDockOpen = (open) => {
-      if (!dock || !toggleBtn) return;
+  function triggerBoost() {
+    const slip = $('#boost-slip');
+    const quote = $('#boost-quote');
+    if (!slip || !quote) return;
+    quote.textContent = BOOST_QUOTES[Math.floor(Math.random() * BOOST_QUOTES.length)];
+    slip.hidden = false;
+  }
+
+  /* Web Audio Generative Ambient Synthesizer */
+  let audioCtx = null;
+  let noiseNode = null;
+  let gainNode = null;
+  let isPlaying = false;
+
+  function toggleAudio() {
+    const playBtn = $('#radio-play');
+    const status = $('#radio-status');
+    const vol = Number($('#radio-volume')?.value || 35) / 100;
+
+    if (isPlaying) {
+      noiseNode?.disconnect();
+      isPlaying = false;
+      if (playBtn) playBtn.textContent = 'Play';
+      if (status) status.textContent = 'Paused.';
+      return;
+    }
+
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    if (!audioCtx) audioCtx = new AudioContext();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const bufferSize = 2 * audioCtx.sampleRate;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let lastOut = 0;
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      data[i] = (lastOut + 0.02 * white) / 1.02;
+      lastOut = data[i];
+      data[i] *= 2.5;
+    }
+
+    noiseNode = audioCtx.createBufferSource();
+    noiseNode.buffer = buffer;
+    noiseNode.loop = true;
+
+    gainNode = audioCtx.createGain();
+    gainNode.gain.value = vol * 0.25;
+
+    noiseNode.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    noiseNode.start();
+
+    isPlaying = true;
+    if (playBtn) playBtn.textContent = 'Pause';
+    if (status) status.textContent = 'Playing warm generative brown noise 🎧';
+  }
+
+  function initRituals() {
+    $('#calm-focus-button')?.addEventListener('click', toggleCalmFocus);
+
+    $('#winddown-button')?.addEventListener('click', () => openWindDown(true));
+    $('#winddown-close')?.addEventListener('click', () => openWindDown(false));
+    $('#winddown-done')?.addEventListener('click', () => openWindDown(false));
+    $('#winddown-rollover')?.addEventListener('click', () => {
+      openWindDown(false);
+      showToast('Unfinished tasks rolled peacefully to tomorrow 🌿');
+    });
+
+    $('#boost-button')?.addEventListener('click', triggerBoost);
+    $('#boost-close')?.addEventListener('click', () => {
+      const slip = $('#boost-slip');
+      if (slip) slip.hidden = true;
+    });
+    $('#boost-speak')?.addEventListener('click', () => {
+      const text = $('#boost-quote')?.textContent;
+      if (text && 'speechSynthesis' in window) {
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+      }
+    });
+
+    const dock = $('#radio-dock');
+    const toggleBtn = $('#radio-toggle');
+    const setRadioOpen = (open) => {
+      if (!dock) return;
       dock.setAttribute('aria-hidden', String(!open));
-      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn?.setAttribute('aria-expanded', String(open));
     };
 
     toggleBtn?.addEventListener('click', () => {
-      const isClosed = dock?.getAttribute('aria-hidden') !== 'false';
-      setDockOpen(isClosed);
+      const open = dock?.getAttribute('aria-hidden') !== 'false';
+      setRadioOpen(open);
     });
-
-    closeBtn?.addEventListener('click', () => setDockOpen(false));
-
-    const stopSound = () => {
-      clearInterval(chiptuneTimer);
-      chiptuneTimer = null;
-      activeNodes.forEach((n) => {
-        try { n.stop?.(); n.disconnect?.(); } catch {}
-      });
-      activeNodes = [];
-      isPlayingAudio = false;
-      if (playBtn) playBtn.textContent = 'Play';
-      if (statusEl) statusEl.textContent = 'Paused. Ready whenever you want gentle background sound.';
-    };
-
-    const startSound = () => {
-      stopSound();
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      if (!audioCtx) audioCtx = new AudioContextClass();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-
-      const gain = audioCtx.createGain();
-      gain.gain.value = (Number(volEl?.value || 35) / 100) * 0.25;
-      gain.connect(audioCtx.destination);
-      activeNodes.push(gain);
-
-      const mode = selectEl?.value || 'brown';
-      if (mode === 'brown' || mode === 'rain') {
-        const bufferSize = audioCtx.sampleRate * 2;
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        let lastOut = 0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
-          if (mode === 'brown') {
-            data[i] = (lastOut + 0.02 * white) / 1.02;
-            lastOut = data[i];
-            data[i] *= 3.2;
-          } else {
-            data[i] = white * 0.45;
-          }
-        }
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
-        noise.loop = true;
-
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = mode === 'brown' ? 320 : 1200;
-
-        noise.connect(filter);
-        filter.connect(gain);
-        noise.start();
-        activeNodes.push(noise, filter);
-      } else if (mode === 'chiptune') {
-        const notes = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63];
-        let step = 0;
-        const osc = audioCtx.createOscillator();
-        osc.type = 'triangle';
-        osc.frequency.value = notes[0];
-        osc.connect(gain);
-        osc.start();
-        activeNodes.push(osc);
-        chiptuneTimer = setInterval(() => {
-          step = (step + 1) % notes.length;
-          osc.frequency.setValueAtTime(notes[step], audioCtx.currentTime);
-        }, 420);
-      } else {
-        // Warm ambient chord pads
-        [220, 277.18, 329.63].forEach((freq) => {
-          const osc = audioCtx.createOscillator();
-          osc.type = 'sine';
-          osc.frequency.value = freq;
-          osc.connect(gain);
-          osc.start();
-          activeNodes.push(osc);
-        });
-      }
-
-      isPlayingAudio = true;
-      if (playBtn) playBtn.textContent = 'Pause';
-      if (statusEl) statusEl.textContent = `Playing offline ${mode} soundscape…`;
-    };
-
-    playBtn?.addEventListener('click', () => {
-      if (isPlayingAudio) stopSound();
-      else startSound();
-    });
-
-    selectEl?.addEventListener('change', () => {
-      if (isPlayingAudio) startSound();
-    });
-
-    volEl?.addEventListener('input', () => {
-      if (activeNodes[0] && activeNodes[0].gain) {
-        activeNodes[0].gain.value = (Number(volEl.value) / 100) * 0.25;
-      }
-    });
-
-    const savePlaylistBtn = document.getElementById('save-playlist');
-    const urlInput = document.getElementById('playlist-url');
-    const renderPlaylists = () => {
-      const wrap = document.getElementById('playlist-list');
-      if (!wrap) return;
-      wrap.innerHTML = state.playlists
-        .map((url, idx) => `<div style="display:flex;justify-content:space-between;align-items:center;"><a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">Saved playlist #${idx + 1}</a><button type="button" class="icon-button" data-del-pl="${idx}">×</button></div>`)
-        .join('');
-      wrap.querySelectorAll('[data-del-pl]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.playlists.splice(Number(btn.dataset.delPl), 1);
-          saveState();
-          renderPlaylists();
-        });
-      });
-    };
-    renderPlaylists();
-
-    savePlaylistBtn?.addEventListener('click', () => {
-      const val = urlInput?.value.trim();
-      if (!val) return;
-      state.playlists.push(val);
-      urlInput.value = '';
-      saveState();
-      renderPlaylists();
+    $('#radio-close')?.addEventListener('click', () => setRadioOpen(false));
+    $('#radio-play')?.addEventListener('click', toggleAudio);
+    $('#radio-volume')?.addEventListener('input', (e) => {
+      if (gainNode) gainNode.gain.value = (Number(e.target.value) / 100) * 0.25;
     });
   }
 
   /* ========================================================================
-     8. Global Keyboard Shortcuts
+     9. NEW FEATURES: SCRATCHPAD DRAWER & GENTLE DRIFT TIMER
      ======================================================================== */
-  function initShortcuts() {
-    window.addEventListener('keydown', (e) => {
+  function initScratchpad() {
+    const drawer = $('#scratchpad-drawer');
+    const toggle = $('#scratchpad-toggle');
+    const close = $('#scratchpad-close');
+    const area = $('#scratchpad-textarea');
+    const clear = $('#scratchpad-clear');
+    const status = $('#scratchpad-status');
+
+    if (!drawer || !toggle || !area) return;
+    area.value = localStorage.getItem(SCRATCHPAD_KEY) || '';
+
+    const setOpen = (open) => {
+      drawer.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      if (open) setTimeout(() => area.focus(), 160);
+    };
+
+    toggle.addEventListener('click', () => setOpen(!drawer.classList.contains('is-open')));
+    close?.addEventListener('click', () => setOpen(false));
+    area.addEventListener('input', () => {
+      localStorage.setItem(SCRATCHPAD_KEY, area.value);
+      if (status) status.textContent = 'Saved just now';
+    });
+    clear?.addEventListener('click', () => {
+      area.value = '';
+      localStorage.removeItem(SCRATCHPAD_KEY);
+      if (status) status.textContent = 'Cleared';
+    });
+  }
+
+  function initDriftTimer() {
+    const durations = [15, 25, 45];
+    let idx = 1;
+    let timerId = null;
+    let remaining = 0;
+    const btn = $('#focus-timer-toggle');
+    const label = $('#focus-timer-label');
+    const cycle = $('#focus-timer-cycle');
+
+    if (!btn || !label || !cycle) return;
+
+    const render = () => {
+      if (!timerId) {
+        label.textContent = `${durations[idx]}m Drift`;
+        btn.classList.remove('is-running');
+      } else {
+        const mins = Math.ceil(remaining / 60);
+        label.textContent = `~${mins}m left`;
+        btn.classList.add('is-running');
+      }
+    };
+
+    cycle.addEventListener('click', () => {
+      clearInterval(timerId);
+      timerId = null;
+      idx = (idx + 1) % durations.length;
+      render();
+    });
+
+    btn.addEventListener('click', () => {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        render();
+        return;
+      }
+      remaining = durations[idx] * 60;
+      render();
+      timerId = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          label.textContent = 'Session complete 🌿';
+          btn.classList.remove('is-running');
+          addXP(20);
+          showToast('Gentle focus session complete (+20 XP) 🌿');
+          setTimeout(render, 4000);
+        } else {
+          render();
+        }
+      }, 1000);
+    });
+  }
+
+  /* ========================================================================
+     10. COMMAND PALETTE (⌘K / CTRL+K) & KEYBOARD SHORTCUTS
+     ======================================================================== */
+  function initCommandPalette() {
+    const overlay = $('#cmd-palette');
+    const input = $('#cmd-input');
+    const list = $('#cmd-list');
+    if (!overlay || !input || !list) return;
+
+    const commands = [
+      { label: 'Go to Today', run: () => switchView('today') },
+      { label: 'Go to Paper Calendar', run: () => switchView('calendar') },
+      { label: 'Go to Journal', run: () => switchView('journal') },
+      { label: 'Go to Notes', run: () => switchView('notes') },
+      { label: 'Switch to Low Battery mode 🪫', run: () => setEnergy('low') },
+      { label: 'Switch to Steady Flow mode ⚡', run: () => setEnergy('steady') },
+      { label: 'Switch to Deep Focus mode 🚀', run: () => setEnergy('deep') },
+      { label: 'Toggle Calm Focus (Top 3) 🎯', run: toggleCalmFocus },
+      { label: 'Open Gentle Wind-Down 🕊', run: () => openWindDown(true) },
+      { label: 'Trigger Gentle Boost ✨', run: triggerBoost },
+      { label: 'Toggle Fleeting Scratchpad 📝', run: () => $('#scratchpad-toggle')?.click() },
+      { label: 'Toggle Dark / Light theme 🌙', run: () => $('#theme-toggle')?.click() }
+    ];
+
+    const renderCmds = (q = '') => {
+      const term = q.trim().toLowerCase();
+      const matches = commands.filter((c) => c.label.toLowerCase().includes(term));
+      list.innerHTML = '';
+      matches.forEach((cmd) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cmd.label;
+        btn.style.display = 'block';
+        btn.style.width = '100%';
+        btn.style.textAlign = 'left';
+        btn.style.padding = '0.65rem 0.9rem';
+        btn.style.border = '0';
+        btn.style.borderRadius = '8px';
+        btn.style.background = 'transparent';
+        btn.style.color = 'var(--text-primary)';
+        btn.style.cursor = 'pointer';
+        btn.addEventListener('mouseenter', () => (btn.style.background = 'var(--bg-subtle)'));
+        btn.addEventListener('mouseleave', () => (btn.style.background = 'transparent'));
+        btn.addEventListener('click', () => {
+          overlay.hidden = true;
+          cmd.run();
+        });
+        list.appendChild(btn);
+      });
+    };
+
+    const openPalette = () => {
+      overlay.hidden = false;
+      input.value = '';
+      renderCmds('');
+      setTimeout(() => input.focus(), 40);
+    };
+
+    $('#cmd-trigger')?.addEventListener('click', openPalette);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.hidden = true;
+    });
+    input.addEventListener('input', () => renderCmds(input.value));
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        overlay.hidden ? openPalette() : (overlay.hidden = true);
+        return;
+      }
+      if (e.key === 'Escape') {
+        overlay.hidden = true;
+        openWindDown(false);
+        return;
+      }
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       const key = e.key.toLowerCase();
-      if (key === 'n') {
-        e.preventDefault();
-        switchView('today');
-        document.getElementById('task-input')?.focus();
-      } else if (key === 'c') {
-        document.getElementById('calm-focus-button')?.click();
-      } else if (key === '1') {
-        document.querySelector('.battery-option[data-energy="low"]')?.click();
-      } else if (key === '2') {
-        document.querySelector('.battery-option[data-energy="steady"]')?.click();
-      } else if (key === '3') {
-        document.querySelector('.battery-option[data-energy="deep"]')?.click();
-      } else if (key === '4') {
-        document.getElementById('show-all-tasks')?.click();
-      } else if (key === 'p') {
-        switchView('calendar');
-      } else if (key === 'd') {
-        document.getElementById('theme-toggle')?.click();
-      } else if (key === 'q') {
-        document.getElementById('boost-button')?.click();
-      } else if (key === 'm') {
-        document.getElementById('radio-toggle')?.click();
-      }
+      if (key === 'n') { e.preventDefault(); switchView('today'); $('#task-input')?.focus(); }
+      if (key === 'c') toggleCalmFocus();
+      if (key === '1') setEnergy('low');
+      if (key === '2') setEnergy('steady');
+      if (key === '3') setEnergy('deep');
+      if (key === 'p') switchView('calendar');
+      if (key === 'w') openWindDown(true);
+      if (key === 'q') triggerBoost();
+      if (key === 'm') $('#radio-toggle')?.click();
     });
   }
 
   /* ========================================================================
-     Boot Application
+     INITIALIZE WORKSPACE
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
-    document.body.setAttribute('data-energy-aura', state.energy);
-    initThemeAndHeader();
-    initRail();
-    initToday();
+    initTheme();
+    initProfile();
+    initTodayHeader();
+    initTasks();
     initCalendar();
     initJournal();
     initNotes();
-    initRadio();
-    initShortcuts();
+    initRituals();
+    initScratchpad();
+    initDriftTimer();
+    initCommandPalette();
 
-    renderProfile();
-    renderRail();
+    $$('.app-tab').forEach((tab) => {
+      tab.addEventListener('click', () => switchView(tab.dataset.view));
+    });
+
+    $$('.battery-option').forEach((btn) => {
+      btn.addEventListener('click', () => setEnergy(btn.dataset.energy));
+    });
+
+    setEnergy(state.energy);
+    renderGarden();
+    if (state.calmFocus) {
+      document.body.classList.add('is-calm-focus');
+      $('#calm-focus-button')?.setAttribute('aria-pressed', 'true');
+    }
     renderTasks();
   });
-})();
+}());
