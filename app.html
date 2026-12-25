@@ -10,28 +10,53 @@
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('epact_v1_theme');
+        var saved = localStorage.getItem('epact_v2_theme');
         var dark = saved ? saved === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      } catch (error) {
+      } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
     }());
   </script>
 </head>
-<body class="epact-app">
+<body class="epact-app" data-energy-aura="steady">
+  <!-- Ambient Dynamic Atmosphere & Particle Layer -->
+  <div class="ambient-aura" aria-hidden="true"></div>
+  <div class="ambient-grid-pattern" aria-hidden="true"></div>
+  <div id="spark-layer" class="spark-layer" aria-hidden="true"></div>
+
   <a class="skip-link" href="#workspace">Skip to workspace</a>
+
+  <!-- Top Glassmorphic App Bar -->
   <header class="app-header">
     <div class="app-header-inner">
-      <a class="app-brand" href="./index.html" aria-label="Epact home">🌿 Epact <span>v2</span></a>
+      <a id="brand-logo" class="app-brand" href="./index.html" aria-label="Epact home">
+        <span class="brand-leaf" aria-hidden="true">🌿</span> Epact <span class="version-pill">v2</span>
+      </a>
+
       <nav class="app-tabs" aria-label="Workspace views">
-        <button class="app-tab is-active" type="button" data-view="today" aria-current="page">Today</button>
-        <button class="app-tab" type="button" data-view="calendar">Paper Calendar</button>
-        <button class="app-tab" type="button" data-view="journal">Journal</button>
-        <button class="app-tab" type="button" data-view="notes">Notes</button>
+        <button class="app-tab is-active" type="button" data-view="today" aria-current="page">
+          <span class="tab-dot"></span>Today
+        </button>
+        <button class="app-tab" type="button" data-view="calendar">
+          <span class="tab-dot"></span>Paper Calendar
+        </button>
+        <button class="app-tab" type="button" data-view="journal">
+          <span class="tab-dot"></span>Journal
+        </button>
+        <button class="app-tab" type="button" data-view="notes">
+          <span class="tab-dot"></span>Notes
+        </button>
       </nav>
+
       <div class="app-header-actions">
-        <button id="theme-toggle" class="header-action" type="button" aria-label="Toggle dark mode" aria-pressed="false"><span aria-hidden="true">D</span> <span id="theme-label">Dark</span></button>
+        <button id="cmd-trigger" class="header-action cmd-btn" type="button" title="Quick actions (⌘K / Ctrl+K)">
+          <span>⌘K</span>
+        </button>
+        <button id="theme-toggle" class="header-action" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">Dark</span>
+        </button>
         <a class="header-action" href="./index.html">Home</a>
         <button id="logout-button" class="header-action" type="button">Log out</button>
       </div>
@@ -39,120 +64,352 @@
   </header>
 
   <div class="workspace-shell">
+    <!-- Left Tactile Control Rail -->
     <aside class="workspace-rail" aria-label="Workspace controls">
       <section class="rail-card battery-card">
-        <div class="rail-kicker">Workspace Battery Switcher</div>
+        <div class="rail-kicker">Battery Switcher</div>
         <h2>How is your battery?</h2>
         <div class="battery-switcher" role="group" aria-label="Energy mode">
-          <button type="button" class="battery-option" data-energy="low"><span aria-hidden="true">🪫</span><span><strong>Low battery</strong><small>Small, gentle wins</small></span></button>
-          <button type="button" class="battery-option is-active" data-energy="steady"><span aria-hidden="true">⚡</span><span><strong>Steady flow</strong><small>A comfortable pace</small></span></button>
-          <button type="button" class="battery-option" data-energy="deep"><span aria-hidden="true">🚀</span><span><strong>Deep focus</strong><small>Room for meaningful work</small></span></button>
+          <button type="button" class="battery-option" data-energy="low">
+            <span class="battery-icon" aria-hidden="true">🪫</span>
+            <span><strong>Low battery</strong><small>Small, gentle wins</small></span>
+          </button>
+          <button type="button" class="battery-option is-active" data-energy="steady">
+            <span class="battery-icon" aria-hidden="true">⚡</span>
+            <span><strong>Steady flow</strong><small>A comfortable pace</small></span>
+          </button>
+          <button type="button" class="battery-option" data-energy="deep">
+            <span class="battery-icon" aria-hidden="true">🚀</span>
+            <span><strong>Deep focus</strong><small>Meaningful deep work</small></span>
+          </button>
         </div>
-        <button id="show-all-tasks" class="text-button" type="button">Show all tasks <span aria-hidden="true">4</span></button>
+        <button id="show-all-tasks" class="text-button" type="button">
+          Show all tasks <span id="all-tasks-badge" class="pill-count">0</span>
+        </button>
       </section>
 
+      <!-- Living Botanical Garden Card -->
       <section class="rail-card garden-card" aria-label="Digital garden">
-        <div class="rail-kicker">Digital Garden</div>
-        <div class="garden-row"><span id="garden-plant" class="garden-plant" aria-hidden="true">🌱</span><div><strong id="garden-name">New sprout</strong><span id="xp-label">0 XP · growing gently</span></div></div>
-        <div class="xp-track" role="progressbar" aria-label="Garden growth" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0"><span id="xp-bar"></span></div>
+        <div class="rail-kicker">Living Sanctuary</div>
+        <div class="garden-stage">
+          <div class="garden-sunbeam" aria-hidden="true"></div>
+          <div id="garden-visual" class="garden-visual" aria-hidden="true"></div>
+          <div class="garden-meta">
+            <strong id="garden-name">New sprout</strong>
+            <span id="xp-label">0 XP · growing gently</span>
+          </div>
+        </div>
+        <div class="xp-track" role="progressbar" aria-label="Garden growth" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0">
+          <span id="xp-bar"></span>
+        </div>
         <p class="rail-note">XP only moves forward. Rest is always allowed.</p>
       </section>
 
+      <!-- Quick Ritual Actions -->
       <section class="rail-card rail-actions-card">
-        <button id="calm-focus-button" class="rail-action" type="button" aria-pressed="false"><span>🎯 Calm Focus (Top 3)</span><span class="key-cap">C</span></button>
-        <button id="winddown-button" class="rail-action" type="button"><span>🕊 Gentle Wind-Down</span><span aria-hidden="true">→</span></button>
-        <button id="boost-button" class="rail-action boost-action" type="button"><span>✨ Gentle Boost</span><span class="key-cap">Q</span></button>
-        <button id="radio-toggle" class="rail-action" type="button" aria-expanded="false"><span>🎧 Lo-Fi Radio</span><span class="key-cap">M</span></button>
+        <button id="calm-focus-button" class="rail-action" type="button" aria-pressed="false">
+          <span>🎯 Calm Focus (Top 3)</span><span class="key-cap">C</span>
+        </button>
+        <button id="winddown-button" class="rail-action" type="button">
+          <span>🕊 Gentle Wind-Down</span><span class="key-cap">W</span>
+        </button>
+        <button id="boost-button" class="rail-action boost-action" type="button">
+          <span>✨ Gentle Boost</span><span class="key-cap">Q</span>
+        </button>
+        <button id="radio-toggle" class="rail-action" type="button" aria-expanded="false">
+          <span>🎧 Lo-Fi Radio</span><span class="key-cap">M</span>
+        </button>
       </section>
 
       <div class="rail-footer">
-        <button id="profile-button" class="profile-button" type="button" title="Set your name"><span id="user-avatar">A</span><span id="user-label">Aerjet</span></button>
+        <button id="profile-button" class="profile-button" type="button" title="Set your name">
+          <span id="user-avatar">A</span>
+          <span id="user-label">Aerjet</span>
+        </button>
         <a href="./manifesto.html">📜 Manifesto</a>
       </div>
     </aside>
 
+    <!-- Main Workspace Viewport -->
     <main id="workspace" class="app-main">
+      <!-- VIEW 1: TODAY -->
       <section id="view-today" class="view is-active" data-view-panel="today" aria-labelledby="today-heading">
         <div class="view-heading">
-          <div><p id="today-date" class="date-line"></p><h1 id="today-heading">Welcome back 🌿</h1><p id="night-owl-message" class="night-owl-message" hidden></p></div>
-          <div class="qualitative-progress"><span id="progress-indicator">🌱 A gentle beginning</span><small id="task-summary">Your list, at your pace</small></div>
+          <div>
+            <p id="today-date" class="date-line"></p>
+            <h1 id="today-heading">Welcome back 🌿</h1>
+            <p id="night-owl-message" class="night-owl-message" hidden></p>
+          </div>
+          <div class="qualitative-progress">
+            <span id="progress-indicator">🌱 A gentle beginning</span>
+            <small id="task-summary">Your list, at your pace</small>
+          </div>
         </div>
 
         <section class="daily-spark" aria-label="Daily intention">
           <div class="spark-mark" aria-hidden="true">🌿</div>
-          <div class="spark-copy"><span class="eyebrow">Today's spark</span><h2 id="spark-nudge">Make room for what matters.</h2><p id="daily-quote">A small win is still a win.</p><label class="intent-label" for="intent-input">Today I'm showing up for…</label><input id="intent-input" class="intent-input" maxlength="80" placeholder="A little progress, no pressure" /></div>
+          <div class="spark-copy">
+            <span class="eyebrow">Today's spark</span>
+            <h2 id="spark-nudge">Make room for what matters.</h2>
+            <p id="daily-quote">A small win is still a win.</p>
+            <label class="intent-label" for="intent-input">Today I'm showing up for…</label>
+            <input id="intent-input" class="intent-input" maxlength="80" placeholder="A little progress, no pressure" />
+          </div>
         </section>
 
-        <div id="focus-callout" class="focus-callout" hidden><span id="callout-text"></span><strong id="callout-meta"></strong></div>
+        <div id="focus-callout" class="focus-callout" hidden>
+          <span id="callout-text"></span>
+          <strong id="callout-meta"></strong>
+        </div>
 
         <section class="task-section" aria-labelledby="task-list-heading">
-          <div class="section-title-row"><div><span class="eyebrow">Your workspace</span><h2 id="task-list-heading">A calm list for right now</h2></div><button id="archive-done-button" class="text-button" type="button" hidden>Archive completed</button></div>
+          <div class="section-title-row">
+            <div>
+              <span class="eyebrow">Your workspace</span>
+              <h2 id="task-list-heading">A calm list for right now</h2>
+            </div>
+            <button id="archive-done-button" class="text-button" type="button" hidden>Archive completed</button>
+          </div>
+
           <form id="task-form" class="task-form">
             <label class="sr-only" for="task-input">New task</label>
             <input id="task-input" type="text" required maxlength="240" autocomplete="off" placeholder="Add one realistic task… (N)" />
             <label class="sr-only" for="energy-select">Energy required</label>
-            <select id="energy-select"><option value="low">🪫 Low battery</option><option value="steady" selected>⚡ Steady flow</option><option value="deep">🚀 Deep focus</option></select>
+            <select id="energy-select">
+              <option value="low">🪫 Low battery</option>
+              <option value="steady" selected>⚡ Steady flow</option>
+              <option value="deep">🚀 Deep focus</option>
+            </select>
             <button class="primary-button" type="submit">Add task</button>
           </form>
+
           <div id="task-list" class="task-list" aria-live="polite"></div>
-          <div id="empty-tasks" class="empty-state"><span aria-hidden="true">🕊</span><h3>Your list is quiet.</h3><p>Add one realistic task above, or enjoy the breathing room.</p></div>
+
+          <div id="empty-tasks" class="empty-state">
+            <span aria-hidden="true">🕊</span>
+            <h3>Your list is quiet.</h3>
+            <p>Add one realistic task above, or enjoy the breathing room.</p>
+          </div>
         </section>
-        <div class="shortcut-footer"><span><strong>N</strong> new</span><span><strong>C</strong> Calm Focus</span><span><strong>1–4</strong> energy views</span><span><strong>P</strong> Paper Calendar</span><span><strong>D</strong> dark mode</span><span><strong>Q</strong> boost</span><span><strong>M</strong> radio</span></div>
+
+        <div class="shortcut-footer">
+          <span><strong>⌘K</strong> menu</span>
+          <span><strong>N</strong> new</span>
+          <span><strong>C</strong> Calm Focus</span>
+          <span><strong>1–4</strong> energy</span>
+          <span><strong>P</strong> Calendar</span>
+          <span><strong>W</strong> Wind-Down</span>
+          <span><strong>Q</strong> Boost</span>
+          <span><strong>M</strong> Radio</span>
+        </div>
       </section>
 
+      <!-- VIEW 2: PAPER CALENDAR -->
       <section id="view-calendar" class="view" data-view-panel="calendar" aria-labelledby="calendar-heading" hidden>
-        <div class="view-heading paper-heading"><div><p class="date-line">A softer way to see the days</p><h1 id="calendar-heading">Paper Calendar</h1><p>Move sticky notes between days. There are no overdue warnings here.</p></div><div class="calendar-controls"><button id="calendar-prev" class="secondary-button" type="button" aria-label="Previous month">←</button><button id="calendar-current" class="secondary-button" type="button">This month</button><button id="calendar-next" class="secondary-button" type="button" aria-label="Next month">→</button></div></div>
-        <div class="paper-toolbar"><div><strong id="calendar-month-label"></strong><span id="calendar-selection-label">Tap a sticky note, then tap a day to move it.</span></div><div class="stamp-picker" role="group" aria-label="Rubber ink stamps"><span>Stamps:</span><button type="button" data-stamp="done">🌿 DONE</button><button type="button" data-stamp="flow">✨ FLOW</button><button type="button" data-stamp="rest">🕊 REST</button></div></div>
-        <div id="calendar-loose-notes" class="loose-notes"><div class="loose-notes-heading"><strong>Loose sticky notes</strong><span>Drag them onto a day, or tap to select.</span></div><div id="loose-note-list" class="sticky-note-list"></div></div>
+        <div class="view-heading paper-heading">
+          <div>
+            <p class="date-line">A softer way to see the days</p>
+            <h1 id="calendar-heading">Paper Calendar</h1>
+            <p>Move sticky notes between days. There are no overdue warnings here.</p>
+          </div>
+          <div class="calendar-controls">
+            <button id="calendar-prev" class="secondary-button" type="button" aria-label="Previous month">←</button>
+            <button id="calendar-current" class="secondary-button" type="button">This month</button>
+            <button id="calendar-next" class="secondary-button" type="button" aria-label="Next month">→</button>
+          </div>
+        </div>
+
+        <div class="paper-toolbar">
+          <div>
+            <strong id="calendar-month-label"></strong>
+            <span id="calendar-selection-label">Select a stamp or sticky note, then click a day.</span>
+          </div>
+          <div class="stamp-picker" role="group" aria-label="Rubber ink stamps">
+            <span>Ink Stamps:</span>
+            <button type="button" data-stamp="done">🌿 DONE</button>
+            <button type="button" data-stamp="flow">✨ FLOW</button>
+            <button type="button" data-stamp="rest">🕊 REST</button>
+          </div>
+        </div>
+
+        <div id="calendar-loose-notes" class="loose-notes">
+          <div class="loose-notes-heading">
+            <strong>Loose sticky notes</strong>
+            <span>Drag onto any day, or tap to select &amp; place.</span>
+          </div>
+          <div id="loose-note-list" class="sticky-note-list"></div>
+        </div>
+
         <div id="calendar-grid" class="calendar-grid" aria-label="Monthly paper calendar"></div>
-        <p class="paper-footnote">Stamps are keepsakes, not scores. You can change your mind at any time.</p>
+        <p class="paper-footnote">Stamps are keepsakes, not scores. Click a stamped day again to lift the ink.</p>
       </section>
 
+      <!-- VIEW 3: JOURNAL -->
       <section id="view-journal" class="view" data-view-panel="journal" aria-labelledby="journal-heading" hidden>
-        <div class="view-heading paper-heading"><div><p class="date-line">Paper & ink daily reflection</p><h1 id="journal-heading">Journal</h1><p>Prompts meet you where your energy is.</p></div><label class="date-picker">Date <input id="journal-date" type="date" /></label></div>
+        <div class="view-heading paper-heading">
+          <div>
+            <p class="date-line">Paper &amp; ink daily reflection</p>
+            <h1 id="journal-heading">Journal</h1>
+            <p>Prompts meet you where your energy is.</p>
+          </div>
+          <label class="date-picker">Date <input id="journal-date" type="date" /></label>
+        </div>
+
         <div class="journal-paper">
-          <div class="journal-paper-head"><div><span class="eyebrow">A note to yourself</span><h2 id="journal-prompt-title">Low battery prompts</h2></div><span id="journal-energy-badge" class="energy-badge">🪫 Low battery</span></div>
+          <div class="journal-paper-head">
+            <div>
+              <span class="eyebrow">A note to yourself</span>
+              <h2 id="journal-prompt-title">Steady flow prompts</h2>
+            </div>
+            <span id="journal-energy-badge" class="energy-badge">⚡ Steady flow</span>
+          </div>
           <div id="journal-prompts" class="journal-prompts"></div>
           <label class="sr-only" for="journal-entry">Journal entry</label>
-          <textarea id="journal-entry" placeholder="Write whatever feels true… there is no wrong way to reflect."></textarea>
-          <div class="journal-actions"><span id="journal-save-status">Saved on this device</span><button id="journal-save" class="primary-button" type="button">Save reflection</button></div>
+          <textarea id="journal-entry" placeholder="Write whatever feels true… click any prompt above to insert it."></textarea>
+          <div class="journal-actions">
+            <span id="journal-save-status">Saved on this device</span>
+            <button id="journal-save" class="primary-button" type="button">Save reflection</button>
+          </div>
         </div>
-        <section class="completed-log" aria-labelledby="completed-log-heading"><div class="section-title-row"><div><span class="eyebrow">A quiet record</span><h2 id="completed-log-heading">Completed on this date</h2></div></div><div id="journal-completed-log" class="completed-log-list"></div></section>
+
+        <section class="completed-log" aria-labelledby="completed-log-heading">
+          <div class="section-title-row">
+            <div>
+              <span class="eyebrow">A quiet record</span>
+              <h2 id="completed-log-heading">Completed on this date</h2>
+            </div>
+          </div>
+          <div id="journal-completed-log" class="completed-log-list"></div>
+        </section>
       </section>
 
+      <!-- VIEW 4: INDEX-CARD NOTES -->
       <section id="view-notes" class="view" data-view-panel="notes" aria-labelledby="notes-heading" hidden>
-        <div class="view-heading paper-heading"><div><p class="date-line">Index-card markdown notes</p><h1 id="notes-heading">Notes</h1><p>Keep thoughts tactile, tagged, and ready to become a task.</p></div><button id="new-note-button" class="primary-button" type="button">+ New index card</button></div>
-        <div class="notes-toolbar"><label for="note-tag-filter">Filter #tags</label><input id="note-tag-filter" type="search" placeholder="#idea or #reading" /><span id="notes-count"></span></div>
+        <div class="view-heading paper-heading">
+          <div>
+            <p class="date-line">Index-card markdown notes</p>
+            <h1 id="notes-heading">Notes</h1>
+            <p>Keep thoughts tactile, tagged, and ready to become a task.</p>
+          </div>
+          <button id="new-note-button" class="primary-button" type="button">+ New index card</button>
+        </div>
+
+        <div class="notes-toolbar">
+          <label for="note-tag-filter">Filter #tags</label>
+          <input id="note-tag-filter" type="search" placeholder="#idea or #reading" />
+          <span id="notes-count"></span>
+        </div>
+
         <div class="notes-layout">
           <div id="notes-list" class="notes-list" aria-label="Saved notes"></div>
+
           <article class="note-editor">
-            <div class="note-editor-top"><label for="note-title">Title</label><input id="note-title" type="text" placeholder="Untitled index card" /></div>
+            <div class="note-editor-top">
+              <label for="note-title">Title</label>
+              <input id="note-title" type="text" placeholder="Untitled index card" />
+            </div>
             <label for="note-tldr">Low-Battery TL;DR <span>optional</span></label>
             <input id="note-tldr" type="text" placeholder="The short version for a low-energy moment" />
-            <div class="note-editor-label"><label for="note-content">Markdown</label><button id="highlight-to-task" class="text-button" type="button">Highlight to Task ↗</button></div>
-            <textarea id="note-content" placeholder="# A thought\nWrite with **markdown**, add #tags, then highlight text to make a task."></textarea>
-            <div class="note-preview-heading">Preview</div>
+            <div class="note-editor-label">
+              <label for="note-content">Markdown</label>
+              <button id="highlight-to-task" class="text-button" type="button">Highlight to Task ↗</button>
+            </div>
+            <textarea id="note-content" placeholder="# A thought&#10;Write with **markdown**, add #tags, then highlight text to make a task."></textarea>
+            <div class="note-preview-heading">Live Preview</div>
             <div id="note-preview" class="note-preview"></div>
-            <div class="note-editor-footer"><span id="note-save-status">Saved locally</span><button id="delete-note-button" class="danger-quiet-button" type="button">Delete card</button></div>
+            <div class="note-editor-footer">
+              <span id="note-save-status">Saved locally</span>
+              <button id="delete-note-button" class="danger-quiet-button" type="button">Delete card</button>
+            </div>
           </article>
         </div>
       </section>
     </main>
   </div>
 
+  <!-- Interactive Lo-Fi Radio Dock with Live Audio Canvas -->
   <aside id="radio-dock" class="radio-dock" aria-label="Lo-Fi Radio and ambient sound dock" aria-hidden="true">
-    <div class="radio-dock-head"><div><span class="eyebrow">Offline soundscape</span><h2>🎧 Lo-Fi Radio</h2></div><button id="radio-close" class="icon-button" type="button" aria-label="Close radio dock">×</button></div>
-    <div class="radio-controls"><select id="sound-select" aria-label="Ambient sound"><option value="brown">Warm brown noise</option><option value="rain">Gentle rain</option><option value="pads">Ambient pads</option><option id="chiptune-option" value="chiptune" hidden>8-bit chiptune</option></select><button id="radio-play" class="primary-button" type="button">Play</button></div>
-    <label class="volume-label" for="radio-volume">Volume <input id="radio-volume" type="range" min="0" max="100" value="35" /></label>
-    <p id="radio-status" class="radio-status">Built-in sounds work offline and follow your battery mode.</p>
-    <details class="playlist-drawer"><summary>Custom playlist drawer</summary><p>Paste a YouTube or Spotify playlist link. Links are saved only in this browser.</p><label for="playlist-url">Playlist link</label><div class="playlist-add"><input id="playlist-url" type="url" placeholder="https://youtube.com/playlist?…" /><button id="save-playlist" class="secondary-button" type="button">Save</button></div><div id="playlist-list" class="playlist-list"></div></details>
+    <div class="radio-dock-head">
+      <div>
+        <span class="eyebrow">Generative soundscape</span>
+        <h2>🎧 Lo-Fi Radio</h2>
+      </div>
+      <button id="radio-close" class="icon-button" type="button" aria-label="Close radio dock">×</button>
+    </div>
+
+    <canvas id="radio-visualizer" class="radio-visualizer" width="280" height="48" aria-hidden="true"></canvas>
+
+    <div class="radio-controls">
+      <select id="sound-select" aria-label="Ambient sound">
+        <option value="brown">Warm brown noise</option>
+        <option value="rain">Gentle rain &amp; droplets</option>
+        <option value="pads">Dreamy ambient pads</option>
+        <option id="chiptune-option" value="chiptune" hidden>👾 8-bit chiptune</option>
+      </select>
+      <button id="radio-play" class="primary-button" type="button">Play</button>
+    </div>
+
+    <label class="volume-label" for="radio-volume">
+      Volume <input id="radio-volume" type="range" min="0" max="100" value="35" />
+    </label>
+    <p id="radio-status" class="radio-status">Synthesized offline via Web Audio API.</p>
+
+    <details class="playlist-drawer">
+      <summary>Custom playlist drawer</summary>
+      <p>Save YouTube or Spotify links locally in your browser.</p>
+      <label for="playlist-url">Playlist link</label>
+      <div class="playlist-add">
+        <input id="playlist-url" type="url" placeholder="https://youtube.com?…" />
+        <button id="save-playlist" class="secondary-button" type="button">Save</button>
+      </div>
+      <div id="playlist-list" class="playlist-list"></div>
+    </details>
   </aside>
 
+  <!-- Gentle Boost Fortune Slip -->
   <div id="boost-slip" class="boost-slip" role="dialog" aria-modal="false" aria-labelledby="boost-title" hidden>
-    <button id="boost-close" class="icon-button" type="button" aria-label="Close Gentle Boost">×</button><span class="eyebrow">A fortune for your battery</span><h2 id="boost-title">✨ Gentle Boost</h2><p id="boost-quote"></p><button id="boost-speak" class="secondary-button" type="button">Speak this gently</button>
+    <button id="boost-close" class="icon-button" type="button" aria-label="Close Gentle Boost">×</button>
+    <span class="eyebrow">A fortune for your battery</span>
+    <h2 id="boost-title">✨ Gentle Boost</h2>
+    <p id="boost-quote"></p>
+    <button id="boost-speak" class="secondary-button" type="button">Speak this gently</button>
   </div>
+
+  <!-- Fullscreen Guided Wind-Down Sanctuary Modal -->
+  <div id="winddown-modal" class="winddown-overlay" role="dialog" aria-modal="true" aria-labelledby="winddown-title" hidden>
+    <div class="winddown-card">
+      <button id="winddown-close" class="icon-button winddown-close" type="button" aria-label="Close Wind-Down">×</button>
+      <span class="eyebrow">End-of-day decompression</span>
+      <h2 id="winddown-title">🕊 Gentle Wind-Down</h2>
+      <p class="winddown-sub">You did enough today. Any unfinished tasks will wait peacefully for tomorrow without guilt.</p>
+
+      <div class="breath-stage">
+        <div id="breath-orb" class="breath-orb">
+          <span id="breath-phase">Breathe in</span>
+        </div>
+      </div>
+
+      <div class="winddown-actions">
+        <button id="winddown-rollover" class="primary-button" type="button">Roll unfinished tasks to tomorrow 🌿</button>
+        <button id="winddown-done" class="secondary-button" type="button">Return to workspace</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Command Palette (⌘K / Ctrl+K) -->
+  <div id="cmd-palette" class="cmd-overlay" role="dialog" aria-modal="true" aria-label="Quick workspace commands" hidden>
+    <div class="cmd-dialog">
+      <div class="cmd-header">
+        <span aria-hidden="true">🌿</span>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Type a command or jump to a view…" autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmd-list" class="cmd-list" role="listbox"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <div id="spark-layer" class="spark-layer" aria-hidden="true"></div>
   <script src="./app.js"></script>
 </body>
 </html>
+
