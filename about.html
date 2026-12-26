@@ -3,26 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — Epact</title>
+  <title>About — epact</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     /* =========================================
-       Epact Observatory System — 100% Flat & High-Contrast
+       epact Study Brand System (Evernote-Style)
        ========================================= */
     :root {
       --canvas-white: #FFFFFF;
-      --surface-tint: #F8FAFC;
-      --observatory-navy: #0F1E3D;
-      --observatory-navy-hover: #172B56;
-      --carbon-black: #090A0D;
-      --ink-muted: #475569;
-      --border-hairline: #E2E8F0;
-      --border-ink: #090A0D;
+      --study-cream: #F9F6F2;
+      --cream-hover: #F2EDE6;
+      --carbon-charcoal: #141414;
+      --ink-muted: #525252;
+      --signal-green: #00A82D;
+      --signal-green-hover: #008F26;
+      --signal-green-tint: rgba(0, 168, 45, 0.08);
+      --electric-lime: #94E130;
+      --electric-lime-tint: rgba(148, 225, 48, 0.28);
+      --border-paper: #E6E1D8;
+      --border-strong: #D4CEC4;
 
-      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-ui: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Figtree", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 
       --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
       --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
@@ -34,8 +38,8 @@
 
     html {
       background-color: var(--canvas-white);
-      color: var(--carbon-black);
-      font-family: var(--font-ui);
+      color: var(--carbon-charcoal);
+      font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
@@ -43,48 +47,49 @@
     body {
       margin: 0;
       background-color: var(--canvas-white);
-      color: var(--carbon-black);
+      color: var(--carbon-charcoal);
       line-height: 1.65;
     }
 
     /* =========================================
-       Minimal Eclipse Lockup
-       Clear space = 1x width of lowercase 'e' (~0.58em)
+       "Study Notebook" Logo Lockup
        ========================================= */
     .epact-lockup {
       display: inline-flex;
       align-items: center;
-      gap: 0.58em;
-      padding: 0.58em;
-      margin: -0.58em;
+      gap: 0.6rem;
       text-decoration: none;
-      color: var(--carbon-black);
+      color: var(--carbon-charcoal);
     }
 
-    .eclipse-mark {
-      width: 28px;
-      height: 28px;
+    .notebook-mark {
+      width: 30px;
+      height: 30px;
       flex-shrink: 0;
       display: block;
-      border-radius: 6px;
-      transition: transform 0.25s var(--ease-snappy);
+      border-radius: 7px;
+      transition: transform 0.22s var(--ease-snappy);
     }
 
-    .eclipse-mark .eclipse-shadow {
-      transition: transform 0.35s var(--ease-settle);
+    .notebook-mark .bookmark-tab {
+      transition: transform 0.28s var(--ease-settle);
     }
 
-    .epact-lockup:hover .eclipse-mark .eclipse-shadow {
-      transform: translate(-2px, 2px);
+    .epact-lockup:hover .notebook-mark {
+      transform: translateY(-1px);
+    }
+
+    .epact-lockup:hover .notebook-mark .bookmark-tab {
+      transform: translateY(2px);
     }
 
     .epact-wordmark {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1.38rem;
-      letter-spacing: -0.03em;
+      font-size: 1.42rem;
+      letter-spacing: -0.02em;
       line-height: 1;
-      color: var(--carbon-black);
+      color: var(--carbon-charcoal);
       text-transform: lowercase;
     }
 
@@ -97,7 +102,7 @@
       z-index: 40;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-paper);
     }
 
     .header-inner {
@@ -117,7 +122,7 @@
     }
 
     .nav-link {
-      font-family: var(--font-ui);
+      font-family: var(--font-body);
       font-size: 0.9rem;
       font-weight: 500;
       color: var(--ink-muted);
@@ -131,85 +136,88 @@
     }
 
     .nav-link:hover {
-      color: var(--carbon-black);
-      background: var(--surface-tint);
+      color: var(--carbon-charcoal);
+      background: var(--study-cream);
     }
 
     .nav-link[aria-current="page"] {
-      color: var(--observatory-navy);
-      background: #EEF2F6;
+      color: var(--signal-green);
+      background: var(--signal-green-tint);
       font-weight: 500;
     }
 
     .nav-divider {
       width: 1px;
       height: 16px;
-      background: var(--border-hairline);
+      background: var(--border-paper);
       margin: 0 0.4rem;
     }
 
     .nav-btn {
-      font-family: var(--font-ui);
-      font-size: 0.88rem;
-      font-weight: 500;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
       color: var(--canvas-white);
-      background-color: var(--observatory-navy);
-      border: 1px solid var(--observatory-navy);
-      padding: 0.46rem 0.95rem;
-      border-radius: 6px;
+      background-color: var(--signal-green);
+      border: none;
+      padding: 0.48rem 0.95rem;
+      border-radius: 7px;
       cursor: pointer;
       transition: background-color 0.15s ease;
     }
 
     .nav-btn:hover {
-      background-color: var(--observatory-navy-hover);
+      background-color: var(--signal-green-hover);
     }
 
     /* =========================================
-       Editorial Layout
+       Editorial Study Layout
        ========================================= */
     .page-wrap {
-      max-width: 640px;
+      max-width: 650px;
       margin: 0 auto;
       padding: 4.5rem 1.5rem 6rem;
     }
 
     .page-header {
-      margin-bottom: 3.25rem;
+      margin-bottom: 3rem;
     }
 
-    .kicker {
+    .study-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-ui);
+      gap: 0.45rem;
+      font-family: var(--font-display);
       font-size: 0.78rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--observatory-navy);
-      margin-bottom: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--carbon-charcoal);
+      background-color: var(--electric-lime-tint);
+      border: 1px solid rgba(148, 225, 48, 0.55);
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
     }
 
-    .kicker-mark {
+    .study-pill-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background-color: var(--observatory-navy);
+      background-color: var(--signal-green);
     }
 
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.2rem, 5vw, 2.9rem);
+      font-size: clamp(2.15rem, 4.8vw, 2.85rem);
       font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      color: var(--carbon-black);
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--carbon-charcoal);
       margin: 0 0 1.1rem;
     }
 
     .lead {
-      font-family: var(--font-ui);
+      font-family: var(--font-body);
       font-size: 1.12rem;
       font-weight: 400;
       line-height: 1.65;
@@ -219,30 +227,31 @@
 
     h2 {
       font-family: var(--font-display);
-      font-size: 1.38rem;
+      font-size: 1.4rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--carbon-black);
+      letter-spacing: -0.015em;
+      color: var(--carbon-charcoal);
       margin: 3.25rem 0 0.85rem;
     }
 
     p {
-      font-family: var(--font-ui);
+      font-family: var(--font-body);
       font-size: 1.01rem;
       font-weight: 400;
       line-height: 1.75;
-      color: var(--carbon-black);
+      color: var(--carbon-charcoal);
       margin: 0 0 1.25rem;
     }
 
     /* =========================================
-       Interactive Energy Sandbox (Flat & High-Contrast)
+       Interactive Study Notebook Sandbox
        ========================================= */
-    .product-sandbox {
+    .notebook-sandbox {
       margin: 2rem 0 2.75rem;
-      border: 1px solid var(--border-ink);
-      border-radius: 8px;
+      border: 1px solid var(--border-paper);
+      border-radius: 12px;
       background: var(--canvas-white);
+      box-shadow: 0 2px 10px rgba(20, 20, 20, 0.03);
       overflow: hidden;
     }
 
@@ -252,88 +261,93 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.75rem;
-      padding: 0.8rem 1.1rem;
-      background: var(--surface-tint);
-      border-bottom: 1px solid var(--border-hairline);
+      padding: 0.85rem 1.15rem;
+      background: var(--study-cream);
+      border-bottom: 1px solid var(--border-paper);
     }
 
     .sandbox-title {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--carbon-black);
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--carbon-charcoal);
     }
 
-    .segmented-control {
+    .tag-filter-group {
       position: relative;
       display: inline-flex;
-      background: #E2E8F0;
+      background: #ECE7DF;
       padding: 3px;
-      border-radius: 6px;
+      border-radius: 8px;
     }
 
-    .segment-thumb {
+    .tag-glider {
       position: absolute;
       top: 3px;
       left: 3px;
       height: calc(100% - 6px);
-      background: var(--observatory-navy);
-      border-radius: 4px;
+      background: var(--signal-green);
+      border-radius: 6px;
       transition: transform 0.28s var(--ease-settle), width 0.28s var(--ease-settle);
       pointer-events: none;
     }
 
-    .segment-btn {
+    .tag-btn {
       position: relative;
       z-index: 1;
       border: none;
       background: transparent;
-      padding: 0.32rem 0.72rem;
-      font-family: var(--font-ui);
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--carbon-black);
+      padding: 0.32rem 0.74rem;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
       cursor: pointer;
       transition: color 0.18s ease;
     }
 
-    .segment-btn[aria-pressed="true"] {
+    .tag-btn:hover {
+      color: var(--carbon-charcoal);
+    }
+
+    .tag-btn[aria-pressed="true"] {
       color: var(--canvas-white);
     }
 
-    .task-row {
+    .note-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.85rem 1.1rem;
-      border-bottom: 1px solid var(--border-hairline);
+      padding: 0.9rem 1.15rem;
+      border-bottom: 1px solid var(--border-paper);
       cursor: pointer;
       transition: opacity 0.2s ease, background-color 0.15s ease;
     }
 
-    .task-row:last-child {
+    .note-row:last-child {
       border-bottom: none;
     }
 
-    .task-row:hover {
-      background-color: var(--surface-tint);
+    .note-row:hover {
+      background-color: #FCFBF9;
     }
 
-    .task-row.is-dimmed {
-      opacity: 0.3;
+    .note-row.is-dimmed {
+      opacity: 0.34;
     }
 
-    .task-row-left {
+    .note-row-left {
       display: flex;
       align-items: center;
       gap: 0.75rem;
     }
 
-    .observatory-check {
-      width: 17px;
-      height: 17px;
-      border-radius: 4px;
-      border: 1.5px solid var(--carbon-black);
+    .green-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -342,9 +356,9 @@
       transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.2s var(--ease-snappy);
     }
 
-    .observatory-check svg {
-      width: 10px;
-      height: 10px;
+    .green-check svg {
+      width: 11px;
+      height: 11px;
       stroke: var(--canvas-white);
       stroke-width: 2.5;
       fill: none;
@@ -352,84 +366,92 @@
       transition: opacity 0.15s ease;
     }
 
-    .task-row.is-done .observatory-check {
-      background-color: var(--observatory-navy);
-      border-color: var(--observatory-navy);
+    .note-row.is-mastered .green-check {
+      background-color: var(--signal-green);
+      border-color: var(--signal-green);
       transform: scale(1.06);
     }
 
-    .task-row.is-done .observatory-check svg {
+    .note-row.is-mastered .green-check svg {
       opacity: 1;
     }
 
-    .task-row.is-done .task-name {
+    .note-row.is-mastered .note-name {
       color: var(--ink-muted);
       text-decoration: line-through;
     }
 
-    .task-name {
+    .note-name {
+      font-family: var(--font-body);
       font-size: 0.94rem;
-      font-weight: 400;
-      color: var(--carbon-black);
-    }
-
-    .energy-tag {
-      font-size: 0.74rem;
       font-weight: 500;
-      padding: 0.18rem 0.55rem;
-      border-radius: 4px;
-      white-space: nowrap;
-      border: 1px solid var(--border-hairline);
-      color: var(--carbon-black);
-      background: var(--surface-tint);
+      color: var(--carbon-charcoal);
     }
 
-    .energy-tag.high {
-      background: var(--observatory-navy);
-      border-color: var(--observatory-navy);
-      color: var(--canvas-white);
+    .study-tag {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.2rem 0.58rem;
+      border-radius: 5px;
+      white-space: nowrap;
     }
+
+    .study-tag.light  { background: var(--electric-lime-tint); color: var(--carbon-charcoal); }
+    .study-tag.review { background: var(--signal-green-tint); color: var(--signal-green); }
+    .study-tag.deep   { background: var(--study-cream); border: 1px solid var(--border-paper); color: var(--carbon-charcoal); }
 
     .sandbox-footer {
-      padding: 0.6rem 1.1rem;
-      background: var(--surface-tint);
-      border-top: 1px solid var(--border-hairline);
+      padding: 0.65rem 1.15rem;
+      background: var(--study-cream);
+      border-top: 1px solid var(--border-paper);
       font-size: 0.78rem;
+      font-weight: 500;
       color: var(--ink-muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--electric-lime);
+      color: var(--carbon-charcoal);
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.16rem 0.52rem;
+      border-radius: 4px;
+    }
+
     /* =========================================
-       Editorial Principles Table
+       Study Principles (Warm Paper Rows)
        ========================================= */
     .principles {
       margin: 1.75rem 0 2.5rem;
-      border-top: 1px solid var(--border-ink);
+      border-top: 1px solid var(--border-paper);
     }
 
     .principle-item {
       padding: 1.35rem 0;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-paper);
       display: grid;
-      grid-template-columns: 175px 1fr;
+      grid-template-columns: 185px 1fr;
       gap: 1rem;
       align-items: baseline;
     }
 
-    .principle-item:last-child {
-      border-bottom-color: var(--border-ink);
-    }
-
     .principle-title {
       font-family: var(--font-display);
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
-      color: var(--carbon-black);
+      color: var(--carbon-charcoal);
     }
 
     .principle-desc {
+      font-family: var(--font-body);
       font-size: 0.96rem;
       line-height: 1.65;
       color: var(--ink-muted);
@@ -437,63 +459,57 @@
     }
 
     /* =========================================
-       Etymology Callout (Observatory Navy + Minimal Eclipse)
+       Study Cream Etymology Callout
        ========================================= */
     .etymology-block {
       margin: 1.5rem 0 2rem;
-      padding: 1.4rem 1.5rem;
-      background: var(--observatory-navy);
-      color: var(--canvas-white);
-      border-radius: 8px;
+      padding: 1.45rem 1.6rem;
+      background: var(--study-cream);
+      border: 1px solid var(--border-paper);
+      border-left: 3.5px solid var(--signal-green);
+      border-radius: 10px;
       display: flex;
       align-items: center;
       gap: 1.25rem;
     }
 
-    .etymology-eclipse {
+    .etymology-icon {
       width: 44px;
       height: 44px;
       flex-shrink: 0;
       display: block;
     }
 
-    .etymology-eclipse .eclipse-moon {
-      animation: eclipseDrift 7s ease-in-out infinite alternate;
-    }
-
-    @keyframes eclipseDrift {
-      0%   { transform: translate(0px, 0px); }
-      100% { transform: translate(-4px, 4px); }
-    }
-
     .etymology-block p {
       margin: 0;
       font-size: 0.98rem;
       line-height: 1.65;
-      color: var(--canvas-white);
+      color: var(--carbon-charcoal);
     }
 
     /* =========================================
-       Creator Sign-off
+       Creator Index Card (Study Cream Surface)
        ========================================= */
-    .maker-note {
+    .maker-card {
       margin-top: 3.5rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border-hairline);
+      padding: 1.65rem;
+      background: var(--study-cream);
+      border: 1px solid var(--border-paper);
+      border-radius: 12px;
       display: flex;
       align-items: flex-start;
       gap: 1.15rem;
     }
 
     .maker-monogram {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      background: var(--observatory-navy);
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      background: var(--signal-green);
       color: var(--canvas-white);
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -502,57 +518,58 @@
 
     .maker-content h3 {
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
       margin: 0 0 0.35rem;
-      color: var(--carbon-black);
+      color: var(--carbon-charcoal);
     }
 
     .maker-content p {
       font-size: 0.94rem;
       color: var(--ink-muted);
       line-height: 1.65;
-      margin: 0 0 0.9rem;
+      margin: 0 0 0.95rem;
     }
 
     .maker-actions {
       display: flex;
       align-items: center;
       gap: 1.25rem;
+      flex-wrap: wrap;
     }
 
-    .text-link {
+    .green-link {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
+      font-family: var(--font-display);
       font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--observatory-navy);
+      font-weight: 600;
+      color: var(--signal-green);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .green-link:hover {
+      color: var(--signal-green-hover);
       text-decoration: underline;
       text-underline-offset: 3px;
-      transition: opacity 0.15s ease;
     }
 
-    .text-link:hover {
-      opacity: 0.72;
-    }
-
-    .text-link.secondary {
+    .green-link.secondary {
       color: var(--ink-muted);
-      text-decoration: none;
     }
 
-    .text-link.secondary:hover {
-      color: var(--carbon-black);
-      opacity: 1;
+    .green-link.secondary:hover {
+      color: var(--carbon-charcoal);
     }
 
     /* =========================================
        Footer
        ========================================= */
     footer {
-      border-top: 1px solid var(--border-hairline);
-      background: var(--canvas-white);
+      border-top: 1px solid var(--border-paper);
+      background: var(--study-cream);
       padding: 3.5rem 1.5rem;
     }
 
@@ -569,7 +586,7 @@
       font-size: 0.88rem;
       color: var(--ink-muted);
       margin: 0.85rem 0 0.6rem;
-      max-width: 240px;
+      max-width: 250px;
       line-height: 1.55;
     }
 
@@ -596,7 +613,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--carbon-black);
+      color: var(--carbon-charcoal);
       margin: 0 0 0.25rem;
     }
 
@@ -608,7 +625,7 @@
     }
 
     .footer-col a:hover {
-      color: var(--carbon-black);
+      color: var(--signal-green);
     }
 
     @keyframes quietEnter {
@@ -621,10 +638,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .page-header, .etymology-eclipse .eclipse-moon {
+      .page-header {
         animation: none !important;
       }
-      .segment-thumb, .eclipse-mark .eclipse-shadow, .observatory-check {
+      .tag-glider, .notebook-mark, .notebook-mark .bookmark-tab, .green-check {
         transition: none !important;
       }
     }
@@ -632,7 +649,7 @@
     @media (max-width: 640px) {
       .page-wrap { padding-top: 3rem; }
       .principle-item { grid-template-columns: 1fr; gap: 0.35rem; }
-      .etymology-block, .maker-note { flex-direction: column; }
+      .etymology-block, .maker-card { flex-direction: column; }
       header nav .nav-link:not([aria-current="page"]) { display: none; }
     }
   </style>
@@ -642,156 +659,162 @@
   <!-- Top Navigation -->
   <header>
     <div class="header-inner">
-      <a href="index.html" class="epact-lockup" aria-label="Epact home">
-        <!-- Minimal Eclipse Icon Mark -->
-        <svg class="eclipse-mark" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org" aria-hidden="true">
-          <rect width="100" height="100" rx="18" fill="#0F1E3D"/>
-          <circle cx="46" cy="54" r="24" fill="#FFFFFF"/>
-          <circle class="eclipse-shadow" cx="62" cy="38" r="19" fill="#090A0D"/>
+      <!-- Study Notebook Logo Lockup -->
+      <a href="index.html" class="epact-lockup" aria-label="epact home">
+        <svg class="notebook-mark" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org" aria-hidden="true">
+          <!-- Evernote Signal Green Rounded Square -->
+          <rect width="100" height="100" rx="22" fill="#00A82D"/>
+          <!-- Crisp Pure White Folded Page -->
+          <path d="M27 20 H59 L73 34 V80 H27 Z" fill="#FFFFFF"/>
+          <!-- Subtle Folded Corner Crease -->
+          <path d="M59 20 V34 H73 Z" fill="#D9F5E0"/>
+          <!-- Electric Lime Bookmark Tab -->
+          <path class="bookmark-tab" d="M36 20 H47 V42 L41.5 37.5 L36 42 Z" fill="#94E130"/>
         </svg>
         <span class="epact-wordmark">epact</span>
       </a>
 
       <nav aria-label="Main navigation">
         <a href="about.html" class="nav-link" aria-current="page">About</a>
-        <a href="features.html" class="nav-link">Features</a>
-        <a href="pricing.html" class="nav-link">Pricing</a>
+        <a href="features.html" class="nav-link">Notebooks</a>
+        <a href="pricing.html" class="nav-link">Free Forever</a>
         <div class="nav-divider" aria-hidden="true"></div>
         <button type="button" class="nav-link">Log in</button>
-        <button type="button" class="nav-btn">Get Epact free</button>
+        <button type="button" class="nav-btn">+ New Note</button>
       </nav>
     </div>
   </header>
 
-  <!-- Main Editorial Content -->
+  <!-- Main Study Editorial Content -->
   <main class="page-wrap">
     <div class="page-header">
-      <div class="kicker">
-        <span class="kicker-mark" aria-hidden="true"></span>
-        <span>About Epact</span>
+      <div class="study-pill">
+        <span class="study-pill-dot" aria-hidden="true"></span>
+        <span>Limitless Study Workspace</span>
       </div>
-      <h1>A calmer way to get things done.</h1>
+      <h1>A calmer way to organize your notes and revision.</h1>
       <p class="lead">
-        Epact is an independent productivity app built around a simple idea: your daily to-do list should respect your real energy levels.
+        epact is an independent study notebook built around a simple promise: unlimited notes, flashcards, and energy-matched revision—with zero paywalls or device limits.
       </p>
     </div>
 
     <section>
-      <h2>The problem with traditional to-do apps</h2>
+      <h2>Why we built epact</h2>
       <p>
-        Most productivity tools treat every hour of your day—and every day of your week—as identical. They assume you wake up at 100% battery every morning, ready to tackle complex work on a strict schedule.
+        Students shouldn't hit a paywall the week before exams just because they created one too many notebooks or opened their lecture notes on a second device.
       </p>
       <p>
-        When life gets in the way, those tools punish you with bright red overdue badges, broken streaks, and an ever-growing backlog that makes you want to close the tab altogether.
-      </p>
-
-      <h2>How Epact is different</h2>
-      <p>
-        Instead of sorting tasks purely by deadlines or arbitrary priority flags, Epact asks how much energy you actually have right now—and surfaces only the tasks that fit.
+        At the same time, traditional study planners assume you have the exact same focus every single evening—punishing tired days with bright red overdue alerts and broken streaks.
       </p>
 
-      <!-- Interactive Energy Filter Sandbox -->
-      <div class="product-sandbox" role="region" aria-label="Energy filter preview">
+      <h2>Study at your actual energy level</h2>
+      <p>
+        epact pairs distraction-free notebooks with energy-aware study tags, so you can match light flashcard reviews to tired evenings and save heavy problem sets for when your focus is sharp.
+      </p>
+
+      <!-- Interactive Study Notebook Sandbox -->
+      <div class="notebook-sandbox" role="region" aria-label="Study notebook preview">
         <div class="sandbox-bar">
-          <span class="sandbox-title">Current energy</span>
-          <div class="segmented-control" role="group" aria-label="Filter tasks by energy">
-            <div class="segment-thumb" id="segmentThumb" aria-hidden="true"></div>
-            <button type="button" class="segment-btn" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="segment-btn" data-filter="low" aria-pressed="false">Low</button>
-            <button type="button" class="segment-btn" data-filter="mid" aria-pressed="false">Steady</button>
-            <button type="button" class="segment-btn" data-filter="high" aria-pressed="false">High</button>
+          <span class="sandbox-title">Current study energy</span>
+          <div class="tag-filter-group" role="group" aria-label="Filter study tasks by energy">
+            <div class="tag-glider" id="tagGlider" aria-hidden="true"></div>
+            <button type="button" class="tag-btn" data-filter="all" aria-pressed="true">All Notes</button>
+            <button type="button" class="tag-btn" data-filter="light" aria-pressed="false">Low</button>
+            <button type="button" class="tag-btn" data-filter="review" aria-pressed="false">Steady</button>
+            <button type="button" class="tag-btn" data-filter="deep" aria-pressed="false">High</button>
           </div>
         </div>
 
-        <div class="task-rows">
-          <div class="task-row" data-energy="low" role="button" tabindex="0" aria-pressed="false">
-            <div class="task-row-left">
-              <span class="observatory-check" aria-hidden="true">
+        <div class="note-rows">
+          <div class="note-row" data-energy="light" role="button" tabindex="0" aria-pressed="false">
+            <div class="note-row-left">
+              <span class="green-check" aria-hidden="true">
                 <svg viewBox="0 0 12 12"><polyline points="2.5 6.5 5 9 9.5 3.5"/></svg>
               </span>
-              <span class="task-name">Water the houseplants &amp; clear desk</span>
+              <span class="note-name">Skim 10 biology terminology flashcards</span>
             </div>
-            <span class="energy-tag low">Low</span>
+            <span class="study-tag light">Light Review</span>
           </div>
 
-          <div class="task-row" data-energy="mid" role="button" tabindex="0" aria-pressed="false">
-            <div class="task-row-left">
-              <span class="observatory-check" aria-hidden="true">
+          <div class="note-row" data-energy="review" role="button" tabindex="0" aria-pressed="false">
+            <div class="note-row-left">
+              <span class="green-check" aria-hidden="true">
                 <svg viewBox="0 0 12 12"><polyline points="2.5 6.5 5 9 9.5 3.5"/></svg>
               </span>
-              <span class="task-name">Reply to client emails &amp; review notes</span>
+              <span class="note-name">Summarize Lecture 4 constitutional history notes</span>
             </div>
-            <span class="energy-tag mid">Steady</span>
+            <span class="study-tag review">Active Recall</span>
           </div>
 
-          <div class="task-row" data-energy="high" role="button" tabindex="0" aria-pressed="false">
-            <div class="task-row-left">
-              <span class="observatory-check" aria-hidden="true">
+          <div class="note-row" data-energy="deep" role="button" tabindex="0" aria-pressed="false">
+            <div class="note-row-left">
+              <span class="green-check" aria-hidden="true">
                 <svg viewBox="0 0 12 12"><polyline points="2.5 6.5 5 9 9.5 3.5"/></svg>
               </span>
-              <span class="task-name">Architect v2 database schema</span>
+              <span class="note-name">Complete timed past-paper problem set</span>
             </div>
-            <span class="energy-tag high">High</span>
+            <span class="study-tag deep">Deep Focus</span>
           </div>
         </div>
 
         <div class="sandbox-footer">
-          <span id="sandboxStatus" aria-live="polite">Showing 3 tasks</span>
-          <span>Click a task to complete</span>
+          <span id="sandboxStatus" aria-live="polite">Showing 3 study items</span>
+          <span class="streak-badge" id="masteredCount">0 mastered</span>
         </div>
       </div>
 
       <div class="principles">
         <div class="principle-item">
-          <div class="principle-title">Energy-first planning</div>
+          <div class="principle-title">Unlimited notebooks</div>
           <p class="principle-desc">
-            Match low-effort chores to tired afternoons and save deep work for when your focus is sharp.
+            Create as many subject folders, lecture notes, and revision decks as you need across every device without hitting a paywall.
           </p>
         </div>
 
         <div class="principle-item">
-          <div class="principle-title">Zero guilt</div>
+          <div class="principle-title">Energy-first revision</div>
           <p class="principle-desc">
-            Unfinished tasks roll forward quietly to the next day without red warning labels or broken streaks.
+            Tag notes by mental effort so low-energy afternoons still move your revision forward without burnout.
           </p>
         </div>
 
         <div class="principle-item">
-          <div class="principle-title">Intentional simplicity</div>
+          <div class="principle-title">Zero guilt rollovers</div>
           <p class="principle-desc">
-            No bloated dashboards, complicated setups, or features you never asked for.
+            Unfinished revision topics roll quietly into tomorrow’s notebook without red warning badges or shame.
           </p>
         </div>
       </div>
 
-      <h2>What “Epact” means</h2>
+      <h2>What “epact” means</h2>
       <div class="etymology-block">
-        <svg class="etymology-eclipse" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org" aria-hidden="true">
-          <circle cx="21" cy="27" r="13" fill="#FFFFFF"/>
-          <circle class="eclipse-moon" cx="31" cy="17" r="10.5" fill="#090A0D"/>
+        <svg class="etymology-icon" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org" aria-hidden="true">
+          <rect width="48" height="48" rx="11" fill="#00A82D"/>
+          <path d="M13 10 H29 L35 16 V38 H13 Z" fill="#FFFFFF"/>
+          <path d="M18 10 H24 V21 L21 18.5 L18 21 Z" fill="#94E130"/>
         </svg>
         <p>
           Historically, an <em>epact</em> measures the difference between solar and lunar cycles—aligning two distinct natural rhythms into harmony.
         </p>
       </div>
       <p>
-        That is what this app aims to do for your work: align what needs to get done with your natural human rhythm, rather than forcing you to run like a machine.
+        That is what epact brings to studying: aligning your revision schedule with your natural human energy, rather than forcing you to cram like a machine.
       </p>
 
-      <!-- Creator Sign-off -->
-      <div class="maker-note">
+      <!-- Creator Index Card -->
+      <div class="maker-card">
         <div class="maker-monogram" aria-hidden="true">A</div>
         <div class="maker-content">
           <h3>Built by Aerjet</h3>
           <p>
-            Hi, I’m Aerjet. I started building Epact because I wanted a quiet, everyday workspace that actually worked on low-energy days too. Version 1 is designed and coded independently with speed and simplicity at its core.
+            Hi, I’m Aerjet. I started building epact because students deserve a fast, warm, Evernote-style study workspace without subscription lock-in or bloated features.
           </p>
           <div class="maker-actions">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-link">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="green-link">
               GitHub (@Aerjet) ↗
             </a>
-            <a href="index.html" class="text-link secondary">
-              ← Back to home
+            <a href="index.html" class="green-link secondary">
+              ← Back to notebooks
             </a>
           </div>
         </div>
@@ -803,31 +826,32 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <a href="index.html" class="epact-lockup" aria-label="Epact home">
-          <svg class="eclipse-mark" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org" aria-hidden="true">
-            <rect width="100" height="100" rx="18" fill="#0F1E3D"/>
-            <circle cx="46" cy="54" r="24" fill="#FFFFFF"/>
-            <circle class="eclipse-shadow" cx="62" cy="38" r="19" fill="#090A0D"/>
+        <a href="index.html" class="epact-lockup" aria-label="epact home">
+          <svg class="notebook-mark" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org" aria-hidden="true">
+            <rect width="100" height="100" rx="22" fill="#00A82D"/>
+            <path d="M27 20 H59 L73 34 V80 H27 Z" fill="#FFFFFF"/>
+            <path d="M59 20 V34 H73 Z" fill="#D9F5E0"/>
+            <path class="bookmark-tab" d="M36 20 H47 V42 L41.5 37.5 L36 42 Z" fill="#94E130"/>
           </svg>
           <span class="epact-wordmark">epact</span>
         </a>
-        <p>Calm, energy-aware productivity for everyday life.</p>
-        <span class="copyright">© 2026 Epact · Created by Aerjet</span>
+        <p>Unlimited, energy-aware study notes and revision for everyday life.</p>
+        <span class="copyright">© 2026 epact · Created by Aerjet</span>
       </div>
 
       <div class="footer-links">
         <div class="footer-col">
-          <h5>Product</h5>
-          <a href="index.html#how-it-works">How it works</a>
-          <a href="features.html">Features</a>
-          <a href="pricing.html">Pricing</a>
+          <h5>Workspace</h5>
+          <a href="index.html#notebooks">Notebooks</a>
+          <a href="features.html">Flashcards</a>
+          <a href="pricing.html">Free Limits</a>
           <a href="changelog.html">Changelog</a>
         </div>
         <div class="footer-col">
-          <h5>Company</h5>
+          <h5>Project</h5>
           <a href="about.html">About</a>
-          <a href="manifesto.html">Manifesto</a>
-          <a href="blog.html">Blog</a>
+          <a href="manifesto.html">Study Guide</a>
+          <a href="blog.html">Updates</a>
           <a href="contact.html">Contact</a>
         </div>
         <div class="footer-col">
@@ -842,29 +866,30 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const buttons = document.querySelectorAll(".segment-btn");
-      const thumb = document.getElementById("segmentThumb");
-      const rows = document.querySelectorAll(".task-row");
+      const buttons = document.querySelectorAll(".tag-btn");
+      const glider = document.getElementById("tagGlider");
+      const rows = document.querySelectorAll(".note-row");
       const status = document.getElementById("sandboxStatus");
+      const masteredBadge = document.getElementById("masteredCount");
 
       const statusLabels = {
-        all: "Showing 3 tasks",
-        low: "1 task matching low energy",
-        mid: "1 task matching steady energy",
-        high: "1 task matching high energy"
+        all: "Showing 3 study items",
+        light: "1 light review item",
+        review: "1 active recall note",
+        deep: "1 deep focus problem set"
       };
 
-      function syncThumb(activeBtn) {
-        if (!thumb || !activeBtn) return;
-        thumb.style.width = `${activeBtn.offsetWidth}px`;
-        thumb.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
+      function syncGlider(activeBtn) {
+        if (!glider || !activeBtn) return;
+        glider.style.width = `${activeBtn.offsetWidth}px`;
+        glider.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
       }
 
-      const initial = document.querySelector('.segment-btn[aria-pressed="true"]');
+      const initial = document.querySelector('.tag-btn[aria-pressed="true"]');
       if (initial) {
-        requestAnimationFrame(() => syncThumb(initial));
+        requestAnimationFrame(() => syncGlider(initial));
         window.addEventListener("resize", () => {
-          syncThumb(document.querySelector('.segment-btn[aria-pressed="true"]'));
+          syncGlider(document.querySelector('.tag-btn[aria-pressed="true"]'));
         });
       }
 
@@ -872,7 +897,7 @@
         btn.addEventListener("click", () => {
           const filter = btn.dataset.filter;
           buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-          syncThumb(btn);
+          syncGlider(btn);
 
           rows.forEach((row) => {
             const match = filter === "all" || row.dataset.energy === filter;
@@ -885,10 +910,18 @@
         });
       });
 
+      function updateMasteredCount() {
+        const count = document.querySelectorAll(".note-row.is-mastered").length;
+        if (masteredBadge) {
+          masteredBadge.textContent = `${count} mastered`;
+        }
+      }
+
       rows.forEach((row) => {
         const toggle = () => {
-          const done = row.classList.toggle("is-done");
-          row.setAttribute("aria-pressed", String(done));
+          const mastered = row.classList.toggle("is-mastered");
+          row.setAttribute("aria-pressed", String(mastered));
+          updateMasteredCount();
         };
         row.addEventListener("click", toggle);
         row.addEventListener("keydown", (e) => {
@@ -902,4 +935,3 @@
   </script>
 </body>
 </html>
-
