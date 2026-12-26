@@ -7,598 +7,795 @@
   <title>About — Epact</title>
   <style>
     /* =========================================
-       Base Variables & Fallback Polish
+       1. Notion-Inspired Design Tokens
        ========================================= */
     :root {
-      --bg-page: #FDFDFC;
-      --bg-surface: rgba(255, 255, 255, 0.78);
-      --bg-surface-elevated: rgba(251, 251, 250, 0.95);
-      --text-primary: #191919;
-      --text-body: #2E2E2E;
-      --text-muted: #5A5A5A;
-      --border-subtle: #E6E6E4;
-      --border-strong: #D4D4D0;
-      --accent-sage: #2E6F40;
-      --accent-sage-soft: rgba(46, 111, 64, 0.08);
-      --accent-amber: #B45309;
-      --accent-amber-soft: rgba(180, 83, 9, 0.08);
-      --accent-indigo: #3730A3;
-      --accent-indigo-soft: rgba(55, 48, 163, 0.08);
-      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg-page: #FFFFFF;
+      --bg-subtle: #F7F7F5;
+      --bg-hover: rgba(55, 53, 47, 0.04);
+      --bg-callout: #F7F6F3;
+      --text-primary: #37352F;
+      --text-secondary: #5A5852;
+      --text-muted: #787774;
+      --border-light: rgba(55, 53, 47, 0.09);
+      --border-medium: rgba(55, 53, 47, 0.16);
+      
+      /* Notion Semantic Accents */
+      --sage-text: #2E6F40;
+      --sage-bg: #EEF5F0;
+      --amber-text: #B45309;
+      --amber-bg: #FDF3E7;
+      --indigo-text: #3730A3;
+      --indigo-bg: #EEF2FF;
+
+      /* Physics Curves */
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
       background-color: var(--bg-page);
       color: var(--text-primary);
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
       overflow-x: hidden;
     }
 
-    /* Subtle Top Reading Progress Bar */
+    /* =========================================
+       2. Top Reading Progress & Minimal Header Fallback
+       ========================================= */
     .reading-progress {
       position: fixed;
       top: 0;
       left: 0;
-      height: 2.5px;
+      height: 2px;
       width: 0%;
-      background: linear-gradient(90deg, #86EFAC, #2E6F40);
-      z-index: 999;
+      background: linear-gradient(90deg, #4ADE80, #2E6F40);
+      z-index: 1000;
       transition: width 0.1s linear;
     }
 
-    /* Soft Ambient Background Glow */
-    .ambient-glow {
-      position: fixed;
-      top: -15%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 820px;
-      height: 480px;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(187, 247, 208, 0.22) 0%,
-        rgba(224, 231, 255, 0.14) 45%,
-        rgba(253, 253, 252, 0) 75%
-      );
-      pointer-events: none;
-      z-index: 0;
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
     }
 
-    /* =========================================
-       3D Floating Emoji Background Layer
-       ========================================= */
-    .floating-emoji-bg {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 0;
-      perspective: 1000px;
-      will-change: transform;
-    }
-
-    .floating-emoji {
-      position: absolute;
-      user-select: none;
-      transform-style: preserve-3d;
-      animation: floatEmoji3D var(--duration, 20s) ease-in-out var(--delay, 0s) infinite alternate;
-    }
-
-    .floating-emoji.depth-near {
-      font-size: 1.95rem;
-      opacity: 0.16;
-      filter: blur(0px);
-    }
-
-    .floating-emoji.depth-mid {
-      font-size: 1.45rem;
-      opacity: 0.11;
-      filter: blur(0.6px);
-    }
-
-    .floating-emoji.depth-far {
-      font-size: 1.05rem;
-      opacity: 0.08;
-      filter: blur(1.4px);
-    }
-
-    @keyframes floatEmoji3D {
-      0% {
-        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(-6deg);
-      }
-      50% {
-        transform: translate3d(var(--drift-x, 16px), var(--drift-y, -24px), 30px) rotateX(14deg) rotateY(18deg) rotateZ(5deg);
-      }
-      100% {
-        transform: translate3d(calc(var(--drift-x, 16px) * -0.6), calc(var(--drift-y, -24px) * 1.3), -12px) rotateX(-12deg) rotateY(-14deg) rotateZ(-8deg);
-      }
-    }
-
-    header, main, footer {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* =========================================
-       Editorial About Page Layout & 3D Stage
-       ========================================= */
-    .about-article {
-      max-width: 680px;
+    .header-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 4.5rem 1.5rem 6.5rem;
-      perspective: 1100px;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .about-header {
-      margin-bottom: 3.25rem;
-      padding-bottom: 2.25rem;
-      border-bottom: 1px solid var(--border-subtle);
-      transform-style: preserve-3d;
-    }
-
-    .about-header .eyebrow {
+    .logo {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-sage);
-      background: var(--accent-sage-soft);
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
+      gap: 0.45rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
     }
 
-    .about-header h1 {
-      font-size: clamp(2.25rem, 5vw, 3.1rem);
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover, .nav-link[aria-current="page"] {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border-medium);
+      margin: 0 0.35rem;
+    }
+
+    .nav-btn {
+      background: var(--text-primary);
+      color: #FFFFFF;
+      border: none;
+      font-size: 0.875rem;
+      font-weight: 550;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), opacity 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* =========================================
+       3. Notion Cover Banner & Floating Page Icon
+       ========================================= */
+    .notion-cover {
+      height: 185px;
+      width: 100%;
+      background: 
+        radial-gradient(circle at 18% 40%, rgba(187, 247, 208, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 82% 30%, rgba(224, 231, 255, 0.65) 0%, transparent 50%),
+        linear-gradient(180deg, #F8FAF8 0%, #F3F4F6 100%);
+      border-bottom: 1px solid var(--border-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle animated grain/mesh shimmer on cover */
+    .notion-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(55, 53, 47, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+    }
+
+    .about-article {
+      max-width: 710px;
+      margin: 0 auto;
+      padding: 0 1.75rem 6rem;
+      position: relative;
+    }
+
+    .notion-page-icon-wrap {
+      margin-top: -42px;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+    }
+
+    .notion-page-icon {
+      width: 78px;
+      height: 78px;
+      font-size: 3.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06), 0 0 0 1px var(--border-light);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.4s var(--ease-spring), box-shadow 0.3s ease;
+    }
+
+    .notion-page-icon:hover {
+      transform: translateY(-3px) rotate(-4deg) scale(1.04);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--border-medium);
+    }
+
+    .notion-page-icon:active {
+      transform: scale(0.95);
+    }
+
+    /* Notion Page Metadata Properties Bar */
+    .notion-properties {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      padding: 0.85rem 0 1.5rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .prop-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .prop-tag {
+      background: var(--sage-bg);
+      color: var(--sage-text);
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 550;
+      font-size: 0.8rem;
+    }
+
+    /* =========================================
+       4. Notion Interactive Block Wrapper (⋮⋮)
+       ========================================= */
+    .notion-block {
+      position: relative;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .block-handle {
+      position: absolute;
+      left: -26px;
+      top: 0.35rem;
+      width: 20px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #B4B4B0;
+      font-size: 0.85rem;
+      letter-spacing: -1px;
+      border-radius: 4px;
+      opacity: 0;
+      cursor: grab;
+      user-select: none;
+      transition: opacity 0.18s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .notion-block:hover .block-handle {
+      opacity: 1;
+    }
+
+    .block-handle:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    /* Typography */
+    h1.page-title {
+      font-size: clamp(2.15rem, 4.5vw, 2.75rem);
       font-weight: 750;
-      letter-spacing: -0.035em;
-      line-height: 1.1;
-      margin: 0 0 1.1rem;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0.25rem 0 0.75rem;
       color: var(--text-primary);
     }
 
     .about-lead {
-      font-size: 1.2rem;
-      color: var(--text-muted);
+      font-size: 1.15rem;
+      color: var(--text-secondary);
       line-height: 1.65;
-      margin: 0;
+      margin: 0 0 1.25rem;
     }
 
-    .about-body {
-      transform-style: preserve-3d;
-    }
-
-    .about-body h2 {
-      font-size: 1.45rem;
-      font-weight: 700;
+    h2.section-heading {
+      font-size: 1.4rem;
+      font-weight: 680;
       letter-spacing: -0.02em;
-      margin: 3rem 0 0.9rem;
-      position: relative;
-      display: inline-block;
+      margin: 2.5rem 0 0.75rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
-    .about-body h2::after {
-      content: "";
-      display: block;
-      width: 0;
-      height: 2.5px;
-      background: var(--accent-sage);
-      opacity: 0.35;
-      margin-top: 0.4rem;
-      border-radius: 2px;
-      transition: width 0.8s var(--ease-out-expo) 0.15s;
-    }
-
-    .about-body h2.is-visible::after {
-      width: 2.4rem;
-    }
-
-    .about-body p {
-      font-size: 1.06rem;
-      color: var(--text-body);
-      line-height: 1.78;
-      margin: 0 0 1.35rem;
+    p.body-text {
+      font-size: 1.03rem;
+      color: var(--text-primary);
+      line-height: 1.72;
+      margin: 0 0 1.15rem;
     }
 
     /* =========================================
-       Interactive Live Energy Preview Widget
+       5. Notion Callout Block
        ========================================= */
-    .energy-demo {
-      margin: 2rem 0 2.75rem;
-      padding: 1.4rem;
-      background: var(--bg-surface);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.05);
+    .notion-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--bg-callout);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      margin: 1.5rem 0 2rem;
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.2s ease;
     }
 
-    .energy-demo-top {
+    .notion-callout:hover {
+      border-color: var(--border-medium);
+      transform: translateY(-1px);
+    }
+
+    .callout-icon {
+      font-size: 1.25rem;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .callout-content {
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       6. Interactive Energy Filter Widget (Spring Pill)
+       ========================================= */
+    .energy-widget {
+      margin: 1.75rem 0 2.5rem;
+      padding: 1.25rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-medium);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03), 0 12px 28px -12px rgba(0, 0, 0, 0.06);
+    }
+
+    .energy-widget-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
     }
 
-    .energy-demo-label {
+    .widget-title {
       font-size: 0.85rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       display: flex;
       align-items: center;
       gap: 0.4rem;
     }
 
-    .energy-pills {
+    .segmented-control {
+      position: relative;
       display: inline-flex;
-      background: #F3F3F1;
-      padding: 0.25rem;
-      border-radius: 10px;
-      gap: 0.2rem;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+    }
+
+    .pill-indicator {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      background: #FFFFFF;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.03);
+      transition: transform 0.35s var(--ease-spring), width 0.35s var(--ease-spring);
+      z-index: 0;
     }
 
     .energy-pill {
+      position: relative;
+      z-index: 1;
       border: none;
       background: transparent;
-      padding: 0.4rem 0.8rem;
-      border-radius: 7px;
-      font-size: 0.85rem;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.83rem;
       font-weight: 550;
       color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .energy-pill:hover {
-      color: var(--text-primary);
+      transition: color 0.2s ease;
+      white-space: nowrap;
     }
 
     .energy-pill[aria-pressed="true"] {
-      background: #FFFFFF;
       color: var(--text-primary);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
 
-    .demo-task-list {
+    .task-stack {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.45rem;
     }
 
-    .demo-task {
+    .notion-task-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.7rem 0.95rem;
-      background: #FFFFFF;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      transition: opacity 0.3s ease, transform 0.35s var(--ease-out-expo), border-color 0.25s ease;
+      gap: 0.75rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      user-select: none;
+      transition: 
+        opacity 0.3s var(--ease-out-expo),
+        transform 0.35s var(--ease-out-expo),
+        background-color 0.15s ease,
+        border-color 0.15s ease;
     }
 
-    .demo-task.is-dimmed {
-      opacity: 0.38;
+    .notion-task-row:hover {
+      background: #F1F1EF;
+      border-color: var(--border-light);
+    }
+
+    .notion-task-row.is-dimmed {
+      opacity: 0.32;
       transform: scale(0.985);
-      background: #FAF9F8;
+      filter: grayscale(0.4);
     }
 
-    .demo-task-tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-    }
-
-    .tag-low { background: var(--accent-amber-soft); color: var(--accent-amber); }
-    .tag-mid { background: var(--accent-sage-soft); color: var(--accent-sage); }
-    .tag-high { background: var(--accent-indigo-soft); color: var(--accent-indigo); }
-
-    /* =========================================
-       3D Interactive Principle Cards
-       ========================================= */
-    .principle-list {
-      list-style: none;
-      margin: 1.5rem 0 2.75rem;
+    .task-left {
       display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-      padding-left: 0;
-      perspective: 900px;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.94rem;
     }
 
-    .principle-list li {
-      padding: 1.05rem 1.2rem 1.05rem 3rem;
-      border-radius: 14px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      backdrop-filter: blur(6px);
+    .notion-checkbox {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1.5px solid #B4B4B0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      color: transparent;
+      font-size: 0.7rem;
+      transition: all 0.2s var(--ease-spring);
+      flex-shrink: 0;
+    }
+
+    .notion-task-row.is-checked .notion-checkbox {
+      background: var(--sage-text);
+      border-color: var(--sage-text);
+      color: #FFFFFF;
+      transform: scale(1.08);
+    }
+
+    .task-label {
       position: relative;
-      font-size: 1.03rem;
-      line-height: 1.65;
-      color: var(--text-body);
-      transform-style: preserve-3d;
-      transition: background-color 0.3s ease,
-                  border-color 0.3s ease,
-                  box-shadow 0.35s var(--ease-out-expo),
-                  transform 0.35s var(--ease-out-expo);
+      transition: color 0.2s ease;
     }
 
-    .principle-list li:hover {
-      background-color: var(--bg-surface-elevated);
-      border-color: var(--border-strong);
-      transform: perspective(900px) translateZ(14px) rotateX(1.5deg) rotateY(-1.5deg);
-      box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.07);
+    .notion-task-row.is-checked .task-label {
+      color: var(--text-muted);
+      text-decoration: line-through;
     }
 
-    .principle-list li span.bullet-emoji {
-      position: absolute;
-      left: 1rem;
-      top: 1.08rem;
-      font-size: 1.15rem;
-      display: inline-block;
-      transform: translateZ(0);
-      transition: transform 0.4s var(--ease-spring);
+    .task-badge {
+      font-size: 0.75rem;
+      font-weight: 550;
+      padding: 0.18rem 0.55rem;
+      border-radius: 5px;
+      white-space: nowrap;
     }
 
-    .principle-list li:hover span.bullet-emoji {
-      transform: translateZ(24px) scale(1.25) rotateY(15deg) rotateZ(-6deg);
-    }
-
-    /* Editorial Definition Callout */
-    .etymology-quote {
-      margin: 1.5rem 0 2rem;
-      padding: 1.25rem 1.5rem;
-      border-left: 3px solid var(--accent-sage);
-      background: linear-gradient(90deg, var(--accent-sage-soft) 0%, rgba(255,255,255,0) 100%);
-      border-radius: 0 12px 12px 0;
-    }
-
-    .etymology-quote p {
-      margin: 0;
-      font-size: 1.05rem;
-      color: var(--text-primary);
-    }
+    .badge-low { background: var(--amber-bg); color: var(--amber-text); }
+    .badge-mid { background: var(--sage-bg); color: var(--sage-text); }
+    .badge-high { background: var(--indigo-bg); color: var(--indigo-text); }
 
     /* =========================================
-       3D Tilt Maker Card
+       7. Principle Cards (Clean Notion Database Rows)
        ========================================= */
-    .maker-stage {
-      perspective: 1000px;
-      margin-top: 3.5rem;
+    .principle-grid {
+      display: grid;
+      gap: 0.75rem;
+      margin: 1.25rem 0 2.25rem;
     }
 
-    .maker-box {
-      padding: 1.85rem;
-      background: var(--bg-surface-elevated);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+    .principle-card {
       display: flex;
       align-items: flex-start;
-      gap: 1.35rem;
-      position: relative;
+      gap: 0.9rem;
+      padding: 1rem 1.15rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo), border-color 0.2s ease;
+    }
+
+    .principle-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-medium);
+      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.08);
+    }
+
+    .principle-icon {
+      font-size: 1.2rem;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-subtle);
+      border-radius: 7px;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .principle-card:hover .principle-icon {
+      transform: scale(1.12) rotate(-5deg);
+    }
+
+    .principle-text {
+      font-size: 0.97rem;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+
+    .principle-text strong {
+      color: var(--text-primary);
+      font-weight: 620;
+    }
+
+    /* =========================================
+       8. Interactive Notion Toggle Block
+       ========================================= */
+    .notion-toggle {
+      margin: 1.5rem 0 2.5rem;
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      background: #FFFFFF;
       overflow: hidden;
+    }
+
+    .toggle-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.05rem;
+      font-weight: 620;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .toggle-trigger:hover {
+      background: var(--bg-hover);
+    }
+
+    .toggle-triangle {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      transition: transform 0.28s var(--ease-out-expo);
+      display: inline-block;
+    }
+
+    .notion-toggle[data-open="true"] .toggle-triangle {
+      transform: rotate(90deg);
+    }
+
+    .toggle-body-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s var(--ease-out-expo);
+    }
+
+    .notion-toggle[data-open="true"] .toggle-body-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    .toggle-body {
+      overflow: hidden;
+    }
+
+    .toggle-inner {
+      padding: 0 1.25rem 1.25rem 2.35rem;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    /* =========================================
+       9. Tactile 3D Creator Card
+       ========================================= */
+    .maker-card {
+      margin-top: 2.5rem;
+      padding: 1.6rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      position: relative;
       transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.35s var(--ease-out-expo),
-                  box-shadow 0.35s var(--ease-out-expo),
-                  border-color 0.3s ease;
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease, border-color 0.2s ease;
     }
 
-    .maker-box::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(255, 255, 255, 0.95) 0%,
-        rgba(255, 255, 255, 0) 65%
-      );
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .maker-box:hover::before {
-      opacity: 1;
-    }
-
-    .maker-box:hover {
-      box-shadow: 0 22px 42px -16px rgba(0, 0, 0, 0.09);
-      border-color: var(--border-strong);
+    .maker-card:hover {
+      border-color: var(--border-medium);
+      box-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.1);
     }
 
     .maker-avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #191919 0%, #3A3A38 100%);
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--text-primary);
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       flex-shrink: 0;
-      transform: translateZ(22px);
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
-      transition: transform 0.4s var(--ease-spring);
-    }
-
-    .maker-box:hover .maker-avatar {
-      transform: translateZ(34px) scale(1.06);
-    }
-
-    .maker-info {
-      transform: translateZ(14px);
     }
 
     .maker-info h3 {
-      font-size: 1.12rem;
-      margin: 0 0 0.4rem;
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+      font-weight: 650;
     }
 
     .maker-info p {
-      font-size: 0.96rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-      margin: 0 0 1.1rem;
+      margin: 0 0 1rem;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
     }
 
-    .maker-links {
+    .maker-actions {
       display: flex;
-      gap: 0.75rem;
       flex-wrap: wrap;
-      transform: translateZ(18px);
+      gap: 0.6rem;
     }
 
-    .github-link {
+    .notion-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      font-size: 0.9rem;
+      gap: 0.4rem;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.86rem;
       font-weight: 550;
       color: var(--text-primary);
       background: #FFFFFF;
-      border: 1px solid var(--border-subtle);
-      padding: 0.5rem 0.95rem;
-      border-radius: 8px;
+      border: 1px solid var(--border-medium);
+      border-radius: 6px;
       text-decoration: none;
-      transition: background 0.18s ease,
-                  border-color 0.18s ease,
-                  transform 0.25s var(--ease-out-expo),
-                  box-shadow 0.25s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: background 0.15s ease, transform 0.2s var(--ease-spring);
     }
 
-    .github-link:hover {
-      background: #F5F5F4;
-      border-color: var(--border-strong);
-      transform: translateY(-2px) translateZ(8px);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
-    }
-
-    .github-link:active {
-      transform: translateY(0) translateZ(2px);
-    }
-
-    .github-link .link-arrow {
-      display: inline-block;
-      transition: transform 0.2s ease;
-    }
-
-    .github-link:hover .link-arrow {
-      transform: translateX(-3px);
+    .notion-btn:hover {
+      background: #F9F9F8;
+      transform: translateY(-1px);
     }
 
     /* =========================================
-       3D Keyframe & Scroll Unfold Animations
+       10. Crisp Stagger & Scroll Reveal Animations
        ========================================= */
-    @keyframes unfold3D {
+    @keyframes notionFadeUp {
       from {
         opacity: 0;
-        transform: perspective(1000px) rotateX(-12deg) translateY(20px) translateZ(-20px);
+        transform: translateY(14px);
       }
       to {
         opacity: 1;
-        transform: perspective(1000px) rotateX(0deg) translateY(0) translateZ(0);
+        transform: translateY(0);
       }
     }
 
-    @keyframes leafSpin3D {
-      0% { transform: perspective(400px) rotateY(0deg); }
-      50% { transform: perspective(400px) rotateY(180deg) scale(1.12); }
-      100% { transform: perspective(400px) rotateY(360deg); }
-    }
-
-    .logo .logo-leaf {
-      display: inline-block;
-      transform-style: preserve-3d;
-    }
-
-    .logo:hover .logo-leaf {
-      animation: leafSpin3D 0.9s var(--ease-out-expo);
-    }
-
-    .hero-stagger-1 {
+    .animate-in {
       opacity: 0;
-      transform-origin: top center;
-      animation: unfold3D 0.8s var(--ease-out-expo) 0.05s forwards;
+      animation: notionFadeUp 0.65s var(--ease-out-expo) forwards;
     }
 
-    .hero-stagger-2 {
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.19s; }
+    .delay-4 { animation-delay: 0.26s; }
+
+    .reveal {
       opacity: 0;
-      transform-origin: top center;
-      animation: unfold3D 0.85s var(--ease-out-expo) 0.16s forwards;
+      transform: translateY(16px);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
     }
 
-    .hero-stagger-3 {
-      opacity: 0;
-      transform-origin: top center;
-      animation: unfold3D 0.9s var(--ease-out-expo) 0.28s forwards;
-    }
-
-    .scroll-reveal {
-      opacity: 0;
-      transform-origin: top center;
-      transform: perspective(1000px) rotateX(-10deg) translateY(22px) translateZ(-18px);
-      transition: opacity 0.8s var(--ease-out-expo),
-                  transform 0.8s var(--ease-out-expo);
-    }
-
-    .scroll-reveal.is-visible {
+    .reveal.is-visible {
       opacity: 1;
-      transform: perspective(1000px) rotateX(0deg) translateY(0) translateZ(0);
+      transform: translateY(0);
     }
 
-    .principle-list li.scroll-reveal:nth-child(1) { transition-delay: 0.05s; }
-    .principle-list li.scroll-reveal:nth-child(2) { transition-delay: 0.14s; }
-    .principle-list li.scroll-reveal:nth-child(3) { transition-delay: 0.23s; }
+    /* Footer Fallback */
+    footer {
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      padding: 3rem 1.5rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .footer-col h5 {
+      margin: 0 0 0.25rem;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      font-weight: 650;
+    }
+
+    .footer-col a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 640px) {
+      .block-handle { display: none; }
+      .maker-card { flex-direction: column; }
+      .notion-cover { height: 130px; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .floating-emoji-bg, .reading-progress { display: none !important; }
-      .hero-stagger-1, .hero-stagger-2, .hero-stagger-3,
-      .scroll-reveal, .maker-box, .principle-list li {
-        opacity: 1 !important;
-        transform: none !important;
+      *, *::before, *::after {
         animation: none !important;
         transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
       }
-    }
-
-    @media (max-width: 600px) {
-      .about-article { padding-top: 3rem; }
-      .maker-box { flex-direction: column; }
     }
   </style>
 </head>
-<body data-cinematic="minimal">
+<body>
 
-  <!-- Top Reading Progress Line -->
+  <!-- Reading Progress Indicator -->
   <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
 
-  <!-- Soft Ambient Glow -->
-  <div class="ambient-glow" aria-hidden="true"></div>
-
-  <!-- Ambient 3D Floating Emoji Background -->
-  <div class="floating-emoji-bg" id="floatingEmojis" aria-hidden="true"></div>
-
-  <!-- Sticky Top Navigation -->
+  <!-- Sticky Glass Navigation -->
   <header>
     <div class="header-inner">
-      <a href="index.html" class="logo"><span class="logo-leaf" aria-hidden="true">🌿</span> Epact</a>
+      <a href="index.html" class="logo"><span>🌿</span> Epact</a>
       <nav>
-        <a href="about.html" class="nav-link" aria-current="page"><span aria-hidden="true">💡</span> About</a>
-        <a href="features.html" class="nav-link"><span aria-hidden="true">✨</span> Features</a>
-        <a href="pricing.html" class="nav-link"><span aria-hidden="true">🏷️</span> Pricing</a>
+        <a href="about.html" class="nav-link" aria-current="page">About</a>
+        <a href="features.html" class="nav-link">Features</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
         <div class="divider"></div>
         <button class="nav-link">Log in</button>
         <button class="nav-btn">Get Epact free</button>
@@ -606,114 +803,194 @@
     </div>
   </header>
 
-  <!-- Single-Column Editorial About Content -->
+  <!-- Notion-style Subtle Cover Banner -->
+  <div class="notion-cover" aria-hidden="true"></div>
+
   <main>
     <article class="about-article">
-      <div class="about-header">
-        <span class="eyebrow hero-stagger-1">🌿 Our Philosophy</span>
-        <h1 class="hero-stagger-2">A calmer way to get things done.</h1>
-        <p class="about-lead hero-stagger-3">
-          Epact is an independent productivity app built around a simple idea: your daily to-do list should respect your real energy levels.
+      
+      <!-- Overlapping Floating Page Icon -->
+      <div class="notion-page-icon-wrap animate-in delay-1">
+        <div class="notion-page-icon" id="pageIcon" title="Click to cycle mood">🌿</div>
+      </div>
+
+      <!-- Page Header -->
+      <h1 class="page-title animate-in delay-2">A calmer way to get things done.</h1>
+      <p class="about-lead animate-in delay-3">
+        Epact is an independent productivity workspace built around a simple truth: your daily to-do list should adapt to your real energy levels.
+      </p>
+
+      <!-- Notion Metadata Properties -->
+      <div class="notion-properties animate-in delay-4">
+        <div class="prop-item">
+          <span>Status</span>
+          <span class="prop-tag">● Version 1.0 Live</span>
+        </div>
+        <div class="prop-item">
+          <span>Philosophy</span>
+          <strong style="color: var(--text-primary); font-weight: 550;">Energy-first, zero guilt</strong>
+        </div>
+        <div class="prop-item">
+          <span>Maker</span>
+          <strong style="color: var(--text-primary); font-weight: 550;">@Aerjet</strong>
+        </div>
+      </div>
+
+      <!-- Block 1: Callout -->
+      <div class="notion-block reveal">
+        <span class="block-handle" aria-hidden="true">⋮⋮</span>
+        <div class="notion-callout">
+          <span class="callout-icon" aria-hidden="true">💡</span>
+          <div class="callout-content">
+            <strong>Core thesis:</strong> Productivity isn’t a time-management problem—it’s an energy-matching problem.
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 2: Section -->
+      <div class="notion-block reveal">
+        <span class="block-handle" aria-hidden="true">⋮⋮</span>
+        <h2 class="section-heading">The problem with traditional to-do apps</h2>
+      </div>
+
+      <div class="notion-block reveal">
+        <span class="block-handle" aria-hidden="true">⋮⋮</span>
+        <p class="body-text">
+          Most productivity tools treat every hour of your day—and every day of your week—as identical. They assume you wake up at 100% battery every morning, ready to tackle complex work on a rigid schedule.
         </p>
       </div>
 
-      <div class="about-body">
-        <h2 class="scroll-reveal">The problem with traditional to-do apps</h2>
-        <p class="scroll-reveal">
-          Most productivity tools treat every hour of your day—and every day of your week—as identical. They assume you wake up at 100% battery every morning, ready to tackle complex work on a strict schedule.
-        </p>
-        <p class="scroll-reveal">
+      <div class="notion-block reveal">
+        <span class="block-handle" aria-hidden="true">⋮⋮</span>
+        <p class="body-text">
           When life gets in the way, those tools punish you with bright red overdue badges, broken streaks, and an ever-growing backlog that makes you want to close the tab altogether.
         </p>
+      </div>
 
-        <h2 class="scroll-reveal">How Epact is different</h2>
-        <p class="scroll-reveal">
-          Instead of sorting tasks purely by deadlines or arbitrary priority flags, Epact asks how much energy you actually have right now—and surfaces only the tasks that fit.
+      <!-- Block 3: Interactive Energy Filter Demo -->
+      <div class="notion-block reveal">
+        <span class="block-handle" aria-hidden="true">⋮⋮</span>
+        <h2 class="section-heading">How Epact works in practice</h2>
+        <p class="body-text">
+          Instead of sorting purely by arbitrary deadlines, tell Epact how much battery you have right now—and watch your list adapt.
         </p>
 
-        <!-- Interactive Energy Filter Mini-Demo -->
-        <div class="energy-demo scroll-reveal" role="region" aria-label="Interactive energy filter preview">
-          <div class="energy-demo-top">
-            <span class="energy-demo-label">⚡ Try Epact’s energy filter:</span>
-            <div class="energy-pills" role="group" aria-label="Select current energy level">
-              <button type="button" class="energy-pill" data-filter="all" aria-pressed="true">All tasks</button>
+        <div class="energy-widget" role="region" aria-label="Interactive energy filter preview">
+          <div class="energy-widget-header">
+            <span class="widget-title">⚡ Try filtering by energy (click tasks to check off)</span>
+            <div class="segmented-control" id="segmentedControl" role="group" aria-label="Energy filter">
+              <div class="pill-indicator" id="pillIndicator"></div>
+              <button type="button" class="energy-pill" data-filter="all" aria-pressed="true">All</button>
               <button type="button" class="energy-pill" data-filter="low" aria-pressed="false">🪫 Low</button>
               <button type="button" class="energy-pill" data-filter="mid" aria-pressed="false">🌿 Steady</button>
               <button type="button" class="energy-pill" data-filter="high" aria-pressed="false">☀️ High</button>
             </div>
           </div>
-          <div class="demo-task-list" id="demoTaskList">
-            <div class="demo-task" data-energy="low">
-              <span>Water the houseplants & clear desk</span>
-              <span class="demo-task-tag tag-low">Low energy</span>
+
+          <div class="task-stack">
+            <div class="notion-task-row" data-energy="low" tabindex="0" role="checkbox" aria-checked="false">
+              <div class="task-left">
+                <span class="notion-checkbox">✓</span>
+                <span class="task-label">Water houseplants & clear desk</span>
+              </div>
+              <span class="task-badge badge-low">Low energy</span>
             </div>
-            <div class="demo-task" data-energy="mid">
-              <span>Reply to client emails & review notes</span>
-              <span class="demo-task-tag tag-mid">Steady focus</span>
+
+            <div class="notion-task-row" data-energy="mid" tabindex="0" role="checkbox" aria-checked="false">
+              <div class="task-left">
+                <span class="notion-checkbox">✓</span>
+                <span class="task-label">Reply to client emails & review notes</span>
+              </div>
+              <span class="task-badge badge-mid">Steady focus</span>
             </div>
-            <div class="demo-task" data-energy="high">
-              <span>Architect v2 database schema</span>
-              <span class="demo-task-tag tag-high">Deep work</span>
+
+            <div class="notion-task-row" data-energy="high" tabindex="0" role="checkbox" aria-checked="false">
+              <div class="task-left">
+                <span class="notion-checkbox">✓</span>
+                <span class="task-label">Architect v2 database schema</span>
+              </div>
+              <span class="task-badge badge-high">Deep work</span>
             </div>
           </div>
         </div>
+      </div>
 
-        <ul class="principle-list">
-          <li class="scroll-reveal">
-            <span class="bullet-emoji">🪫</span>
-            <strong>Energy-first planning:</strong> Match low-effort chores to tired afternoons and save deep work for when your focus is sharp.
-          </li>
-          <li class="scroll-reveal">
-            <span class="bullet-emoji">🕊️</span>
-            <strong>Zero guilt:</strong> Unfinished tasks roll forward quietly without red warning labels or shame.
-          </li>
-          <li class="scroll-reveal">
-            <span class="bullet-emoji">🫧</span>
-            <strong>Intentional simplicity:</strong> No bloated dashboards, complicated setups, or features you never asked for.
-          </li>
-        </ul>
-
-        <h2 class="scroll-reveal">What “Epact” means</h2>
-        <div class="etymology-quote scroll-reveal">
-          <p>
-            Historically, an <em>epact</em> measures the difference between solar and lunar cycles—aligning two distinct natural rhythms into harmony.
-          </p>
+      <!-- Block 4: Principles -->
+      <div class="notion-block reveal">
+        <span class="block-handle" aria-hidden="true">⋮⋮</span>
+        <h2 class="section-heading">Three guiding principles</h2>
+        <div class="principle-grid">
+          <div class="principle-card">
+            <div class="principle-icon">🪫</div>
+            <div class="principle-text">
+              <strong>Energy-first planning:</strong> Match low-effort chores to tired afternoons and save deep work for when your focus is sharp.
+            </div>
+          </div>
+          <div class="principle-card">
+            <div class="principle-icon">🕊️</div>
+            <div class="principle-text">
+              <strong>Zero guilt:</strong> Unfinished tasks roll forward quietly without red warning labels or broken streak anxiety.
+            </div>
+          </div>
+          <div class="principle-card">
+            <div class="principle-icon">🫧</div>
+            <div class="principle-text">
+              <strong>Intentional simplicity:</strong> No bloated dashboards, complicated setups, or features you never asked for.
+            </div>
+          </div>
         </div>
-        <p class="scroll-reveal">
-          That is what this app aims to do for your work: align what needs to get done with your natural human rhythm, rather than forcing you to run like a machine.
-        </p>
+      </div>
 
-        <!-- 3D Interactive Creator Bio Box -->
-        <div class="maker-stage scroll-reveal">
-          <div class="maker-box" id="makerCard">
-            <div class="maker-avatar" aria-hidden="true">A</div>
-            <div class="maker-info">
-              <h3>Built by Aerjet</h3>
-              <p>
-                Hi, I’m <strong>Aerjet</strong>. I started building Epact because I wanted a quiet, everyday workspace that actually worked on low-energy days too. Version 1 is designed and coded independently with speed and simplicity at its core.
-              </p>
-              <div class="maker-links">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="github-link">
-                  <span aria-hidden="true">🐙</span> GitHub (@Aerjet)
-                </a>
-                <a href="index.html" class="github-link">
-                  <span class="link-arrow" aria-hidden="true">←</span> Back to home
-                </a>
+      <!-- Block 5: Interactive Notion Toggle for Etymology -->
+      <div class="notion-block reveal">
+        <span class="block-handle" aria-hidden="true">⋮⋮</span>
+        <div class="notion-toggle" id="epactToggle" data-open="true">
+          <button type="button" class="toggle-trigger" aria-expanded="true">
+            <span class="toggle-triangle">▶</span>
+            <span>Why is it called “Epact”?</span>
+          </button>
+          <div class="toggle-body-wrap">
+            <div class="toggle-body">
+              <div class="toggle-inner">
+                Historically, an <em>epact</em> measures the difference between solar and lunar cycles—aligning two distinct natural rhythms into harmony. That is what this app aims to do for your work: align what needs to get done with your natural human rhythm, rather than forcing you to run like a machine.
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- Block 6: Maker Card -->
+      <div class="notion-block reveal">
+        <span class="block-handle" aria-hidden="true">⋮⋮</span>
+        <div class="maker-card" id="makerCard">
+          <div class="maker-avatar" aria-hidden="true">A</div>
+          <div class="maker-info">
+            <h3>Built independently by Aerjet</h3>
+            <p>
+              Hi, I’m <strong>Aerjet</strong>. I started building Epact because I wanted a quiet, everyday workspace that actually worked on low-energy days too. Version 1 is designed and coded with speed and calm clarity at its core.
+            </p>
+            <div class="maker-actions">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="notion-btn">
+                <span>🐙</span> GitHub (@Aerjet)
+              </a>
+              <a href="index.html" class="notion-btn">
+                <span>←</span> Back to home
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </article>
   </main>
 
-  <!-- Footer Navigation -->
+  <!-- Clean Notion-Style Footer -->
   <footer>
     <div class="footer-inner">
-      <div class="footer-brand">
-        <a href="index.html" class="logo" style="text-decoration: none; color: inherit;"><span class="logo-leaf" aria-hidden="true">🌿</span> Epact</a>
-        <p>Calm, energy-aware productivity for everyday life.</p>
-        <span class="copyright">© 2026 Epact · Created by Aerjet</span>
+      <div>
+        <a href="index.html" class="logo"><span>🌿</span> Epact</a>
+        <p style="margin: 0.5rem 0 0.75rem;">Calm, energy-aware productivity for everyday life.</p>
+        <span>© 2026 Epact · Created by Aerjet</span>
       </div>
       <div class="footer-links">
         <div class="footer-col">
@@ -743,120 +1020,116 @@
   <script src="welcome.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      // 1. Curated Ambient 3D Floating Emoji Background (Solar, Lunar & Calm Nature Theme)
-      const bgContainer = document.getElementById("floatingEmojis");
-      if (bgContainer && !prefersReducedMotion) {
-        const emojiPool = [
-          "🌿", "✨", "🌙", "☀️", "🫧", "🕊️", "🍃", "⭐",
-          "🌊", "☁️", "🪴", "🪐", "💫", "🔋", "🌤️", "🪷"
-        ];
-        const depths = ["depth-near", "depth-mid", "depth-far"];
-        const totalEmojis = 14;
-
-        for (let i = 0; i < totalEmojis; i++) {
-          const item = document.createElement("span");
-          const randomEmoji = emojiPool[i % emojiPool.length];
-          const randomDepth = depths[i % depths.length];
-
-          item.className = `floating-emoji ${randomDepth}`;
-          item.textContent = randomEmoji;
-
-          // Distribute evenly along left and right margins so center reading column stays clean
-          const isLeftSide = i % 2 === 0;
-          const top = (i / totalEmojis) * 88 + (Math.random() * 8);
-          const left = isLeftSide ? (Math.random() * 22 + 2) : (Math.random() * 22 + 74);
-
-          item.style.top = `${top.toFixed(1)}%`;
-          item.style.left = `${left.toFixed(1)}%`;
-
-          const duration = (14 + Math.random() * 12).toFixed(1);
-          const delay = -(Math.random() * 18).toFixed(1);
-          const driftX = ((Math.random() > 0.5 ? 1 : -1) * (10 + Math.random() * 18)).toFixed(1);
-          const driftY = (-14 - Math.random() * 22).toFixed(1);
-
-          item.style.setProperty("--duration", `${duration}s`);
-          item.style.setProperty("--delay", `${delay}s`);
-          item.style.setProperty("--drift-x", `${driftX}px`);
-          item.style.setProperty("--drift-y", `${driftY}px`);
-
-          bgContainer.appendChild(item);
-        }
-      }
-
-      // 2. Reading Progress Bar & Parallax on Scroll
+      // 1. Reading Progress Bar
       const progressBar = document.getElementById("readingProgress");
       window.addEventListener("scroll", () => {
         const scrollTop = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         if (progressBar && docHeight > 0) {
-          const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
-          progressBar.style.width = `${pct.toFixed(1)}%`;
-        }
-        if (bgContainer && !prefersReducedMotion) {
-          bgContainer.style.transform = `translate3d(0, ${(scrollTop * -0.06).toFixed(1)}px, 0)`;
+          progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
         }
       }, { passive: true });
 
-      // 3. Interactive Energy Filter Mini-Demo
+      // 2. Interactive Page Icon Cycler (Notion Easter Egg)
+      const pageIcon = document.getElementById("pageIcon");
+      const icons = ["🌿", "☀️", "🌙", "🫧", "🕊️", "⚡"];
+      let iconIdx = 0;
+      if (pageIcon) {
+        pageIcon.addEventListener("click", () => {
+          iconIdx = (iconIdx + 1) % icons.length;
+          pageIcon.style.transform = "scale(0.8) rotate(-12deg)";
+          setTimeout(() => {
+            pageIcon.textContent = icons[iconIdx];
+            pageIcon.style.transform = "";
+          }, 120);
+        });
+      }
+
+      // 3. Sliding Segmented Control + Task Filtering
       const pills = document.querySelectorAll(".energy-pill");
-      const tasks = document.querySelectorAll(".demo-task");
+      const indicator = document.getElementById("pillIndicator");
+      const taskRows = document.querySelectorAll(".notion-task-row");
+
+      function updateIndicator(activeBtn) {
+        if (!indicator || !activeBtn) return;
+        indicator.style.width = `${activeBtn.offsetWidth}px`;
+        indicator.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
+      }
+
+      // Initialize pill position
+      const initialActive = document.querySelector('.energy-pill[aria-pressed="true"]');
+      if (initialActive) {
+        requestAnimationFrame(() => updateIndicator(initialActive));
+        window.addEventListener("resize", () => {
+          const current = document.querySelector('.energy-pill[aria-pressed="true"]');
+          updateIndicator(current);
+        });
+      }
+
       pills.forEach((pill) => {
         pill.addEventListener("click", () => {
-          const selected = pill.dataset.filter;
+          const filter = pill.dataset.filter;
           pills.forEach((btn) => btn.setAttribute("aria-pressed", String(btn === pill)));
-          tasks.forEach((task) => {
-            const matches = selected === "all" || task.dataset.energy === selected;
-            task.classList.toggle("is-dimmed", !matches);
+          updateIndicator(pill);
+
+          taskRows.forEach((row) => {
+            const matches = filter === "all" || row.dataset.energy === filter;
+            row.classList.toggle("is-dimmed", !matches);
           });
         });
       });
 
-      // 4. 3D Scroll-Triggered Unfold Observer
-      const elements = document.querySelectorAll(".scroll-reveal");
-      if (!("IntersectionObserver" in window)) {
-        elements.forEach((el) => el.classList.add("is-visible"));
-      } else {
-        const observer = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                obs.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12, rootMargin: "0px 0px -25px 0px" }
-        );
-        elements.forEach((el) => observer.observe(el));
+      // 4. Interactive Checkboxes in Energy Widget
+      taskRows.forEach((row) => {
+        const toggleCheck = () => {
+          const checked = row.classList.toggle("is-checked");
+          row.setAttribute("aria-checked", String(checked));
+        };
+        row.addEventListener("click", toggleCheck);
+        row.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            toggleCheck();
+          }
+        });
+      });
+
+      // 5. Interactive Notion Toggle Block
+      const toggleBlock = document.getElementById("epactToggle");
+      if (toggleBlock) {
+        const trigger = toggleBlock.querySelector(".toggle-trigger");
+        trigger.addEventListener("click", () => {
+          const isOpen = toggleBlock.dataset.open === "true";
+          toggleBlock.dataset.open = String(!isOpen);
+          trigger.setAttribute("aria-expanded", String(!isOpen));
+        });
       }
 
-      // 5. Smooth 60fps 3D Tilt on Maker Card
-      const makerCard = document.getElementById("makerCard");
-      if (makerCard && !prefersReducedMotion) {
-        let rafId = null;
-
-        makerCard.addEventListener("mousemove", (e) => {
-          if (rafId) cancelAnimationFrame(rafId);
-          rafId = requestAnimationFrame(() => {
-            const rect = makerCard.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -4.5;
-            const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 4.5;
-
-            makerCard.style.transition = "transform 0.08s ease-out, box-shadow 0.3s ease, border-color 0.3s ease";
-            makerCard.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(8px)`;
-            makerCard.style.setProperty("--mouse-x", `${((x / rect.width) * 100).toFixed(1)}%`);
-            makerCard.style.setProperty("--mouse-y", `${((y / rect.height) * 100).toFixed(1)}%`);
-          });
+      // 6. Scroll Reveal Observer
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
         });
+      }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
 
+      reveals.forEach((el) => observer.observe(el));
+
+      // 7. Subtle 3D Tilt on Maker Card
+      const makerCard = document.getElementById("makerCard");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (makerCard && !reducedMotion) {
+        makerCard.addEventListener("mousemove", (e) => {
+          const rect = makerCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          makerCard.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+        });
         makerCard.addEventListener("mouseleave", () => {
-          if (rafId) cancelAnimationFrame(rafId);
-          makerCard.style.transition = "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease";
-          makerCard.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0)";
+          makerCard.style.transform = "";
         });
       }
     });
