@@ -3,157 +3,105 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="welcome.css">
   <title>About — Epact</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     /* =========================================
-       Base Variables & Dynamic Energy Themes
+       Epact Observatory System — 100% Flat & High-Contrast
        ========================================= */
     :root {
-      --bg-page: #FDFDFC;
-      --bg-surface: rgba(255, 255, 255, 0.84);
-      --bg-surface-elevated: rgba(251, 251, 250, 0.96);
-      --text-primary: #191919;
-      --text-body: #2E2E2E;
-      --text-muted: #5A5A5A;
-      --border-subtle: #E6E6E4;
-      --border-strong: #D4D4D0;
+      --canvas-white: #FFFFFF;
+      --surface-tint: #F8FAFC;
+      --observatory-navy: #0F1E3D;
+      --observatory-navy-hover: #172B56;
+      --carbon-black: #090A0D;
+      --ink-muted: #475569;
+      --border-hairline: #E2E8F0;
+      --border-ink: #090A0D;
 
-      --accent-sage: #2E6F40;
-      --accent-sage-soft: rgba(46, 111, 64, 0.08);
-      --accent-amber: #B45309;
-      --accent-amber-soft: rgba(180, 83, 9, 0.08);
-      --accent-indigo: #3730A3;
-      --accent-indigo-soft: rgba(55, 48, 163, 0.08);
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ui: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
-      /* Dynamic Atmosphere Colors (Controlled by Energy State) */
-      --glow-primary: rgba(187, 247, 208, 0.28);
-      --glow-secondary: rgba(224, 231, 255, 0.16);
-      --progress-start: #86EFAC;
-      --progress-end: #2E6F40;
-
-      /* Custom Organic Physics Curves */
-      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --ease-breath: cubic-bezier(0.45, 0.05, 0.55, 0.95);
-    }
-
-    /* Subtle Page Mood Shifts when testing Energy Filter */
-    body[data-energy-mood="low"] {
-      --glow-primary: rgba(199, 210, 254, 0.34);
-      --glow-secondary: rgba(254, 243, 199, 0.18);
-      --progress-start: #A5B4FC;
-      --progress-end: #4338CA;
-    }
-
-    body[data-energy-mood="high"] {
-      --glow-primary: rgba(253, 230, 138, 0.36);
-      --glow-secondary: rgba(187, 247, 208, 0.22);
-      --progress-start: #FCD34D;
-      --progress-end: #B45309;
+      --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+      --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
     }
 
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    html {
+      background-color: var(--canvas-white);
+      color: var(--carbon-black);
+      font-family: var(--font-ui);
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--canvas-white);
+      color: var(--carbon-black);
+      line-height: 1.65;
     }
 
     /* =========================================
-       Top Reading Progress Bar
+       Minimal Eclipse Lockup
+       Clear space = 1x width of lowercase 'e' (~0.58em)
        ========================================= */
-    .reading-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--progress-start), var(--progress-end));
-      transform-origin: left center;
-      transform: scaleX(0);
-      z-index: 999;
-      will-change: transform;
-      transition: background 0.8s ease;
+    .epact-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.58em;
+      padding: 0.58em;
+      margin: -0.58em;
+      text-decoration: none;
+      color: var(--carbon-black);
+    }
+
+    .eclipse-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: block;
+      border-radius: 6px;
+      transition: transform 0.25s var(--ease-snappy);
+    }
+
+    .eclipse-mark .eclipse-shadow {
+      transition: transform 0.35s var(--ease-settle);
+    }
+
+    .epact-lockup:hover .eclipse-mark .eclipse-shadow {
+      transform: translate(-2px, 2px);
+    }
+
+    .epact-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.38rem;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--carbon-black);
+      text-transform: lowercase;
     }
 
     /* =========================================
-       Breathing Celestial Ambient Glow
-       ========================================= */
-    .ambient-glow {
-      position: fixed;
-      top: -18%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 900px;
-      height: 540px;
-      background: radial-gradient(
-        ellipse at center,
-        var(--glow-primary) 0%,
-        var(--glow-secondary) 48%,
-        rgba(253, 253, 252, 0) 76%
-      );
-      pointer-events: none;
-      z-index: 0;
-      animation: ambientBreathe 9s var(--ease-breath) infinite alternate;
-      transition: background 0.9s ease;
-    }
-
-    @keyframes ambientBreathe {
-      0%   { transform: translateX(-50%) scale(0.96) translateY(0px); opacity: 0.85; }
-      100% { transform: translateX(-50%) scale(1.06) translateY(16px); opacity: 1; }
-    }
-
-    /* =========================================
-       3D Floating Celestial & Nature Layer
-       ========================================= */
-    .floating-emoji-bg {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 0;
-      perspective: 1000px;
-      will-change: transform;
-    }
-
-    .floating-emoji {
-      position: absolute;
-      user-select: none;
-      transform-style: preserve-3d;
-      animation: floatEmoji3D var(--duration, 20s) ease-in-out var(--delay, 0s) infinite alternate;
-    }
-
-    .floating-emoji.depth-near { font-size: 1.85rem; opacity: 0.14; }
-    .floating-emoji.depth-mid  { font-size: 1.35rem; opacity: 0.09; filter: blur(0.6px); }
-    .floating-emoji.depth-far  { font-size: 0.95rem; opacity: 0.06; filter: blur(1.3px); }
-
-    @keyframes floatEmoji3D {
-      0%   { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(-6deg); }
-      50%  { transform: translate3d(var(--drift-x, 16px), var(--drift-y, -24px), 28px) rotateX(14deg) rotateY(18deg) rotateZ(5deg); }
-      100% { transform: translate3d(calc(var(--drift-x, 16px) * -0.6), calc(var(--drift-y, -24px) * 1.3), -12px) rotateX(-12deg) rotateY(-14deg) rotateZ(-8deg); }
-    }
-
-    /* =========================================
-       Header & Footer
+       Top Navigation
        ========================================= */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(253, 253, 252, 0.82);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .header-inner {
-      max-width: 1040px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0.85rem 1.5rem;
       display: flex;
@@ -162,607 +110,454 @@
       gap: 1rem;
     }
 
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-weight: 750;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      text-decoration: none;
-    }
-
     header nav {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.25rem;
     }
 
     .nav-link {
-      font: inherit;
+      font-family: var(--font-ui);
       font-size: 0.9rem;
       font-weight: 500;
-      color: var(--text-muted);
+      color: var(--ink-muted);
       background: transparent;
       border: none;
-      padding: 0.45rem 0.7rem;
-      border-radius: 8px;
+      padding: 0.42rem 0.72rem;
+      border-radius: 6px;
       text-decoration: none;
       cursor: pointer;
       transition: color 0.15s ease, background-color 0.15s ease;
     }
 
-    .nav-link:hover,
-    .nav-link[aria-current="page"] {
-      color: var(--text-primary);
-      background: rgba(0, 0, 0, 0.04);
+    .nav-link:hover {
+      color: var(--carbon-black);
+      background: var(--surface-tint);
     }
 
-    .divider {
+    .nav-link[aria-current="page"] {
+      color: var(--observatory-navy);
+      background: #EEF2F6;
+      font-weight: 500;
+    }
+
+    .nav-divider {
       width: 1px;
-      height: 18px;
-      background: var(--border-subtle);
-      margin: 0 0.35rem;
+      height: 16px;
+      background: var(--border-hairline);
+      margin: 0 0.4rem;
     }
 
     .nav-btn {
-      font: inherit;
+      font-family: var(--font-ui);
       font-size: 0.88rem;
-      font-weight: 600;
-      color: #FFFFFF;
-      background: var(--text-primary);
-      border: none;
-      padding: 0.5rem 0.95rem;
-      border-radius: 8px;
+      font-weight: 500;
+      color: var(--canvas-white);
+      background-color: var(--observatory-navy);
+      border: 1px solid var(--observatory-navy);
+      padding: 0.46rem 0.95rem;
+      border-radius: 6px;
       cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+      transition: background-color 0.15s ease;
     }
 
     .nav-btn:hover {
-      opacity: 0.92;
-      transform: translateY(-1.5px);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-    }
-
-    main, footer {
-      position: relative;
-      z-index: 1;
+      background-color: var(--observatory-navy-hover);
     }
 
     /* =========================================
-       Editorial About Layout
+       Editorial Layout
        ========================================= */
-    .about-article {
-      max-width: 680px;
+    .page-wrap {
+      max-width: 640px;
       margin: 0 auto;
       padding: 4.5rem 1.5rem 6rem;
     }
 
-    .about-header {
+    .page-header {
       margin-bottom: 3.25rem;
-      padding-bottom: 2.25rem;
-      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .about-header .eyebrow {
+    .kicker {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      font-size: 0.8rem;
-      font-weight: 600;
+      gap: 0.5rem;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent-sage);
-      background: var(--accent-sage-soft);
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      margin-bottom: 1.1rem;
+      color: var(--observatory-navy);
+      margin-bottom: 0.85rem;
     }
 
-    /* Subtle pulse dot inside eyebrow */
-    .pulse-dot {
-      width: 6px;
-      height: 6px;
+    .kicker-mark {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--accent-sage);
-      display: inline-block;
-      animation: softPulse 2.6s var(--ease-breath) infinite;
+      background-color: var(--observatory-navy);
     }
 
-    @keyframes softPulse {
-      0%, 100% { transform: scale(0.85); opacity: 0.55; }
-      50%      { transform: scale(1.3); opacity: 1; }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 2.9rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--carbon-black);
+      margin: 0 0 1.1rem;
     }
 
-    .about-header h1 {
-      font-size: clamp(2.25rem, 5vw, 3.15rem);
-      font-weight: 750;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
-      margin: 0 0 1.15rem;
-      color: var(--text-primary);
-    }
-
-    .about-lead {
-      font-size: 1.2rem;
-      color: var(--text-muted);
+    .lead {
+      font-family: var(--font-ui);
+      font-size: 1.12rem;
+      font-weight: 400;
       line-height: 1.65;
+      color: var(--ink-muted);
       margin: 0;
     }
 
-    .about-body h2 {
-      font-size: 1.45rem;
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin: 3.25rem 0 0.9rem;
-      position: relative;
-      display: inline-block;
+      color: var(--carbon-black);
+      margin: 3.25rem 0 0.85rem;
     }
 
-    .about-body h2::after {
-      content: "";
-      display: block;
-      width: 0;
-      height: 2.5px;
-      background: var(--accent-sage);
-      opacity: 0.45;
-      margin-top: 0.4rem;
-      border-radius: 2px;
-      transition: width 0.85s var(--ease-out-expo) 0.15s;
-    }
-
-    .about-body h2.is-visible::after {
-      width: 2.6rem;
-    }
-
-    .about-body p {
-      font-size: 1.06rem;
-      color: var(--text-body);
-      line-height: 1.78;
-      margin: 0 0 1.35rem;
+    p {
+      font-family: var(--font-ui);
+      font-size: 1.01rem;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--carbon-black);
+      margin: 0 0 1.25rem;
     }
 
     /* =========================================
-       Interactive Energy Filter with Spring Glider
+       Interactive Energy Sandbox (Flat & High-Contrast)
        ========================================= */
-    .energy-demo {
+    .product-sandbox {
       margin: 2rem 0 2.75rem;
-      padding: 1.5rem;
-      background: var(--bg-surface);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      box-shadow: 0 14px 36px -16px rgba(0, 0, 0, 0.06);
-      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+      border: 1px solid var(--border-ink);
+      border-radius: 8px;
+      background: var(--canvas-white);
+      overflow: hidden;
     }
 
-    .energy-demo-top {
+    .sandbox-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-bottom: 1.2rem;
+      gap: 0.75rem;
+      padding: 0.8rem 1.1rem;
+      background: var(--surface-tint);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
-    .energy-demo-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
+    .sandbox-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--carbon-black);
     }
 
-    .energy-pills {
+    .segmented-control {
       position: relative;
       display: inline-flex;
-      background: #F1F1EF;
-      padding: 0.25rem;
-      border-radius: 11px;
-      gap: 0.15rem;
+      background: #E2E8F0;
+      padding: 3px;
+      border-radius: 6px;
     }
 
-    /* Sliding Spring Pill Indicator */
-    .pill-glider {
+    .segment-thumb {
       position: absolute;
-      top: 0.25rem;
-      left: 0.25rem;
-      height: calc(100% - 0.5rem);
-      background: #FFFFFF;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      transition: transform 0.45s var(--ease-spring), width 0.45s var(--ease-spring);
+      top: 3px;
+      left: 3px;
+      height: calc(100% - 6px);
+      background: var(--observatory-navy);
+      border-radius: 4px;
+      transition: transform 0.28s var(--ease-settle), width 0.28s var(--ease-settle);
       pointer-events: none;
-      z-index: 0;
     }
 
-    .energy-pill {
+    .segment-btn {
       position: relative;
       z-index: 1;
       border: none;
       background: transparent;
-      padding: 0.42rem 0.85rem;
-      border-radius: 8px;
-      font: inherit;
-      font-size: 0.85rem;
-      font-weight: 550;
-      color: var(--text-muted);
+      padding: 0.32rem 0.72rem;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--carbon-black);
       cursor: pointer;
-      transition: color 0.25s ease;
+      transition: color 0.18s ease;
     }
 
-    .energy-pill:hover,
-    .energy-pill[aria-pressed="true"] {
-      color: var(--text-primary);
+    .segment-btn[aria-pressed="true"] {
+      color: var(--canvas-white);
     }
 
-    .demo-task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .demo-task {
+    .task-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.8rem 1rem;
-      background: #FFFFFF;
-      border: 1px solid var(--border-subtle);
-      border-radius: 11px;
-      font-size: 0.95rem;
-      transition:
-        opacity 0.4s var(--ease-out-expo),
-        transform 0.45s var(--ease-spring),
-        border-color 0.3s ease,
-        box-shadow 0.35s ease,
-        background-color 0.3s ease;
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border-hairline);
+      cursor: pointer;
+      transition: opacity 0.2s ease, background-color 0.15s ease;
     }
 
-    .demo-task-left {
+    .task-row:last-child {
+      border-bottom: none;
+    }
+
+    .task-row:hover {
+      background-color: var(--surface-tint);
+    }
+
+    .task-row.is-dimmed {
+      opacity: 0.3;
+    }
+
+    .task-row-left {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.75rem;
     }
 
-    .task-ring {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 1.8px solid var(--border-strong);
-      flex-shrink: 0;
-      transition: border-color 0.3s ease, transform 0.35s var(--ease-spring), background-color 0.3s ease;
-    }
-
-    .demo-task.is-highlighted {
-      border-color: var(--border-strong);
-      transform: translateX(4px) scale(1.01);
-      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.08);
-    }
-
-    .demo-task.is-highlighted .task-ring {
-      border-color: var(--accent-sage);
-      background-color: var(--accent-sage-soft);
-      transform: scale(1.15);
-    }
-
-    .demo-task.is-dimmed {
-      opacity: 0.32;
-      transform: scale(0.98);
-      background: #FAF9F8;
-    }
-
-    .demo-task-tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.24rem 0.6rem;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .tag-low  { background: var(--accent-amber-soft); color: var(--accent-amber); }
-    .tag-mid  { background: var(--accent-sage-soft); color: var(--accent-sage); }
-    .tag-high { background: var(--accent-indigo-soft); color: var(--accent-indigo); }
-
-    .energy-demo-status {
-      margin: 0.9rem 0 0;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      text-align: right;
-    }
-
-    /* =========================================
-       Interactive Principle Cards + Rollover Demo
-       ========================================= */
-    .principle-list {
-      list-style: none;
-      margin: 1.5rem 0 2.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-      padding-left: 0;
-      perspective: 900px;
-    }
-
-    .principle-list li {
-      padding: 1.1rem 1.25rem 1.1rem 3.1rem;
-      border-radius: 14px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      backdrop-filter: blur(6px);
-      position: relative;
-      font-size: 1.03rem;
-      line-height: 1.65;
-      color: var(--text-body);
-      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.4s var(--ease-out-expo), transform 0.4s var(--ease-spring);
-    }
-
-    .principle-list li:hover {
-      background-color: var(--bg-surface-elevated);
-      border-color: var(--border-strong);
-      transform: translateY(-3px);
-      box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.07);
-    }
-
-    .principle-list li span.bullet-emoji {
-      position: absolute;
-      left: 1.05rem;
-      top: 1.12rem;
-      font-size: 1.18rem;
-      display: inline-block;
-      transition: transform 0.45s var(--ease-spring);
-    }
-
-    .principle-list li:hover span.bullet-emoji {
-      transform: scale(1.26) rotate(-10deg);
-    }
-
-    /* Interactive "Try Rollover" micro-button inside Zero Guilt card */
-    .rollover-btn {
+    .observatory-check {
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      border: 1.5px solid var(--carbon-black);
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      margin-top: 0.65rem;
-      padding: 0.35rem 0.7rem;
-      font: inherit;
-      font-size: 0.82rem;
-      font-weight: 550;
-      color: var(--accent-sage);
-      background: var(--accent-sage-soft);
-      border: 1px solid rgba(46, 111, 64, 0.16);
-      border-radius: 7px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.3s var(--ease-spring);
-    }
-
-    .rollover-btn:hover {
-      background: rgba(46, 111, 64, 0.14);
-      transform: translateY(-1px);
-    }
-
-    .rollover-btn .rollover-icon {
-      display: inline-block;
-      transition: transform 0.55s var(--ease-spring);
-    }
-
-    .rollover-btn.is-rolled .rollover-icon {
-      transform: rotate(360deg);
-    }
-
-    /* =========================================
-       Solar & Lunar Etymology Orbit Diagram
-       ========================================= */
-    .epact-celestial-card {
-      margin: 1.65rem 0 2rem;
-      padding: 1.5rem;
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(254, 243, 199, 0.24) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(224, 231, 255, 0.26) 100%);
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .celestial-orbit-stage {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      background: var(--canvas-white);
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.2s var(--ease-snappy);
     }
 
-    /* Outer Lunar Track */
-    .orbit-ring-lunar {
-      position: absolute;
-      inset: 4px;
-      border-radius: 50%;
-      border: 1px dashed rgba(55, 48, 163, 0.26);
-      animation: orbitSpin 18s linear infinite;
-    }
-
-    .orbit-moon {
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.95rem;
-      filter: drop-shadow(0 2px 4px rgba(55, 48, 163, 0.2));
-    }
-
-    /* Inner Solar Track */
-    .orbit-ring-solar {
-      position: absolute;
-      inset: 22px;
-      border-radius: 50%;
-      border: 1px solid rgba(180, 83, 9, 0.22);
-      animation: orbitSpin 11s linear infinite reverse;
-    }
-
-    .orbit-sun-core {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #FDE68A 0%, #F59E0B 100%);
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
-      animation: sunGlow 4s var(--ease-breath) infinite alternate;
-    }
-
-    @keyframes orbitSpin {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-
-    @keyframes sunGlow {
-      0%   { transform: scale(0.94); box-shadow: 0 0 14px rgba(245, 158, 11, 0.35); }
-      100% { transform: scale(1.06); box-shadow: 0 0 24px rgba(245, 158, 11, 0.65); }
-    }
-
-    .etymology-text p {
-      margin: 0;
-      font-size: 1.03rem;
-      line-height: 1.65;
-      color: var(--text-primary);
-    }
-
-    .etymology-caption {
-      display: block;
-      margin-top: 0.45rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: var(--accent-sage);
-    }
-
-    /* =========================================
-       3D Tilt Maker Card
-       ========================================= */
-    .maker-stage {
-      perspective: 1000px;
-      margin-top: 3.5rem;
-    }
-
-    .maker-box {
-      padding: 1.85rem;
-      background: var(--bg-surface-elevated);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      display: flex;
-      align-items: flex-start;
-      gap: 1.35rem;
-      position: relative;
-      overflow: hidden;
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), border-color 0.3s ease;
-    }
-
-    .maker-box::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(255, 255, 255, 0.92) 0%,
-        rgba(255, 255, 255, 0) 65%
-      );
+    .observatory-check svg {
+      width: 10px;
+      height: 10px;
+      stroke: var(--canvas-white);
+      stroke-width: 2.5;
+      fill: none;
       opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.15s ease;
     }
 
-    .maker-box:hover::before {
+    .task-row.is-done .observatory-check {
+      background-color: var(--observatory-navy);
+      border-color: var(--observatory-navy);
+      transform: scale(1.06);
+    }
+
+    .task-row.is-done .observatory-check svg {
       opacity: 1;
     }
 
-    .maker-box:hover {
-      box-shadow: 0 22px 42px -16px rgba(0, 0, 0, 0.09);
-      border-color: var(--border-strong);
+    .task-row.is-done .task-name {
+      color: var(--ink-muted);
+      text-decoration: line-through;
     }
 
-    .maker-avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #191919 0%, #3A3A38 100%);
-      color: #FFFFFF;
+    .task-name {
+      font-size: 0.94rem;
+      font-weight: 400;
+      color: var(--carbon-black);
+    }
+
+    .energy-tag {
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      border: 1px solid var(--border-hairline);
+      color: var(--carbon-black);
+      background: var(--surface-tint);
+    }
+
+    .energy-tag.high {
+      background: var(--observatory-navy);
+      border-color: var(--observatory-navy);
+      color: var(--canvas-white);
+    }
+
+    .sandbox-footer {
+      padding: 0.6rem 1.1rem;
+      background: var(--surface-tint);
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* =========================================
+       Editorial Principles Table
+       ========================================= */
+    .principles {
+      margin: 1.75rem 0 2.5rem;
+      border-top: 1px solid var(--border-ink);
+    }
+
+    .principle-item {
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: 175px 1fr;
+      gap: 1rem;
+      align-items: baseline;
+    }
+
+    .principle-item:last-child {
+      border-bottom-color: var(--border-ink);
+    }
+
+    .principle-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--carbon-black);
+    }
+
+    .principle-desc {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* =========================================
+       Etymology Callout (Observatory Navy + Minimal Eclipse)
+       ========================================= */
+    .etymology-block {
+      margin: 1.5rem 0 2rem;
+      padding: 1.4rem 1.5rem;
+      background: var(--observatory-navy);
+      color: var(--canvas-white);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .etymology-eclipse {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .etymology-eclipse .eclipse-moon {
+      animation: eclipseDrift 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes eclipseDrift {
+      0%   { transform: translate(0px, 0px); }
+      100% { transform: translate(-4px, 4px); }
+    }
+
+    .etymology-block p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--canvas-white);
+    }
+
+    /* =========================================
+       Creator Sign-off
+       ========================================= */
+    .maker-note {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: flex-start;
+      gap: 1.15rem;
+    }
+
+    .maker-monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--observatory-navy);
+      color: var(--canvas-white);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 1.2rem;
       flex-shrink: 0;
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
-      transition: transform 0.4s var(--ease-spring);
     }
 
-    .maker-box:hover .maker-avatar {
-      transform: scale(1.07);
+    .maker-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 0.35rem;
+      color: var(--carbon-black);
     }
 
-    .maker-info h3 {
-      font-size: 1.12rem;
-      margin: 0 0 0.4rem;
-    }
-
-    .maker-info p {
-      font-size: 0.96rem;
-      color: var(--text-muted);
+    .maker-content p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
       line-height: 1.65;
-      margin: 0 0 1.1rem;
+      margin: 0 0 0.9rem;
     }
 
-    .maker-links {
+    .maker-actions {
       display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
     }
 
-    .github-link {
+    .text-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      font-size: 0.9rem;
-      font-weight: 550;
-      color: var(--text-primary);
-      background: #FFFFFF;
-      border: 1px solid var(--border-subtle);
-      padding: 0.5rem 0.95rem;
-      border-radius: 8px;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--observatory-navy);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: opacity 0.15s ease;
+    }
+
+    .text-link:hover {
+      opacity: 0.72;
+    }
+
+    .text-link.secondary {
+      color: var(--ink-muted);
       text-decoration: none;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
     }
 
-    .github-link:hover {
-      background: #F5F5F4;
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+    .text-link.secondary:hover {
+      color: var(--carbon-black);
+      opacity: 1;
     }
 
-    .github-link .link-arrow {
-      display: inline-block;
-      transition: transform 0.25s var(--ease-spring);
-    }
-
-    .github-link:hover .link-arrow {
-      transform: translateX(-3px);
-    }
-
-    /* Footer */
+    /* =========================================
+       Footer
+       ========================================= */
     footer {
-      border-top: 1px solid var(--border-subtle);
-      background: rgba(251, 251, 250, 0.7);
+      border-top: 1px solid var(--border-hairline);
+      background: var(--canvas-white);
       padding: 3.5rem 1.5rem;
     }
 
     .footer-inner {
-      max-width: 1040px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -771,15 +566,16 @@
     }
 
     .footer-brand p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin: 0.6rem 0 0.85rem;
-      max-width: 260px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 0.85rem 0 0.6rem;
+      max-width: 240px;
+      line-height: 1.55;
     }
 
     .copyright {
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: var(--ink-muted);
     }
 
     .footer-links {
@@ -791,259 +587,230 @@
     .footer-col {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
 
     .footer-col h5 {
-      font-size: 0.8rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-primary);
+      color: var(--carbon-black);
       margin: 0 0 0.25rem;
     }
 
     .footer-col a {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
       text-decoration: none;
       transition: color 0.15s ease;
     }
 
     .footer-col a:hover {
-      color: var(--text-primary);
+      color: var(--carbon-black);
     }
 
-    /* =========================================
-       Entrance & Scroll Reveal Animations
-       ========================================= */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    @keyframes quietEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes leafSpin3D {
-      0%   { transform: perspective(400px) rotateY(0deg); }
-      50%  { transform: perspective(400px) rotateY(180deg) scale(1.15); }
-      100% { transform: perspective(400px) rotateY(360deg); }
+    .page-header {
+      animation: quietEnter 0.45s var(--ease-settle) both;
     }
-
-    .logo .logo-leaf {
-      display: inline-block;
-      transform-style: preserve-3d;
-    }
-
-    .logo:hover .logo-leaf {
-      animation: leafSpin3D 0.9s var(--ease-out-expo);
-    }
-
-    .hero-stagger-1 { opacity: 0; animation: fadeSlideUp 0.75s var(--ease-out-expo) 0.05s forwards; }
-    .hero-stagger-2 { opacity: 0; animation: fadeSlideUp 0.8s var(--ease-out-expo) 0.15s forwards; }
-    .hero-stagger-3 { opacity: 0; animation: fadeSlideUp 0.85s var(--ease-out-expo) 0.26s forwards; }
-
-    .scroll-reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
-    }
-
-    .scroll-reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .principle-list li.scroll-reveal:nth-child(1) { transition-delay: 0.05s; }
-    .principle-list li.scroll-reveal:nth-child(2) { transition-delay: 0.15s; }
-    .principle-list li.scroll-reveal:nth-child(3) { transition-delay: 0.25s; }
 
     @media (prefers-reduced-motion: reduce) {
-      .floating-emoji-bg, .reading-progress, .orbit-ring-lunar, .orbit-ring-solar, .orbit-sun-core, .ambient-glow, .pulse-dot {
+      .page-header, .etymology-eclipse .eclipse-moon {
         animation: none !important;
       }
-      .floating-emoji-bg, .reading-progress { display: none !important; }
-      .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .scroll-reveal, .maker-box, .principle-list li {
-        opacity: 1 !important;
-        transform: none !important;
-        animation: none !important;
+      .segment-thumb, .eclipse-mark .eclipse-shadow, .observatory-check {
         transition: none !important;
       }
     }
 
     @media (max-width: 640px) {
-      .about-article { padding-top: 3rem; }
-      .maker-box, .epact-celestial-card { flex-direction: column; align-items: flex-start; }
+      .page-wrap { padding-top: 3rem; }
+      .principle-item { grid-template-columns: 1fr; gap: 0.35rem; }
+      .etymology-block, .maker-note { flex-direction: column; }
       header nav .nav-link:not([aria-current="page"]) { display: none; }
     }
   </style>
 </head>
-<body data-cinematic="minimal" data-energy-mood="all">
+<body>
 
-  <!-- Top Reading Progress Line -->
-  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
-
-  <!-- Breathing Celestial Ambient Glow -->
-  <div class="ambient-glow" aria-hidden="true"></div>
-
-  <!-- Ambient 3D Floating Emoji Background -->
-  <div class="floating-emoji-bg" id="floatingEmojis" aria-hidden="true"></div>
-
-  <!-- Sticky Top Navigation -->
+  <!-- Top Navigation -->
   <header>
     <div class="header-inner">
-      <a href="index.html" class="logo"><span class="logo-leaf" aria-hidden="true">🌿</span> Epact</a>
+      <a href="index.html" class="epact-lockup" aria-label="Epact home">
+        <!-- Minimal Eclipse Icon Mark -->
+        <svg class="eclipse-mark" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org" aria-hidden="true">
+          <rect width="100" height="100" rx="18" fill="#0F1E3D"/>
+          <circle cx="46" cy="54" r="24" fill="#FFFFFF"/>
+          <circle class="eclipse-shadow" cx="62" cy="38" r="19" fill="#090A0D"/>
+        </svg>
+        <span class="epact-wordmark">epact</span>
+      </a>
+
       <nav aria-label="Main navigation">
-        <a href="about.html" class="nav-link" aria-current="page"><span aria-hidden="true">💡</span> About</a>
-        <a href="features.html" class="nav-link"><span aria-hidden="true">✨</span> Features</a>
-        <a href="pricing.html" class="nav-link"><span aria-hidden="true">🏷️</span> Pricing</a>
-        <div class="divider" aria-hidden="true"></div>
+        <a href="about.html" class="nav-link" aria-current="page">About</a>
+        <a href="features.html" class="nav-link">Features</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        <div class="nav-divider" aria-hidden="true"></div>
         <button type="button" class="nav-link">Log in</button>
         <button type="button" class="nav-btn">Get Epact free</button>
       </nav>
     </div>
   </header>
 
-  <!-- Single-Column Editorial About Content -->
-  <main>
-    <article class="about-article">
-      <div class="about-header">
-        <span class="eyebrow hero-stagger-1"><span class="pulse-dot" aria-hidden="true"></span> Our Philosophy</span>
-        <h1 class="hero-stagger-2">A calmer way to get things done.</h1>
-        <p class="about-lead hero-stagger-3">
-          Epact is an independent productivity app built around a simple idea: your daily to-do list should respect your real energy levels.
-        </p>
+  <!-- Main Editorial Content -->
+  <main class="page-wrap">
+    <div class="page-header">
+      <div class="kicker">
+        <span class="kicker-mark" aria-hidden="true"></span>
+        <span>About Epact</span>
+      </div>
+      <h1>A calmer way to get things done.</h1>
+      <p class="lead">
+        Epact is an independent productivity app built around a simple idea: your daily to-do list should respect your real energy levels.
+      </p>
+    </div>
+
+    <section>
+      <h2>The problem with traditional to-do apps</h2>
+      <p>
+        Most productivity tools treat every hour of your day—and every day of your week—as identical. They assume you wake up at 100% battery every morning, ready to tackle complex work on a strict schedule.
+      </p>
+      <p>
+        When life gets in the way, those tools punish you with bright red overdue badges, broken streaks, and an ever-growing backlog that makes you want to close the tab altogether.
+      </p>
+
+      <h2>How Epact is different</h2>
+      <p>
+        Instead of sorting tasks purely by deadlines or arbitrary priority flags, Epact asks how much energy you actually have right now—and surfaces only the tasks that fit.
+      </p>
+
+      <!-- Interactive Energy Filter Sandbox -->
+      <div class="product-sandbox" role="region" aria-label="Energy filter preview">
+        <div class="sandbox-bar">
+          <span class="sandbox-title">Current energy</span>
+          <div class="segmented-control" role="group" aria-label="Filter tasks by energy">
+            <div class="segment-thumb" id="segmentThumb" aria-hidden="true"></div>
+            <button type="button" class="segment-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="segment-btn" data-filter="low" aria-pressed="false">Low</button>
+            <button type="button" class="segment-btn" data-filter="mid" aria-pressed="false">Steady</button>
+            <button type="button" class="segment-btn" data-filter="high" aria-pressed="false">High</button>
+          </div>
+        </div>
+
+        <div class="task-rows">
+          <div class="task-row" data-energy="low" role="button" tabindex="0" aria-pressed="false">
+            <div class="task-row-left">
+              <span class="observatory-check" aria-hidden="true">
+                <svg viewBox="0 0 12 12"><polyline points="2.5 6.5 5 9 9.5 3.5"/></svg>
+              </span>
+              <span class="task-name">Water the houseplants &amp; clear desk</span>
+            </div>
+            <span class="energy-tag low">Low</span>
+          </div>
+
+          <div class="task-row" data-energy="mid" role="button" tabindex="0" aria-pressed="false">
+            <div class="task-row-left">
+              <span class="observatory-check" aria-hidden="true">
+                <svg viewBox="0 0 12 12"><polyline points="2.5 6.5 5 9 9.5 3.5"/></svg>
+              </span>
+              <span class="task-name">Reply to client emails &amp; review notes</span>
+            </div>
+            <span class="energy-tag mid">Steady</span>
+          </div>
+
+          <div class="task-row" data-energy="high" role="button" tabindex="0" aria-pressed="false">
+            <div class="task-row-left">
+              <span class="observatory-check" aria-hidden="true">
+                <svg viewBox="0 0 12 12"><polyline points="2.5 6.5 5 9 9.5 3.5"/></svg>
+              </span>
+              <span class="task-name">Architect v2 database schema</span>
+            </div>
+            <span class="energy-tag high">High</span>
+          </div>
+        </div>
+
+        <div class="sandbox-footer">
+          <span id="sandboxStatus" aria-live="polite">Showing 3 tasks</span>
+          <span>Click a task to complete</span>
+        </div>
       </div>
 
-      <div class="about-body">
-        <h2 class="scroll-reveal">The problem with traditional to-do apps</h2>
-        <p class="scroll-reveal">
-          Most productivity tools treat every hour of your day—and every day of your week—as identical. They assume you wake up at 100% battery every morning, ready to tackle complex work on a strict schedule.
-        </p>
-        <p class="scroll-reveal">
-          When life gets in the way, those tools punish you with bright red overdue badges, broken streaks, and an ever-growing backlog that makes you want to close the tab altogether.
-        </p>
-
-        <h2 class="scroll-reveal">How Epact is different</h2>
-        <p class="scroll-reveal">
-          Instead of sorting tasks purely by deadlines or arbitrary priority flags, Epact asks how much energy you actually have right now—and surfaces only the tasks that fit.
-        </p>
-
-        <!-- Interactive Energy Filter Mini-Demo -->
-        <div class="energy-demo scroll-reveal" role="region" aria-label="Interactive energy filter preview">
-          <div class="energy-demo-top">
-            <span class="energy-demo-label">⚡ Check in with your current energy:</span>
-            <div class="energy-pills" id="energyPills" role="group" aria-label="Select current energy level">
-              <div class="pill-glider" id="pillGlider" aria-hidden="true"></div>
-              <button type="button" class="energy-pill" data-filter="all" aria-pressed="true">All</button>
-              <button type="button" class="energy-pill" data-filter="low" aria-pressed="false">🪫 Low</button>
-              <button type="button" class="energy-pill" data-filter="mid" aria-pressed="false">🌿 Steady</button>
-              <button type="button" class="energy-pill" data-filter="high" aria-pressed="false">☀️ High</button>
-            </div>
-          </div>
-
-          <div class="demo-task-list" id="demoTaskList">
-            <div class="demo-task" data-energy="low">
-              <div class="demo-task-left">
-                <span class="task-ring" aria-hidden="true"></span>
-                <span>Water the houseplants &amp; clear desk</span>
-              </div>
-              <span class="demo-task-tag tag-low">Low energy</span>
-            </div>
-            <div class="demo-task" data-energy="mid">
-              <div class="demo-task-left">
-                <span class="task-ring" aria-hidden="true"></span>
-                <span>Reply to client emails &amp; review notes</span>
-              </div>
-              <span class="demo-task-tag tag-mid">Steady focus</span>
-            </div>
-            <div class="demo-task" data-energy="high">
-              <div class="demo-task-left">
-                <span class="task-ring" aria-hidden="true"></span>
-                <span>Architect v2 database schema</span>
-              </div>
-              <span class="demo-task-tag tag-high">Deep work</span>
-            </div>
-          </div>
-
-          <p class="energy-demo-status" id="demoStatus" aria-live="polite">
-            Showing all 3 tasks across every energy level.
+      <div class="principles">
+        <div class="principle-item">
+          <div class="principle-title">Energy-first planning</div>
+          <p class="principle-desc">
+            Match low-effort chores to tired afternoons and save deep work for when your focus is sharp.
           </p>
         </div>
 
-        <ul class="principle-list">
-          <li class="scroll-reveal">
-            <span class="bullet-emoji" aria-hidden="true">🪫</span>
-            <strong>Energy-first planning:</strong> Match low-effort chores to tired afternoons and save deep work for when your focus is sharp.
-          </li>
-          <li class="scroll-reveal">
-            <span class="bullet-emoji" aria-hidden="true">🕊️</span>
-            <strong>Zero guilt:</strong> Unfinished tasks roll forward quietly without red warning labels or shame.
-            <div>
-              <button type="button" class="rollover-btn" id="rolloverBtn">
-                <span class="rollover-icon" aria-hidden="true">↻</span>
-                <span id="rolloverText">Test gentle rollover to tomorrow</span>
-              </button>
-            </div>
-          </li>
-          <li class="scroll-reveal">
-            <span class="bullet-emoji" aria-hidden="true">🫧</span>
-            <strong>Intentional simplicity:</strong> No bloated dashboards, complicated setups, or features you never asked for.
-          </li>
-        </ul>
-
-        <h2 class="scroll-reveal">What “Epact” means</h2>
-        <div class="epact-celestial-card scroll-reveal">
-          <div class="celestial-orbit-stage" aria-hidden="true">
-            <div class="orbit-ring-lunar">
-              <span class="orbit-moon">🌙</span>
-            </div>
-            <div class="orbit-ring-solar"></div>
-            <div class="orbit-sun-core"></div>
-          </div>
-          <div class="etymology-text">
-            <p>
-              Historically, an <em>epact</em> measures the difference between solar and lunar cycles—aligning two distinct natural rhythms into harmony.
-            </p>
-            <span class="etymology-caption">Solar drive · Lunar rest · Human rhythm</span>
-          </div>
+        <div class="principle-item">
+          <div class="principle-title">Zero guilt</div>
+          <p class="principle-desc">
+            Unfinished tasks roll forward quietly to the next day without red warning labels or broken streaks.
+          </p>
         </div>
-        <p class="scroll-reveal">
-          That is what this app aims to do for your work: align what needs to get done with your natural human rhythm, rather than forcing you to run like a machine.
-        </p>
 
-        <!-- 3D Interactive Creator Bio Box -->
-        <div class="maker-stage scroll-reveal">
-          <div class="maker-box" id="makerCard">
-            <div class="maker-avatar" aria-hidden="true">A</div>
-            <div class="maker-info">
-              <h3>Built by Aerjet</h3>
-              <p>
-                Hi, I’m <strong>Aerjet</strong>. I started building Epact because I wanted a quiet, everyday workspace that actually worked on low-energy days too. Version 1 is designed and coded independently with speed and simplicity at its core.
-              </p>
-              <div class="maker-links">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="github-link">
-                  <span aria-hidden="true">🐙</span> GitHub (@Aerjet)
-                </a>
-                <a href="index.html" class="github-link">
-                  <span class="link-arrow" aria-hidden="true">←</span> Back to home
-                </a>
-              </div>
-            </div>
+        <div class="principle-item">
+          <div class="principle-title">Intentional simplicity</div>
+          <p class="principle-desc">
+            No bloated dashboards, complicated setups, or features you never asked for.
+          </p>
+        </div>
+      </div>
+
+      <h2>What “Epact” means</h2>
+      <div class="etymology-block">
+        <svg class="etymology-eclipse" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org" aria-hidden="true">
+          <circle cx="21" cy="27" r="13" fill="#FFFFFF"/>
+          <circle class="eclipse-moon" cx="31" cy="17" r="10.5" fill="#090A0D"/>
+        </svg>
+        <p>
+          Historically, an <em>epact</em> measures the difference between solar and lunar cycles—aligning two distinct natural rhythms into harmony.
+        </p>
+      </div>
+      <p>
+        That is what this app aims to do for your work: align what needs to get done with your natural human rhythm, rather than forcing you to run like a machine.
+      </p>
+
+      <!-- Creator Sign-off -->
+      <div class="maker-note">
+        <div class="maker-monogram" aria-hidden="true">A</div>
+        <div class="maker-content">
+          <h3>Built by Aerjet</h3>
+          <p>
+            Hi, I’m Aerjet. I started building Epact because I wanted a quiet, everyday workspace that actually worked on low-energy days too. Version 1 is designed and coded independently with speed and simplicity at its core.
+          </p>
+          <div class="maker-actions">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-link">
+              GitHub (@Aerjet) ↗
+            </a>
+            <a href="index.html" class="text-link secondary">
+              ← Back to home
+            </a>
           </div>
         </div>
       </div>
-    </article>
+    </section>
   </main>
 
-  <!-- Footer Navigation -->
+  <!-- Footer -->
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <a href="index.html" class="logo"><span class="logo-leaf" aria-hidden="true">🌿</span> Epact</a>
+        <a href="index.html" class="epact-lockup" aria-label="Epact home">
+          <svg class="eclipse-mark" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org" aria-hidden="true">
+            <rect width="100" height="100" rx="18" fill="#0F1E3D"/>
+            <circle cx="46" cy="54" r="24" fill="#FFFFFF"/>
+            <circle class="eclipse-shadow" cx="62" cy="38" r="19" fill="#090A0D"/>
+          </svg>
+          <span class="epact-wordmark">epact</span>
+        </a>
         <p>Calm, energy-aware productivity for everyday life.</p>
         <span class="copyright">© 2026 Epact · Created by Aerjet</span>
       </div>
@@ -1073,187 +840,64 @@
     </div>
   </footer>
 
-  <script src="welcome.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const buttons = document.querySelectorAll(".segment-btn");
+      const thumb = document.getElementById("segmentThumb");
+      const rows = document.querySelectorAll(".task-row");
+      const status = document.getElementById("sandboxStatus");
 
-      // 1. Curated Ambient 3D Floating Emoji Background
-      const bgContainer = document.getElementById("floatingEmojis");
-      if (bgContainer && !prefersReducedMotion) {
-        const emojiPool = [
-          "🌿", "✨", "🌙", "☀️", "🫧", "🕊️", "🍃", "⭐",
-          "🌊", "☁️", "🪴", "🪐", "💫", "🔋", "🌤️", "🪷"
-        ];
-        const depths = ["depth-near", "depth-mid", "depth-far"];
-        const totalEmojis = 14;
-
-        for (let i = 0; i < totalEmojis; i++) {
-          const item = document.createElement("span");
-          item.className = `floating-emoji ${depths[i % depths.length]}`;
-          item.textContent = emojiPool[i % emojiPool.length];
-
-          const isLeftSide = i % 2 === 0;
-          const top = (i / totalEmojis) * 88 + (Math.random() * 8);
-          const left = isLeftSide ? (Math.random() * 22 + 2) : (Math.random() * 22 + 74);
-
-          item.style.top = `${top.toFixed(1)}%`;
-          item.style.left = `${left.toFixed(1)}%`;
-
-          const duration = (14 + Math.random() * 12).toFixed(1);
-          const delay = -(Math.random() * 18).toFixed(1);
-          const driftX = ((Math.random() > 0.5 ? 1 : -1) * (10 + Math.random() * 18)).toFixed(1);
-          const driftY = (-14 - Math.random() * 22).toFixed(1);
-
-          item.style.setProperty("--duration", `${duration}s`);
-          item.style.setProperty("--delay", `${delay}s`);
-          item.style.setProperty("--drift-x", `${driftX}px`);
-          item.style.setProperty("--drift-y", `${driftY}px`);
-
-          bgContainer.appendChild(item);
-        }
-      }
-
-      // 2. Smooth rAF-throttled Reading Progress Bar & Parallax
-      const progressBar = document.getElementById("readingProgress");
-      let scrollTicking = false;
-
-      window.addEventListener("scroll", () => {
-        if (!scrollTicking) {
-          requestAnimationFrame(() => {
-            const scrollTop = window.scrollY;
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-
-            if (progressBar && docHeight > 0) {
-              const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
-              progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-            }
-
-            if (bgContainer && !prefersReducedMotion) {
-              bgContainer.style.transform = `translate3d(0, ${(scrollTop * -0.06).toFixed(1)}px, 0)`;
-            }
-
-            scrollTicking = false;
-          });
-          scrollTicking = true;
-        }
-      }, { passive: true });
-
-      // 3. Spring-Gliding Energy Filter & Page Mood Shift
-      const pills = document.querySelectorAll(".energy-pill");
-      const glider = document.getElementById("pillGlider");
-      const tasks = document.querySelectorAll(".demo-task");
-      const demoStatus = document.getElementById("demoStatus");
-
-      const statusMessages = {
-        all: "Showing all 3 tasks across every energy level.",
-        low: "Low energy selected — surfacing 1 gentle, low-friction task.",
-        mid: "Steady focus selected — surfacing 1 balanced communication task.",
-        high: "High energy selected — surfacing 1 deep-focus creative task."
+      const statusLabels = {
+        all: "Showing 3 tasks",
+        low: "1 task matching low energy",
+        mid: "1 task matching steady energy",
+        high: "1 task matching high energy"
       };
 
-      function positionGlider(activeBtn) {
-        if (!glider || !activeBtn) return;
-        glider.style.width = `${activeBtn.offsetWidth}px`;
-        glider.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+      function syncThumb(activeBtn) {
+        if (!thumb || !activeBtn) return;
+        thumb.style.width = `${activeBtn.offsetWidth}px`;
+        thumb.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
       }
 
-      // Initialize glider position
-      const initialActive = document.querySelector('.energy-pill[aria-pressed="true"]');
-      if (initialActive) {
-        requestAnimationFrame(() => positionGlider(initialActive));
+      const initial = document.querySelector('.segment-btn[aria-pressed="true"]');
+      if (initial) {
+        requestAnimationFrame(() => syncThumb(initial));
         window.addEventListener("resize", () => {
-          const current = document.querySelector('.energy-pill[aria-pressed="true"]');
-          positionGlider(current);
+          syncThumb(document.querySelector('.segment-btn[aria-pressed="true"]'));
         });
       }
 
-      pills.forEach((pill) => {
-        pill.addEventListener("click", () => {
-          const selected = pill.dataset.filter;
-          pills.forEach((btn) => btn.setAttribute("aria-pressed", String(btn === pill)));
-          positionGlider(pill);
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          syncThumb(btn);
 
-          // Shift ambient mood across the page
-          document.body.setAttribute("data-energy-mood", selected);
-
-          tasks.forEach((task) => {
-            const isAll = selected === "all";
-            const matches = isAll || task.dataset.energy === selected;
-            task.classList.toggle("is-dimmed", !matches);
-            task.classList.toggle("is-highlighted", !isAll && matches);
+          rows.forEach((row) => {
+            const match = filter === "all" || row.dataset.energy === filter;
+            row.classList.toggle("is-dimmed", !match);
           });
 
-          if (demoStatus && statusMessages[selected]) {
-            demoStatus.textContent = statusMessages[selected];
+          if (status && statusLabels[filter]) {
+            status.textContent = statusLabels[filter];
           }
         });
       });
 
-      // 4. Interactive "Zero-Guilt Rollover" Button
-      const rolloverBtn = document.getElementById("rolloverBtn");
-      const rolloverText = document.getElementById("rolloverText");
-      let rolledOver = false;
-
-      if (rolloverBtn && rolloverText) {
-        rolloverBtn.addEventListener("click", () => {
-          rolledOver = !rolledOver;
-          rolloverBtn.classList.toggle("is-rolled", rolledOver);
-          rolloverText.textContent = rolledOver
-            ? "🕊️ Moved gently to tomorrow — zero red badges"
-            : "Test gentle rollover to tomorrow";
+      rows.forEach((row) => {
+        const toggle = () => {
+          const done = row.classList.toggle("is-done");
+          row.setAttribute("aria-pressed", String(done));
+        };
+        row.addEventListener("click", toggle);
+        row.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
         });
-      }
-
-      // 5. Scroll-Triggered Reveal Observer
-      const elements = document.querySelectorAll(".scroll-reveal");
-      if (!("IntersectionObserver" in window)) {
-        elements.forEach((el) => el.classList.add("is-visible"));
-      } else {
-        const observer = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                obs.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12, rootMargin: "0px 0px -25px 0px" }
-        );
-        elements.forEach((el) => observer.observe(el));
-      }
-
-      // 6. Smooth 60fps 3D Tilt on Maker Card
-      const makerCard = document.getElementById("makerCard");
-      const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
-
-      if (makerCard && hasFinePointer && !prefersReducedMotion) {
-        let rafId = null;
-
-        makerCard.addEventListener("mousemove", (e) => {
-          if (rafId) cancelAnimationFrame(rafId);
-          rafId = requestAnimationFrame(() => {
-            const rect = makerCard.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -4;
-            const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 4;
-
-            makerCard.style.transition = "transform 0.08s ease-out, box-shadow 0.3s ease, border-color 0.3s ease";
-            makerCard.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-            makerCard.style.setProperty("--mouse-x", `${((x / rect.width) * 100).toFixed(1)}%`);
-            makerCard.style.setProperty("--mouse-y", `${((y / rect.height) * 100).toFixed(1)}%`);
-          });
-        });
-
-        makerCard.addEventListener("mouseleave", () => {
-          if (rafId) cancelAnimationFrame(rafId);
-          makerCard.style.transition = "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease";
-          makerCard.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
-        });
-      }
+      });
     });
   </script>
 </body>
