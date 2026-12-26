@@ -3,67 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="epact workspace — your goals, notes, flashcards, calendar, and check-ins in one calm place." />
-  <title>epact — Workspace</title>
-  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <meta name="description" content="Epact — A calm, distraction-free workspace built around your energy." />
+  <title>Today — Epact</title>
   <link rel="stylesheet" href="./app.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('epact_v2_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    }());
+  </script>
 </head>
-<body class="epact-app">
+<body class="epact-app" data-energy-aura="steady">
+  <div id="spark-layer" class="spark-layer" aria-hidden="true"></div>
   <a class="skip-link" href="#workspace">Skip to workspace</a>
 
+  <!-- Minimal Notion / Netlify Top Bar -->
   <header class="app-header">
     <div class="app-header-inner">
       <div class="header-left">
-        <a class="app-brand" href="./index.html" aria-label="epact home">
-          <svg class="notebook-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="100" height="100" rx="22" fill="#00A82D"/>
-            <path d="M27 20 H59 L73 34 V80 H27 Z" fill="#FFFFFF"/>
-            <path d="M59 20 V34 H73 Z" fill="#D9F5E0"/>
-            <path class="bookmark-tab" d="M36 20 H47 V42 L41.5 37.5 L36 42 Z" fill="#94E130"/>
-          </svg>
-          <span>epact</span>
+        <button id="sidebar-toggle" class="icon-btn" type="button" title="Toggle sidebar (⌘\)" aria-label="Toggle sidebar" aria-expanded="true">
+          ☰
+        </button>
+
+        <a id="brand-logo" class="app-brand" href="./index.html" aria-label="Epact home">
+          <span class="green-badge" aria-hidden="true">🌿</span>
+          <span class="brand-name">Epact</span>
         </a>
+
         <nav class="app-tabs" aria-label="Workspace views">
-          <button class="app-tab is-active" type="button" data-view="today">Today</button>
-          <button class="app-tab" type="button" data-view="notes">Notes</button>
-          <button class="app-tab" type="button" data-view="flashcards">Flashcards</button>
+          <button class="app-tab is-active" type="button" data-view="today" aria-current="page">Today</button>
           <button class="app-tab" type="button" data-view="calendar">Calendar</button>
-          <button class="app-tab" type="button" data-view="checkin">Check-In</button>
+          <button class="app-tab" type="button" data-view="journal">Journal</button>
+          <button class="app-tab" type="button" data-view="notes">Notes</button>
         </nav>
       </div>
+
       <div class="app-header-actions">
-        <span id="streak-badge-top" class="streak-badge" style="margin-top:0;">🔥 0 day streak</span>
+        <div class="timer-group" role="group" aria-label="Focus session">
+          <button id="focus-timer-toggle" class="btn-ghost" type="button" title="Start focus block">
+            <span class="green-dot" aria-hidden="true"></span>
+            <span id="focus-timer-label">25m</span>
+          </button>
+          <button id="focus-timer-cycle" class="btn-ghost btn-xs" type="button" title="Cycle 15m / 25m / 45m">↻</button>
+        </div>
+
+        <button id="scratchpad-toggle" class="btn-ghost" type="button">Scratchpad</button>
+        <button id="cmd-trigger" class="btn-outline" type="button" title="Command palette">⌘K</button>
+        <button id="theme-toggle" class="btn-ghost" type="button" aria-label="Toggle dark mode">
+          <span id="theme-label">Dark</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <div class="workspace-shell">
-    <aside class="workspace-rail" aria-label="Workspace controls">
+  <div id="workspace-shell" class="workspace-shell">
+    <!-- Collapsible Flat Notion Sidebar (Zero Cards) -->
+    <aside id="workspace-rail" class="workspace-rail" aria-label="Workspace controls">
       <div class="rail-section">
-        <div class="rail-label">My 3 Wildest Goals</div>
-        <div id="goals-list"></div>
-        <button id="edit-goals-btn" class="btn-ghost btn-xs" type="button" style="margin-top:0.5rem;">✏️ Edit goals</button>
+        <div class="rail-label">Energy Mode</div>
+        <div class="battery-switcher" role="group" aria-label="Energy mode">
+          <button type="button" class="battery-option" data-energy="low">
+            <span class="emoji-chip">🪫</span>
+            <span>Low battery</span>
+          </button>
+          <button type="button" class="battery-option is-active" data-energy="steady">
+            <span class="emoji-chip">⚡</span>
+            <span>Steady flow</span>
+          </button>
+          <button type="button" class="battery-option" data-energy="deep">
+            <span class="emoji-chip">🚀</span>
+            <span>Deep focus</span>
+          </button>
+        </div>
+        <button id="show-all-tasks" class="rail-link-row" type="button">
+          <span>Show all tasks</span>
+          <span id="all-tasks-badge" class="mono-count">0</span>
+        </button>
       </div>
 
       <hr class="hairline" />
 
       <div class="rail-section">
-        <div class="rail-label">This Week</div>
-        <div class="goal-item">
-          <span class="goal-dot"></span>
-          <span class="goal-text" id="rail-tasks-count">0 tasks done</span>
+        <div class="rail-label">Sanctuary</div>
+        <div class="sanctuary-inline">
+          <span id="garden-visual" class="emoji-chip">🌱</span>
+          <div>
+            <strong id="garden-name">New sprout</strong>
+            <small id="xp-label">0 XP</small>
+          </div>
         </div>
-        <div class="goal-item">
-          <span class="goal-dot"></span>
-          <span class="goal-text" id="rail-cards-count">0 cards reviewed</span>
+        <div class="xp-track" role="progressbar" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0">
+          <span id="xp-bar"></span>
         </div>
-        <div class="goal-item">
-          <span class="goal-dot"></span>
-          <span class="goal-text" id="rail-notes-count">0 notes written</span>
-        </div>
+      </div>
+
+      <hr class="hairline" />
+
+      <div class="rail-section">
+        <div class="rail-label">Rituals</div>
+        <button id="calm-focus-button" class="rail-action" type="button" aria-pressed="false">
+          <span><span class="emoji-chip">🎯</span> Calm Focus</span>
+          <kbd>C</kbd>
+        </button>
+        <button id="winddown-button" class="rail-action" type="button">
+          <span><span class="emoji-chip">🕊</span> Wind-Down</span>
+          <kbd>W</kbd>
+        </button>
+        <button id="boost-button" class="rail-action" type="button">
+          <span><span class="emoji-chip">✨</span> Gentle Boost</span>
+          <kbd>Q</kbd>
+        </button>
+        <button id="radio-toggle" class="rail-action" type="button" aria-expanded="false">
+          <span><span class="emoji-chip">🎧</span> Lo-Fi Radio</span>
+          <kbd>M</kbd>
+        </button>
       </div>
 
       <div class="rail-footer">
@@ -75,219 +133,234 @@
       </div>
     </aside>
 
+    <!-- Main Unboxed Document Canvas -->
     <main id="workspace" class="app-main">
-
-      <!-- VIEW: TODAY -->
-      <section id="view-today" class="view is-active" data-view-panel="today">
+      <!-- VIEW 1: TODAY -->
+      <section id="view-today" class="view is-active" data-view-panel="today" aria-labelledby="today-heading">
         <header class="page-header">
           <div>
             <p id="today-date" class="meta-line"></p>
-            <h1 id="today-heading">Good morning</h1>
+            <h1 id="today-heading">Welcome back, Aerjet <span class="green-emoji">🌿</span></h1>
+            <p id="night-owl-message" class="night-owl-message" hidden></p>
+          </div>
+          <div class="status-inline">
+            <span id="progress-indicator">🌱 A gentle beginning</span>
+            <small id="task-summary">Your list, at your pace</small>
           </div>
         </header>
 
-        <div class="onething-card">
-          <span class="onething-label">⭐ The One Thing</span>
-          <p>What is one thing you will do today toward your goals?</p>
-          <input id="onething-input" class="onething-input" maxlength="120" placeholder="Today I will…" aria-label="Today's One Thing" />
+        <!-- Flat Notion Left-Border Callout (No Boxed Card) -->
+        <div class="notion-quote-block" aria-label="Daily intention">
+          <div class="quote-top">
+            <span id="spark-nudge">Make room for what matters.</span>
+            <span id="daily-quote" class="meta-muted">A small win is still a win.</span>
+          </div>
+          <input id="intent-input" class="plain-input" maxlength="80" placeholder="Today I'm showing up for…" aria-label="Today's intention" />
         </div>
 
-        <section aria-labelledby="task-list-heading">
+        <div id="focus-callout" class="focus-banner" hidden>
+          <span id="callout-text"></span>
+          <strong id="callout-meta"></strong>
+        </div>
+
+        <section class="task-area" aria-labelledby="task-list-heading">
           <div class="section-bar">
             <h2 id="task-list-heading">Tasks</h2>
+            <button id="archive-done-button" class="btn-ghost btn-xs" type="button" hidden>Archive completed</button>
           </div>
-          <form id="task-form" class="flat-composer" style="margin-top:1rem;">
-            <input id="task-input" type="text" required maxlength="240" autocomplete="off" placeholder="Add a task and press Enter…" aria-label="New task" />
-            <button class="btn-solid" type="submit">Add</button>
+
+          <form id="task-form" class="flat-composer">
+            <input id="task-input" type="text" required maxlength="240" autocomplete="off" placeholder="Write a task and press Enter… (N)" aria-label="New task" />
+            <select id="energy-select" aria-label="Energy required">
+              <option value="low">🪫 Low</option>
+              <option value="steady" selected>⚡ Steady</option>
+              <option value="deep">🚀 Deep</option>
+            </select>
+            <button class="btn-solid-green" type="submit">Add</button>
           </form>
-          <div id="task-list" class="flat-list" aria-live="polite" style="margin-top:0.5rem;"></div>
+
+          <div id="task-list" class="flat-list" aria-live="polite"></div>
+
           <div id="empty-tasks" class="empty-plain">
-            <p>Your list is quiet. Add one task above, or enjoy the space.</p>
+            <p>Your list is quiet. Add one realistic task above, or enjoy the space.</p>
           </div>
         </section>
+
+        <details class="shortcut-drawer">
+          <summary>Shortcuts</summary>
+          <div class="shortcut-row">
+            <span><kbd>⌘\</kbd> Sidebar</span>
+            <span><kbd>⌘K</kbd> Menu</span>
+            <span><kbd>N</kbd> Task</span>
+            <span><kbd>C</kbd> Focus</span>
+            <span><kbd>1–3</kbd> Energy</span>
+            <span><kbd>W</kbd> Wind-Down</span>
+            <span><kbd>M</kbd> Radio</span>
+          </div>
+        </details>
       </section>
 
-      <!-- VIEW: NOTES -->
-      <section id="view-notes" class="view" data-view-panel="notes" hidden>
+      <!-- VIEW 2: CALENDAR -->
+      <section id="view-calendar" class="view" data-view-panel="calendar" aria-labelledby="calendar-heading" hidden>
         <header class="page-header">
           <div>
-            <p class="meta-line">Unlimited notes, zero caps</p>
-            <h1>Notes</h1>
+            <p class="meta-line">No overdue warnings</p>
+            <h1 id="calendar-heading">Calendar</h1>
           </div>
-          <button id="new-note-button" class="btn-solid btn-xs" type="button">+ New Note</button>
+          <div class="inline-controls">
+            <button id="calendar-prev" class="btn-outline" type="button" aria-label="Previous month">←</button>
+            <button id="calendar-current" class="btn-outline" type="button">Today</button>
+            <button id="calendar-next" class="btn-outline" type="button" aria-label="Next month">→</button>
+          </div>
         </header>
 
+        <div class="flat-toolbar">
+          <div>
+            <strong id="calendar-month-label"></strong>
+            <span id="calendar-selection-label" class="meta-muted">Pick a stamp or note, then click a day.</span>
+          </div>
+          <div class="stamp-picker" role="group" aria-label="Ink stamps">
+            <button type="button" class="btn-outline btn-xs" data-stamp="done">🌿 DONE</button>
+            <button type="button" class="btn-outline btn-xs" data-stamp="flow">✨ FLOW</button>
+            <button type="button" class="btn-outline btn-xs" data-stamp="rest">🕊 REST</button>
+          </div>
+        </div>
+
+        <div id="loose-note-list" class="loose-strip"></div>
+        <div id="calendar-grid" class="calendar-grid" aria-label="Monthly calendar"></div>
+      </section>
+
+      <!-- VIEW 3: JOURNAL -->
+      <section id="view-journal" class="view" data-view-panel="journal" aria-labelledby="journal-heading" hidden>
+        <header class="page-header">
+          <div>
+            <p class="meta-line">Daily reflection</p>
+            <h1 id="journal-heading">Journal</h1>
+          </div>
+          <div class="inline-controls">
+            <span id="journal-energy-badge" class="green-tag">⚡ Steady</span>
+            <input id="journal-date" type="date" aria-label="Journal date" />
+          </div>
+        </header>
+
+        <div id="journal-prompts" class="prompt-strip"></div>
+        <textarea id="journal-entry" class="board-textarea" placeholder="Write freely… click any prompt above to insert it."></textarea>
+
+        <div class="flat-bar-between">
+          <span id="journal-save-status" class="meta-muted">Saved locally</span>
+          <button id="journal-save" class="btn-solid-green" type="button">Save reflection</button>
+        </div>
+
+        <hr class="hairline" />
+        <div class="section-bar">
+          <h2 id="completed-log-heading">Completed on this date</h2>
+        </div>
+        <div id="journal-completed-log" class="flat-list"></div>
+      </section>
+
+      <!-- VIEW 4: FULL-BOARD EVERNOTE-STYLE NOTES (NO CARDS) -->
+      <section id="view-notes" class="view view-notes-board" data-view-panel="notes" aria-labelledby="notes-heading" hidden>
         <div class="notes-top-strip">
           <div class="notes-switcher">
-            <input id="note-search" type="search" placeholder="Search notes…" aria-label="Search notes" style="flex:1;min-width:200px;" />
+            <select id="notes-dropdown" aria-label="Select note"></select>
+            <input id="note-tag-filter" type="search" placeholder="Filter #tags…" aria-label="Filter notes by tag" />
+            <span id="notes-count" class="meta-muted"></span>
+          </div>
+          <div class="inline-controls">
+            <button id="highlight-to-task" class="btn-outline btn-xs" type="button">Selection → Task ↗</button>
+            <button id="new-note-button" class="btn-solid-green btn-xs" type="button">+ New Note</button>
+            <button id="delete-note-button" class="btn-ghost btn-xs danger-text" type="button">Delete</button>
           </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:280px 1fr;gap:1.5rem;" id="notes-layout">
-          <div id="notes-list" style="max-height:60vh;overflow-y:auto;"></div>
-          <div class="evernote-board">
-            <input id="note-title" class="board-title-input" type="text" placeholder="Note title…" aria-label="Note title" />
-            <hr class="hairline" />
-            <textarea id="note-content" class="board-editor" placeholder="Start typing your note… Use #tags to organize."></textarea>
-            <div class="section-bar" style="margin-top:1rem;">
-              <span id="note-save-status" class="meta-line">Saved locally</span>
-              <div style="display:flex;gap:0.5rem;">
-                <button id="note-to-card" class="btn-outline btn-xs" type="button">➜ Flashcard</button>
-                <button id="delete-note-button" class="btn-ghost btn-xs" type="button" style="color:#dc2626;">Delete</button>
-              </div>
-            </div>
-          </div>
+        <!-- Full Plain Writing Board -->
+        <div class="evernote-board">
+          <input id="note-title" class="board-title-input" type="text" placeholder="Note title…" aria-label="Note title" />
+          <input id="note-tldr" class="board-sub-input" type="text" placeholder="Optional one-line summary or #tags…" aria-label="Note summary" />
+          <hr class="hairline" />
+          <textarea id="note-content" class="board-editor" placeholder="Start typing your note… Squeeze out ideas freely. Use #tags or highlight text to send to Tasks."></textarea>
         </div>
+
+        <details class="preview-drawer">
+          <summary>Formatted preview &amp; status (<span id="note-save-status">Saved locally</span>)</summary>
+          <div id="note-preview" class="board-preview"></div>
+        </details>
       </section>
-
-      <!-- VIEW: FLASHCARDS -->
-      <section id="view-flashcards" class="view" data-view-panel="flashcards" hidden>
-        <header class="page-header">
-          <div>
-            <p class="meta-line">Active recall & spaced repetition</p>
-            <h1>Flashcards</h1>
-          </div>
-          <button id="new-card-button" class="btn-solid btn-xs" type="button">+ New Card</button>
-        </header>
-
-        <div class="deck-stats">
-          <span>📇 <strong id="deck-total">0</strong> cards</span>
-          <span>✅ <strong id="deck-mastered">0</strong> mastered</span>
-          <span>📚 <strong id="deck-due">0</strong> due today</span>
-        </div>
-
-        <div class="flashcard-stage">
-          <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Flashcard — click to flip">
-            <span class="card-label">Front</span>
-            <div class="card-front" id="card-front">No cards yet. Create one from a note or add a new card.</div>
-            <div class="card-back" id="card-back"></div>
-          </div>
-          <div class="flashcard-actions" id="card-actions" hidden>
-            <button id="card-again" class="btn-outline" type="button">🔄 Again</button>
-            <button id="card-good" class="btn-lime" type="button">✓ Got it</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW: CALENDAR -->
-      <section id="view-calendar" class="view" data-view-panel="calendar" hidden>
-        <header class="page-header">
-          <div>
-            <p class="meta-line">Classes, exams & goal blocks</p>
-            <h1>Calendar</h1>
-          </div>
-          <div style="display:flex;gap:0.5rem;">
-            <button id="calendar-prev" class="btn-outline btn-xs" type="button" aria-label="Previous month">←</button>
-            <button id="calendar-current" class="btn-outline btn-xs" type="button">Today</button>
-            <button id="calendar-next" class="btn-outline btn-xs" type="button" aria-label="Next month">→</button>
-          </div>
-        </header>
-
-        <div class="section-bar">
-          <strong id="calendar-month-label" style="font-family:var(--font-display);font-size:1.1rem;"></strong>
-          <button id="add-event-button" class="btn-solid btn-xs" type="button">+ Add Event</button>
-        </div>
-
-        <div id="calendar-grid" class="calendar-grid" aria-label="Monthly calendar" style="margin-top:1rem;"></div>
-      </section>
-
-      <!-- VIEW: WEEKLY CHECK-IN -->
-      <section id="view-checkin" class="view" data-view-panel="checkin" hidden>
-        <header class="page-header">
-          <div>
-            <p class="meta-line">Weekly reflection · under 3 minutes</p>
-            <h1>Weekly Check-In</h1>
-          </div>
-        </header>
-
-        <div class="checkin-stats">
-          <div class="stat-box">
-            <div class="stat-number" id="stat-tasks">0</div>
-            <div class="stat-label">Tasks completed</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-number" id="stat-cards">0</div>
-            <div class="stat-label">Cards mastered</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-number" id="stat-notes">0</div>
-            <div class="stat-label">Notes written</div>
-          </div>
-        </div>
-
-        <div class="checkin-card">
-          <h3>What moved you toward your goals this week?</h3>
-          <textarea id="checkin-win" class="checkin-textarea" placeholder="Biggest win this week…"></textarea>
-        </div>
-
-        <div class="checkin-card">
-          <h3>What got in the way?</h3>
-          <textarea id="checkin-challenge" class="checkin-textarea" placeholder="Challenges or distractions…"></textarea>
-        </div>
-
-        <div class="checkin-card">
-          <h3>What's your focus for next week?</h3>
-          <textarea id="checkin-next" class="checkin-textarea" placeholder="One priority for next week…"></textarea>
-        </div>
-
-        <div class="section-bar">
-          <span id="checkin-status" class="meta-line"></span>
-          <button id="checkin-save" class="btn-solid" type="button">Save check-in</button>
-        </div>
-      </section>
-
     </main>
   </div>
 
-  <!-- ONBOARDING MODAL: 3 WILDEST GOALS -->
-  <div id="goals-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+  <!-- Slide-Over Plain Scratchpad -->
+  <aside id="scratchpad-drawer" class="slide-panel" aria-label="Quick scratchpad" aria-hidden="true">
+    <div class="panel-head">
+      <strong>Scratchpad</strong>
+      <button id="scratchpad-close" class="icon-btn" type="button" aria-label="Close">×</button>
+    </div>
+    <textarea id="scratchpad-textarea" class="board-editor" placeholder="Jot down quick thoughts…"></textarea>
+    <div class="flat-bar-between">
+      <span id="scratchpad-status" class="meta-muted">Saved</span>
+      <button id="scratchpad-clear" class="btn-ghost btn-xs" type="button">Clear</button>
+    </div>
+  </aside>
+
+  <!-- Lo-Fi Radio Panel -->
+  <aside id="radio-dock" class="floating-panel" aria-label="Lo-Fi Radio" aria-hidden="true">
+    <div class="panel-head">
+      <strong><span class="green-emoji">🎧</span> Lo-Fi Radio</strong>
+      <button id="radio-close" class="icon-btn" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="inline-controls">
+      <select id="sound-select" aria-label="Ambient sound">
+        <option value="brown">Brown noise</option>
+        <option value="rain">Gentle rain</option>
+        <option value="pads">Ambient pads</option>
+      </select>
+      <button id="radio-play" class="btn-solid-green btn-xs" type="button">Play</button>
+    </div>
+    <label class="volume-row" for="radio-volume">
+      <span>Volume</span>
+      <input id="radio-volume" type="range" min="0" max="100" value="35" />
+    </label>
+    <p id="radio-status" class="meta-muted">Offline Web Audio</p>
+  </aside>
+
+  <!-- Gentle Boost Slip -->
+  <div id="boost-slip" class="floating-panel" role="dialog" hidden>
+    <div class="panel-head">
+      <strong><span class="green-emoji">✨</span> Gentle Boost</strong>
+      <button id="boost-close" class="icon-btn" type="button" aria-label="Close">×</button>
+    </div>
+    <p id="boost-quote"></p>
+    <button id="boost-speak" class="btn-outline btn-xs" type="button">Read aloud</button>
+  </div>
+
+  <!-- Wind-Down Modal -->
+  <div id="winddown-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
     <div class="modal-sheet">
-      <h2>Your 3 Wildest Goals 🎯</h2>
-      <p class="modal-sub">What are the 3 wildest goals you want to achieve? epact will build your entire workspace around them.</p>
-      <div class="goal-input-row">
-        <span class="goal-num">1</span>
-        <input id="goal-1" type="text" maxlength="80" placeholder="e.g. Graduate with honors" />
+      <div class="panel-head">
+        <strong><span class="green-emoji">🕊</span> Gentle Wind-Down</strong>
+        <button id="winddown-close" class="icon-btn" type="button" aria-label="Close">×</button>
       </div>
-      <div class="goal-input-row">
-        <span class="goal-num">2</span>
-        <input id="goal-2" type="text" maxlength="80" placeholder="e.g. Learn to code" />
+      <p class="meta-muted">You did enough today. Unfinished tasks wait peacefully for tomorrow.</p>
+      <div class="breath-stage">
+        <div id="breath-orb" class="breath-orb">
+          <span id="breath-phase">Breathe in</span>
+        </div>
       </div>
-      <div class="goal-input-row">
-        <span class="goal-num">3</span>
-        <input id="goal-3" type="text" maxlength="80" placeholder="e.g. Get fit" />
-      </div>
-      <div class="modal-actions">
-        <button id="goals-skip" class="btn-ghost" type="button">Skip for now</button>
-        <button id="goals-save" class="btn-solid" type="button">Save my goals →</button>
+      <div class="inline-controls end">
+        <button id="winddown-rollover" class="btn-solid-green" type="button">Move unfinished to tomorrow</button>
+        <button id="winddown-done" class="btn-outline" type="button">Done</button>
       </div>
     </div>
   </div>
 
-  <!-- NEW FLASHCARD MODAL -->
-  <div id="card-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
-    <div class="modal-sheet">
-      <h2>New Flashcard</h2>
-      <p class="modal-sub">Create a card for active recall.</p>
-      <input id="card-front-input" type="text" placeholder="Front (question or prompt)…" style="width:100%;margin-bottom:0.75rem;padding:0.6rem 0.85rem;border:1px solid var(--border-paper);border-radius:var(--radius-sm);font-size:0.92rem;" />
-      <textarea id="card-back-input" placeholder="Back (answer)…" style="width:100%;min-height:80px;margin-bottom:1rem;padding:0.6rem 0.85rem;border:1px solid var(--border-paper);border-radius:var(--radius-sm);font-size:0.92rem;resize:vertical;"></textarea>
-      <div class="modal-actions">
-        <button id="card-cancel" class="btn-ghost" type="button">Cancel</button>
-        <button id="card-save" class="btn-solid" type="button">Create card</button>
+  <!-- Command Palette -->
+  <div id="cmd-palette" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="cmd-sheet">
+      <div class="cmd-top">
+        <input id="cmd-input" type="text" placeholder="Type a command…" autocomplete="off" />
+        <kbd>ESC</kbd>
       </div>
-    </div>
-  </div>
-
-  <!-- NEW CALENDAR EVENT MODAL -->
-  <div id="event-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
-    <div class="modal-sheet">
-      <h2>Add Event</h2>
-      <p class="modal-sub">Schedule a class, exam, or goal block.</p>
-      <input id="event-title" type="text" placeholder="Event name…" style="width:100%;margin-bottom:0.75rem;padding:0.6rem 0.85rem;border:1px solid var(--border-paper);border-radius:var(--radius-sm);font-size:0.92rem;" />
-      <input id="event-date" type="date" style="width:100%;margin-bottom:1rem;padding:0.6rem 0.85rem;border:1px solid var(--border-paper);border-radius:var(--radius-sm);font-size:0.92rem;" />
-      <div class="modal-actions">
-        <button id="event-cancel" class="btn-ghost" type="button">Cancel</button>
-        <button id="event-save" class="btn-solid" type="button">Add event</button>
-      </div>
+      <div id="cmd-list" class="cmd-list" role="listbox"></div>
     </div>
   </div>
 
@@ -295,3 +368,4 @@
   <script src="./app.js"></script>
 </body>
 </html>
+
