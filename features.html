@@ -1,272 +1,335 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="epact features — Unlimited notes, PDF annotator, flashcards, calendar, and weekly check-ins. Free forever for individuals." />
-  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./brand.css" />
-  <title>Features — epact</title>
-  <style>
-    .features-hero {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem 3.5rem;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="welcome.css">
+    <title>Features — Epact</title>
+    <style>
+        .features-page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem 6rem;
+        }
 
-    .modules-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 1.5rem 5rem;
-    }
+        .features-hero {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 4.5rem;
+        }
 
-    .module-card {
-      background: var(--canvas-white);
-      border: 1px solid var(--border-paper);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
+        .features-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.25rem);
+            font-weight: 750;
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
 
-    .module-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(20, 20, 20, 0.05);
-    }
+        .features-hero p {
+            font-size: 1.15rem;
+            color: #5A5A5A;
+            line-height: 1.6;
+        }
 
-    .module-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: var(--radius-md);
-      background: var(--signal-green-tint);
-      display: grid;
-      place-items: center;
-      font-size: 1.4rem;
-      margin-bottom: 1.25rem;
-    }
+        .sandbox-card {
+            background: #FBFBFA;
+            border: 1px solid #E6E6E4;
+            border-radius: 14px;
+            padding: 2rem;
+            margin-bottom: 5rem;
+        }
 
-    .module-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
-    }
+        .sandbox-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid #E6E6E4;
+        }
 
-    .module-card p {
-      font-size: 0.95rem;
-      color: var(--ink-muted);
-      margin: 0 0 1rem;
-    }
+        .sandbox-title h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+        }
 
-    .module-tag {
-      display: inline-block;
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.2rem 0.6rem;
-      border-radius: 4px;
-      background: var(--electric-lime-tint);
-      color: var(--carbon-charcoal);
-    }
+        .sandbox-title p {
+            font-size: 0.9rem;
+            color: #5A5A5A;
+        }
 
-    .goals-section {
-      background: var(--study-cream);
-      border-top: 1px solid var(--border-paper);
-      border-bottom: 1px solid var(--border-paper);
-      padding: 4.5rem 1.5rem;
-    }
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
 
-    .goals-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
-    }
+        .filter-tab {
+            background: #FFFFFF;
+            border: 1px solid #E6E6E4;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #5A5A5A;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
 
-    .goal-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--canvas-white);
-      border: 1px solid var(--border-paper);
-      border-radius: 999px;
-      padding: 0.5rem 1.25rem;
-      font-family: var(--font-display);
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin: 0.35rem;
-    }
+        .filter-tab:hover {
+            border-color: #191919;
+            color: #191919;
+        }
 
-    .goal-pill .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--electric-lime);
-    }
+        .filter-tab.active {
+            background: #191919;
+            color: #FFFFFF;
+            border-color: #191919;
+        }
 
-    .cta-banner {
-      text-align: center;
-      background: var(--carbon-charcoal);
-      color: var(--canvas-white);
-      border-radius: var(--radius-lg);
-      padding: 3.5rem 2rem;
-      max-width: 1000px;
-      margin: 0 auto 5rem;
-    }
-    .cta-banner h2 { color: var(--canvas-white); }
-    .cta-banner p { color: rgba(255,255,255,0.7); }
+        .sandbox-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
 
-    @media (max-width: 720px) {
-      .modules-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+        .sandbox-item {
+            background: #FFFFFF;
+            border: 1px solid #E6E6E4;
+            border-radius: 8px;
+            padding: 0.9rem 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .sandbox-item.hidden {
+            display: none;
+        }
+
+        .grid-section-title {
+            font-size: 1.65rem;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.5rem;
+        }
+
+        .grid-section-sub {
+            color: #5A5A5A;
+            margin-bottom: 2.5rem;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .bento-card {
+            background: #FFFFFF;
+            border: 1px solid #E6E6E4;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+        }
+
+        .bento-icon {
+            font-size: 1.65rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .bento-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.015em;
+        }
+
+        .bento-card p {
+            font-size: 0.95rem;
+            color: #5A5A5A;
+            line-height: 1.65;
+        }
+
+        @media (max-width: 720px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
-<body>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="./index.html" class="epact-lockup" aria-label="epact home">
-        <svg class="notebook-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="100" height="100" rx="22" fill="#00A82D"/>
-          <path d="M27 20 H59 L73 34 V80 H27 Z" fill="#FFFFFF"/>
-          <path d="M59 20 V34 H73 Z" fill="#D9F5E0"/>
-          <path class="bookmark-tab" d="M36 20 H47 V42 L41.5 37.5 L36 42 Z" fill="#94E130"/>
-        </svg>
-        <span class="epact-wordmark">epact</span>
-      </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="./features.html" class="nav-link" aria-current="page">Features</a>
-        <a href="./pricing.html" class="nav-link">Pricing</a>
-        <a href="./about.html" class="nav-link">About</a>
-        <div class="nav-divider" aria-hidden="true"></div>
-        <a href="./login.html" class="nav-link">Log in</a>
-        <a href="./app.html" class="nav-btn">Open workspace</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="features-hero">
-      <span class="eyebrow">Features</span>
-      <h1>Five modules.<br>Zero paywalls.</h1>
-      <p class="lead">
-        Everything you need to learn, plan, and grow — unified in one calm, keyboard-friendly workspace. Free forever for individuals.
-      </p>
-    </section>
-
-    <section class="modules-grid">
-      <div class="module-card">
-        <div class="module-icon">📔</div>
-        <h3>Unlimited Notes</h3>
-        <p>Fast, distraction-free notebooks with instant search. Zero caps on notes, folders, or devices — for classes and personal ideas alike.</p>
-        <span class="module-tag">Free forever</span>
-      </div>
-
-      <div class="module-card">
-        <div class="module-icon">🖍️</div>
-        <h3>PDF Annotator</h3>
-        <p>Built-in reader with Electric Lime highlighting. Mark up lecture slides and textbooks, then clip quotes straight into your notes.</p>
-        <span class="module-tag">Free forever</span>
-      </div>
-
-      <div class="module-card">
-        <div class="module-icon">🃏</div>
-        <h3>Flashcards</h3>
-        <p>One-click card creation from highlighted notes. Built-in active recall and spaced repetition right beside your study material.</p>
-        <span class="module-tag">Free forever</span>
-      </div>
-
-      <div class="module-card">
-        <div class="module-icon">📅</div>
-        <h3>Calendar</h3>
-        <p>Unified schedule for classes, exams, and goal blocks. Connects deadlines directly to your daily "One Thing" priority.</p>
-        <span class="module-tag">Free forever</span>
-      </div>
-
-      <div class="module-card">
-        <div class="module-icon">✅</div>
-        <h3>Weekly Check-Ins</h3>
-        <p>Guided reflection & progress review templates. Tracks goal streaks, study output, and weekly resets in under 3 minutes.</p>
-        <span class="module-tag">Free forever</span>
-      </div>
-
-      <div class="module-card">
-        <div class="module-icon">🎯</div>
-        <h3>3 Wildest Goals Engine</h3>
-        <p>Your goals anchor the entire workspace. Every note, flashcard, and calendar block connects back to what matters most to you.</p>
-        <span class="module-tag">Free forever</span>
-      </div>
-    </section>
-
-    <section class="goals-section">
-      <div class="goals-inner">
-        <span class="eyebrow">The daily habit loop</span>
-        <h2>Built around your 3 wildest goals</h2>
-        <p class="lead" style="margin-bottom:2rem;">
-          On first login, epact asks for your 3 wildest goals. Each day, it surfaces one simple prompt at the top of your dashboard.
-        </p>
-        <div>
-          <span class="goal-pill"><span class="dot"></span> Goal 1</span>
-          <span class="goal-pill"><span class="dot"></span> Goal 2</span>
-          <span class="goal-pill"><span class="dot"></span> Goal 3</span>
+<body data-cinematic="minimal">
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">🌿 Epact</a>
+            <nav>
+                <a href="about.html" class="nav-link"><span aria-hidden="true">💡</span> About</a>
+                <a href="features.html" class="nav-link"><span aria-hidden="true">✨</span> Features</a>
+                <a href="pricing.html" class="nav-link"><span aria-hidden="true">🏷️</span> Pricing</a>
+                <div class="divider"></div>
+                <button class="nav-link">Log in</button>
+                <button class="nav-btn">Get Epact free</button>
+            </nav>
         </div>
-        <p style="margin-top:2rem;">
-          <span class="badge-lime">The One Thing</span>
-          &nbsp; "What is one thing you will do today toward your goals?"
-        </p>
-      </div>
-    </section>
+    </header>
 
-    <section class="container" style="padding-top:4rem;">
-      <div class="cta-banner">
-        <h2>Ready to study without paywalls?</h2>
-        <p>Join epact free forever. No credit card required.</p>
-        <a href="./app.html" class="btn-lime">Open your workspace →</a>
-      </div>
-    </section>
-  </main>
+    <main class="features-page">
+        <section class="features-hero reveal">
+            <span class="eyebrow">✨ Features</span>
+            <h1>Designed for real energy,<br>not endless hustle.</h1>
+            <p>
+                Every feature in Epact v1 is built to reduce overwhelm, eliminate overdue guilt, and help you move steadily through your day.
+            </p>
+        </section>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a href="./index.html" class="epact-lockup" aria-label="epact home">
-          <svg class="notebook-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="100" height="100" rx="22" fill="#00A82D"/>
-            <path d="M27 20 H59 L73 34 V80 H27 Z" fill="#FFFFFF"/>
-            <path d="M59 20 V34 H73 Z" fill="#D9F5E0"/>
-            <path class="bookmark-tab" d="M36 20 H47 V42 L41.5 37.5 L36 42 Z" fill="#94E130"/>
-          </svg>
-          <span class="epact-wordmark">epact</span>
-        </a>
-        <p>An open, all-in-one study and productivity workspace. Free forever for individuals.</p>
-        <span class="copyright">© 2026 epact · Created by Aerjet</span>
-      </div>
-      <div class="footer-links">
-        <div class="footer-col">
-          <h5>Product</h5>
-          <a href="./features.html">Features</a>
-          <a href="./pricing.html">Pricing</a>
-          <a href="./changelog.html">Changelog</a>
-        </div>
-        <div class="footer-col">
-          <h5>Company</h5>
-          <a href="./about.html">About</a>
-          <a href="./manifesto.html">Manifesto</a>
-          <a href="./blog.html">Blog</a>
-          <a href="./contact.html">Contact</a>
-        </div>
-        <div class="footer-col">
-          <h5>Legal</h5>
-          <a href="./privacy.html">Privacy</a>
-          <a href="./terms.html">Terms</a>
-          <a href="./security.html">Security</a>
-        </div>
-      </div>
-    </div>
-  </footer>
+        <section class="sandbox-card reveal" aria-label="Interactive energy filter demo">
+            <div class="sandbox-top">
+                <div class="sandbox-title">
+                    <h2>Try the Energy Filter</h2>
+                    <p>Switch your current battery level to see how Epact clears your list.</p>
+                </div>
+                <div class="filter-tabs" role="tablist">
+                    <button class="filter-tab active" data-filter="all">All tasks (5)</button>
+                    <button class="filter-tab" data-filter="low">🪫 Low battery</button>
+                    <button class="filter-tab" data-filter="steady">⚡ Steady flow</button>
+                    <button class="filter-tab" data-filter="peak">🚀 Deep focus</button>
+                </div>
+            </div>
 
+            <div class="sandbox-list">
+                <div class="sandbox-item" data-energy="low">
+                    <span>Tidy up desktop downloads folder</span>
+                    <span class="tag">🪫 Low battery</span>
+                </div>
+                <div class="sandbox-item" data-energy="peak">
+                    <span>Draft architecture plan for v2 sync</span>
+                    <span class="tag">🚀 Deep focus</span>
+                </div>
+                <div class="sandbox-item" data-energy="steady">
+                    <span>Review pull requests and leave notes</span>
+                    <span class="tag">⚡ Steady flow</span>
+                </div>
+                <div class="sandbox-item" data-energy="low">
+                    <span>Reply to two quick emails</span>
+                    <span class="tag">🪫 Low battery</span>
+                </div>
+                <div class="sandbox-item" data-energy="steady">
+                    <span>Update weekly project checklist</span>
+                    <span class="tag">⚡ Steady flow</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal">
+            <h2 class="grid-section-title">Everything included in Epact v1</h2>
+            <p class="grid-section-sub">Simple, fast tools that stay out of your way.</p>
+
+            <div class="bento-grid">
+                <div class="bento-card">
+                    <span class="bento-icon">🔋</span>
+                    <h3>Energy-Level Tagging</h3>
+                    <p>Label tasks as Low Battery, Steady Flow, or Deep Focus so you always know what fits your current headspace.</p>
+                </div>
+
+                <div class="bento-card">
+                    <span class="bento-icon">🕊️</span>
+                    <h3>Guilt-Free Auto Rollover</h3>
+                    <p>Didn’t finish something today? Epact gently moves it forward without red overdue badges or broken streak counters.</p>
+                </div>
+
+                <div class="bento-card">
+                    <span class="bento-icon">🎯</span>
+                    <h3>Calm Focus Queue</h3>
+                    <p>Hide the rest of your backlog and view only 1–3 realistic tasks at a time so you can start without decision fatigue.</p>
+                </div>
+
+                <div class="bento-card">
+                    <span class="bento-icon">⌨️</span>
+                    <h3>Instant Keyboard Capture</h3>
+                    <p>Jot down ideas and tasks in seconds with a clean, distraction-free input bar—no required due dates or folders.</p>
+                </div>
+
+                <div class="bento-card">
+                    <span class="bento-icon">🌙</span>
+                    <h3>Soft Wind-Down Check-In</h3>
+                    <p>Close out your day by celebrating what you finished at your own pace, rather than stressing over what’s left.</p>
+                </div>
+
+                <div class="bento-card">
+                    <span class="bento-icon">⚡</span>
+                    <h3>Lightweight & Fast</h3>
+                    <p>Built with clean, minimal web standards so your workspace opens instantly and never slows down your browser.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-banner reveal">
+            <h2>Ready to try a calmer to-do list?</h2>
+            <p>Start using Epact v1 for free—no credit card required.</p>
+            <button class="primary-btn">Get Epact free →</button>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">🌿 Epact</a>
+                <p>Calm, energy-aware productivity for everyday life.</p>
+                <span class="copyright">© 2026 Epact · Created by Aerjet</span>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h5>Product</h5>
+                    <a href="index.html#how-it-works">How it works</a>
+                    <a href="features.html">Features</a>
+                    <a href="pricing.html">Pricing</a>
+                    <a href="changelog.html">Changelog</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <a href="about.html">About</a>
+                    <a href="manifesto.html">Manifesto</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Legal</h5>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="security.html">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.filter-tab').forEach((tab) => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const selected = tab.getAttribute('data-filter');
+                document.querySelectorAll('.sandbox-item').forEach((item) => {
+                    if (selected === 'all' || item.getAttribute('data-energy') === selected) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="welcome.js"></script>
 </body>
 </html>
