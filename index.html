@@ -3,162 +3,457 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Epact is a calm, guilt-free, energy-aware workspace built around your battery, not a ticking clock." />
-  <link rel="stylesheet" href="welcome.css" />
-  <link rel="stylesheet" href="landing-v2.css" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="epact is a free, all-in-one study workspace. Unlimited notes, PDF annotator, flashcards, calendar, and weekly check-ins — built around your 3 wildest goals." />
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./brand.css" />
+  <title>epact — Your goals. Your notes. One calm workspace.</title>
+  <style>
+    .hero {
+      text-align: center;
+      padding: 5rem 0 4rem;
+    }
+    .hero h1 {
+      max-width: 800px;
+      margin: 0 auto 1.25rem;
+    }
+    .hero .lead {
+      max-width: 620px;
+      margin: 0 auto 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
 
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('epact_v1_theme');
-        var dark = saved ? saved === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      } catch (error) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-    }());
-  </script>
-  <title>Epact v2 — Built around your battery</title>
+    .mockup {
+      max-width: 720px;
+      margin: 0 auto;
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-lg);
+      background: var(--canvas-white);
+      box-shadow: 0 16px 40px rgba(20, 20, 20, 0.06);
+      overflow: hidden;
+      text-align: left;
+    }
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.85rem 1.15rem;
+      background: var(--study-cream);
+      border-bottom: 1px solid var(--border-paper);
+    }
+    .mockup-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .mockup-title {
+      margin-left: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .mockup-body {
+      padding: 1.5rem;
+    }
+    .mockup-onething {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      background: var(--study-cream);
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+    }
+    .mockup-onething .badge-lime { flex-shrink: 0; }
+    .mockup-onething span { font-size: 0.95rem; }
+    .mockup-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-paper);
+    }
+    .mockup-row:last-child { border-bottom: none; }
+    .mockup-check {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+    .mockup-check.done {
+      background: var(--signal-green);
+      border-color: var(--signal-green);
+    }
+    .mockup-row span:last-child { font-size: 0.92rem; }
+    .mockup-row.done span:last-child {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .step-card {
+      background: var(--study-cream);
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+    }
+    .step-num {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--signal-green);
+      margin-bottom: 0.5rem;
+    }
+    .step-card h3 { margin-bottom: 0.5rem; }
+    .step-card p { font-size: 0.95rem; color: var(--ink-muted); margin: 0; }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .module-card {
+      background: var(--canvas-white);
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .module-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(20, 20, 20, 0.05);
+    }
+    .module-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--signal-green-tint);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+    .module-card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .module-card p { font-size: 0.92rem; color: var(--ink-muted); margin: 0; }
+
+    .pricing-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .price-card {
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      background: var(--canvas-white);
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card.featured {
+      border: 2px solid var(--signal-green);
+      background: var(--study-cream);
+    }
+    .price-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .price-tag {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .price-amount small {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+    .price-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      flex: 1;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .price-list li {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      padding-left: 1.25rem;
+      position: relative;
+    }
+    .price-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--signal-green);
+      font-weight: 700;
+    }
+
+    .cta-banner {
+      text-align: center;
+      background: var(--carbon-charcoal);
+      color: var(--canvas-white);
+      border-radius: var(--radius-lg);
+      padding: 3.5rem 2rem;
+      margin: 2rem 0 4rem;
+    }
+    .cta-banner h2 { color: var(--canvas-white); }
+    .cta-banner p { color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 860px) {
+      .steps-grid, .modules-grid, .pricing-mini { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body data-cinematic>
-  <header>
+<body>
+
+  <header class="site-header">
     <div class="header-inner">
-      <a href="./index.html" class="logo">🌿 Epact</a>
-      <nav aria-label="Main navigation">
-        <a href="#how-it-works" class="nav-link"><span aria-hidden="true">💡</span> About</a>
-        <a href="#features" class="nav-link"><span aria-hidden="true">✨</span> Features</a>
-        <a href="#pricing" class="nav-link"><span aria-hidden="true">🏷️</span> Pricing</a>
-        <a href="#roadmap" class="nav-link"><span aria-hidden="true">🗺️</span> Roadmap</a>
-        <div class="divider"></div>
+      <a href="./index.html" class="epact-lockup" aria-label="epact home">
+        <svg class="notebook-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="100" height="100" rx="22" fill="#00A82D"/>
+          <path d="M27 20 H59 L73 34 V80 H27 Z" fill="#FFFFFF"/>
+          <path d="M59 20 V34 H73 Z" fill="#D9F5E0"/>
+          <path class="bookmark-tab" d="M36 20 H47 V42 L41.5 37.5 L36 42 Z" fill="#94E130"/>
+        </svg>
+        <span class="epact-wordmark">epact</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./features.html" class="nav-link">Features</a>
+        <a href="./pricing.html" class="nav-link">Pricing</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <div class="nav-divider" aria-hidden="true"></div>
         <a href="./login.html" class="nav-link">Log in</a>
-        <a href="./app.html" class="nav-btn">Get Epact free</a>
+        <a href="./app.html" class="nav-btn">Open workspace</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <span class="landing-eyebrow">Epact v2 · a calmer workspace</span>
-      <h1>Built around your battery,<br>not a ticking clock.</h1>
-      <p class="subtitle">Epact is a calm, guilt-free, energy-aware workspace. Check in with your real energy, keep a tactile paper suite close, and flow at your own pace—without red badges, streak resets, or visual clutter.</p>
-      <div class="actions">
-        <a href="./app.html" class="primary-btn">Open your workspace →</a>
-        <a href="#how-it-works" class="secondary-btn">See how it works</a>
+    <section class="hero container">
+      <span class="eyebrow">Free forever for individuals</span>
+      <h1>Your 3 wildest goals.<br>One calm workspace.</h1>
+      <p class="lead">
+        epact is an open, all-in-one study and productivity workspace. Unlimited notes, PDF annotator, flashcards, calendar, and weekly check-ins — completely free, with zero paywalls on the essentials.
+      </p>
+      <div class="hero-actions">
+        <a href="./app.html" class="btn-primary">Start your 3 wildest goals →</a>
+        <a href="./features.html" class="btn-secondary">Explore features</a>
       </div>
-      <div class="app-mockup" aria-label="Epact workspace preview">
-        <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="window-title">Today — Steady Flow ⚡</span></div>
-        <div class="window-body">
-          <div class="mock-tabs"><span class="mock-tab active">Today</span><span class="mock-tab">Paper Calendar</span><span class="mock-tab">Journal</span><span class="mock-tab">Notes</span></div>
-          <div class="mock-row"><span class="checkbox"></span><span class="task-name">Outline project kickoff notes</span><span class="tag tag-low">🪫 Low effort</span></div>
-          <div class="mock-row"><span class="checkbox"></span><span class="task-name">Review design system feedback</span><span class="tag tag-med">⚡ Steady flow</span></div>
-          <div class="mock-row muted-row"><span class="checkbox checked">✓</span><span class="task-name">Clear morning inbox</span><span class="tag tag-done">Done at your pace</span></div>
-          <div class="mock-bottom"><span class="mock-garden">🌱 XP Garden · growing gently</span><span class="mock-radio">🎧 Lo-Fi Radio · warm brown noise</span></div>
+
+      <div class="mockup" aria-label="epact workspace preview">
+        <div class="mockup-bar">
+          <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+          <span class="mockup-title">Today — Your One Thing</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-onething">
+            <span class="badge-lime">The One Thing</span>
+            <span>Revise 20 biology flashcards before Friday's exam</span>
+          </div>
+          <div class="mockup-row">
+            <span class="mockup-check done"></span>
+            <span>Outline essay for history class</span>
+          </div>
+          <div class="mockup-row">
+            <span class="mockup-check"></span>
+            <span>Annotate lecture slides on cellular respiration</span>
+          </div>
+          <div class="mockup-row done">
+            <span class="mockup-check done"></span>
+            <span>Review spaced repetition deck</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="how-it-works" class="steps-section">
-      <div class="section-header reveal"><span class="eyebrow">How it works</span><h2>A workspace that meets your energy.</h2></div>
-      <div class="step-row reveal">
-        <div class="step-text"><span class="step-num">01</span><h3>Check in with your real energy</h3><p>Choose Low battery, Steady flow, or Deep focus in one unified Workspace Battery Switcher. Epact filters tasks, tunes motion and sound, and matches journal prompts to your capacity.</p></div>
-        <div class="step-visual"><div class="mini-card"><div class="mini-label">Current energy state</div><div class="pill-row"><span class="mini-pill">🪫 Low</span><span class="mini-pill active">⚡ Steady</span><span class="mini-pill">🚀 Deep</span></div></div></div>
-      </div>
-      <div class="step-row reverse reveal">
-        <div class="step-text"><span class="step-num">02</span><h3>No clocks. No guilt. No reset.</h3><p>Tasks live on sticky notes and index cards, not in time blocks. Roll unfinished work forward with Gentle Wind-Down, stamp a day with REST, or simply take the breathing room.</p></div>
-        <div class="step-visual"><div class="mini-card"><div class="calm-notice"><span>🕊</span><div><strong>A fresh page for tomorrow</strong><p>Unfinished tasks roll forward without overdue warnings.</p></div></div></div></div>
-      </div>
-      <div class="step-row reveal">
-        <div class="step-text"><span class="step-num">03</span><h3>Keep what matters within reach</h3><p>Calm Focus reveals your Top 3. Paper Calendar, Journal, Notes, Lo-Fi Radio, and a zero-decay XP Garden make the whole workspace feel tactile and human.</p></div>
-        <div class="step-visual"><div class="mini-card"><div class="focus-box"><span class="focus-badge">Now focusing on</span><strong>Write landing page copy</strong></div></div></div>
-      </div>
-    </section>
-
-    <section id="features" class="features-section reveal">
-      <div class="section-header"><span class="eyebrow">The v2 paper suite</span><h2>Everything you need. Nothing that stresses you out.</h2></div>
-      <div class="v2-feature-grid">
-        <div class="feature-card"><div class="feature-icon">✅</div><h4>Today + Calm Focus</h4><p>A calm task list with energy filters, Top 3 focus, gentle rollover, and single-key shortcuts.</p></div>
-        <div class="feature-card"><div class="feature-icon">📅</div><h4>Paper Calendar</h4><p>Move tilted pastel sticky notes across days and press rubber ink stamps like DONE, FLOW, and REST.</p></div>
-        <div class="feature-card"><div class="feature-icon">📔</div><h4>Journal</h4><p>Dated notebook pages with energy-matched prompts and a quiet, automatic completion log.</p></div>
-        <div class="feature-card"><div class="feature-icon">🃏</div><h4>Notes</h4><p>Markdown index cards with #tag filtering, Low-Battery TL;DRs, and Highlight-to-Task.</p></div>
-        <div class="feature-card"><div class="feature-icon">🎧</div><h4>Lo-Fi Radio</h4><p>Offline brown noise, rain, ambient pads, and a local playlist drawer for your favorite links.</p></div>
-        <div class="feature-card"><div class="feature-icon">🌱</div><h4>XP Garden + Motivation Voice</h4><p>Grow from sprout to tree with zero-decay XP, floating sparks, and a spoken Gentle Boost.</p></div>
+    <section class="section section-cream">
+      <div class="container">
+        <div style="text-align:center;max-width:600px;margin:0 auto 3rem;">
+          <span class="eyebrow">How it works</span>
+          <h2>A daily habit loop built around your goals</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01 · ONBOARDING</span>
+            <h3>Your 3 Wildest Goals</h3>
+            <p>On first login, tell epact your 3 wildest goals. They anchor your entire workspace — notes, study sessions, and daily plans.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02 · DAILY</span>
+            <h3>The One Thing</h3>
+            <p>Each morning, epact surfaces a single, non-overwhelming prompt: "What is one thing you will do today toward your goals?"</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03 · WEEKLY</span>
+            <h3>Weekly Check-Ins</h3>
+            <p>Once a week, a guided check-in summarizes your flashcards, notes, and goal actions — then resets priorities for the week ahead.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="pricing" class="pricing-section reveal">
-      <div class="section-header"><span class="eyebrow">Pricing</span><h2>Start free. Grow at your own pace.</h2><p class="subtitle">The complete client-side v2 workspace is free forever. Paid tiers are optional ways to make Epact cozier and more collaborative.</p></div>
-      <div class="pricing-tiers">
-        <article class="price-tier featured"><span class="tier-kicker">For your everyday workspace</span><h3>Epact Free</h3><div class="tier-price">$0 <small>Forever</small></div><p class="tier-description">The full tactile v2 workspace, with no backend and no credit card.</p><ul class="tier-list"><li>Full client-side v2 workspace</li><li>Paper Calendar, Journal & Notes</li><li>Lo-Fi Radio & XP Garden</li><li>Motivation Voice</li></ul><a class="tier-link primary" href="./app.html">Get Epact free →</a></article>
-        <article class="price-tier"><span class="tier-kicker">For a cozier personal space</span><h3>Epact Air</h3><div class="tier-price">Soon <small>early access</small></div><p class="tier-description">A little more personality and a little more support for your personal world.</p><ul class="tier-list"><li>Cozier personal rooms & pets</li><li>+30% XP</li><li>Personal AI Assistant</li><li>Early Access</li></ul><a class="tier-link" href="./contact.html">Join early access</a></article>
-        <article class="price-tier"><span class="tier-kicker">For teams and companies</span><h3>Epact Ultimus</h3><div class="tier-price">Soon <small>early access</small></div><p class="tier-description">A calm virtual headquarters for teams who value clarity over noise.</p><ul class="tier-list"><li>Virtual Company HQ</li><li>Multi-Agent AI Bot Crew</li><li>Calm B2B CRM</li><li>MCP Hub</li></ul><a class="tier-link" href="./contact.html">Talk to us</a></article>
+    <section class="section" id="features">
+      <div class="container">
+        <div style="text-align:center;max-width:600px;margin:0 auto 3rem;">
+          <span class="eyebrow">The core suite</span>
+          <h2>Five modules. Zero paywalls.</h2>
+          <p class="lead">Everything you need to learn, plan, and grow — free forever for individuals.</p>
+        </div>
+        <div class="modules-grid">
+          <div class="module-card">
+            <div class="module-icon">📔</div>
+            <h3>Unlimited Notes</h3>
+            <p>Fast, distraction-free notebooks with instant search. Zero caps on notes, folders, or devices.</p>
+          </div>
+          <div class="module-card">
+            <div class="module-icon">🖍️</div>
+            <h3>PDF Annotator</h3>
+            <p>Built-in reader with Electric Lime highlighting. Mark up slides and textbooks, clip quotes into notes.</p>
+          </div>
+          <div class="module-card">
+            <div class="module-icon">🃏</div>
+            <h3>Flashcards</h3>
+            <p>One-click card creation from highlighted notes. Built-in active recall and spaced repetition.</p>
+          </div>
+          <div class="module-card">
+            <div class="module-icon">📅</div>
+            <h3>Calendar</h3>
+            <p>Unified schedule for classes, exams, and goal blocks. Connects deadlines to your daily One Thing.</p>
+          </div>
+          <div class="module-card">
+            <div class="module-icon">✅</div>
+            <h3>Weekly Check-Ins</h3>
+            <p>Guided reflection templates. Tracks goal streaks, study output, and weekly resets in under 3 minutes.</p>
+          </div>
+          <div class="module-card">
+            <div class="module-icon">🎯</div>
+            <h3>3 Wildest Goals</h3>
+            <p>Your goals engine. Every note, card, and calendar block connects back to what matters most.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="roadmap" class="roadmap-section reveal">
-      <div class="section-header"><span class="eyebrow">Public Roadmap</span><h2>From a quiet workspace to a living world.</h2><p class="subtitle">A look ahead at what we are imagining for Epact next. Plans can change as we learn from your feedback.</p></div>
-      <div class="roadmap-grid">
-        <article class="roadmap-card"><span class="roadmap-version">v3 →</span><h3>Shared Focus Town</h3><p>A Lofi Town style shared space with custom-illustrated in-world Town Billboards.</p></article>
-        <article class="roadmap-card"><span class="roadmap-version">v4 →</span><h3>Personal AI & Bot Crew</h3><p>Personal AI Assistant and Multi-Agent Bot Crew, designed to feel helpful rather than demanding.</p></article>
-        <article class="roadmap-card"><span class="roadmap-version">v5 →</span><h3>Company HQ & Calm CRM</h3><p>Company HQ Builder, Calm CRM, and an MCP Integration Hub for connected work.</p></article>
-        <article class="roadmap-card"><span class="roadmap-version">v6 →</span><h3>Research & Experiment Lab</h3><p>Award-winning Scientific Research and a runnable Experiment Lab for curious minds.</p></article>
+    <section class="section section-cream" id="pricing">
+      <div class="container">
+        <div style="text-align:center;max-width:600px;margin:0 auto 3rem;">
+          <span class="eyebrow">Pricing</span>
+          <h2>Free forever for individuals</h2>
+          <p class="lead">Paid tiers are reserved strictly for startups and corporations.</p>
+        </div>
+        <div class="pricing-mini">
+          <div class="price-card featured">
+            <div class="price-name">Free</div>
+            <div class="price-tag">Students & everyday individuals</div>
+            <div class="price-amount">$0 <small>forever</small></div>
+            <ul class="price-list">
+              <li>3 Wildest Goals engine</li>
+              <li>Daily One Thing prompts</li>
+              <li>Unlimited notes & PDF annotator</li>
+              <li>Flashcards, calendar & check-ins</li>
+            </ul>
+            <a href="./app.html" class="btn-primary" style="text-align:center;">Get started free →</a>
+          </div>
+          <div class="price-card">
+            <div class="price-name">Air</div>
+            <div class="price-tag">Startups & heavy workflows</div>
+            <div class="price-amount">Custom</div>
+            <ul class="price-list">
+              <li>Shared workspaces</li>
+              <li>Collaborative notebooks</li>
+              <li>Team calendars</li>
+              <li>Workflow automation</li>
+            </ul>
+            <a href="./contact.html" class="btn-secondary" style="text-align:center;">Talk to us</a>
+          </div>
+          <div class="price-card">
+            <div class="price-name">Ultimus</div>
+            <div class="price-tag">Corporations</div>
+            <div class="price-amount">Custom</div>
+            <ul class="price-list">
+              <li>Enterprise workspaces</li>
+              <li>Advanced admin controls</li>
+              <li>Compliance & governance</li>
+              <li>Dedicated support</li>
+            </ul>
+            <a href="./contact.html" class="btn-secondary" style="text-align:center;">Contact sales</a>
+          </div>
+        </div>
       </div>
-      <p class="roadmap-note">Built in the open, with calm as a feature—not an afterthought.</p>
     </section>
 
-    <section class="cta-banner landing-cta reveal"><h2>Ready to work at your own pace?</h2><p>Your battery is the starting point. No credit card required.</p><a href="./app.html" class="primary-btn">Get Epact free →</a></section>
+    <section class="container">
+      <div class="cta-banner">
+        <h2>Ready to become your ultimate self?</h2>
+        <p>Tell us your 3 wildest goals. We'll build your workspace around them.</p>
+        <a href="./app.html" class="btn-lime">Start for free →</a>
+      </div>
+    </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-brand"><div class="logo">🌿 Epact</div><p>Calm, energy-aware productivity for everyday life.</p><span class="copyright">© Epact. All rights reserved.</span></div>
+      <div class="footer-brand">
+        <a href="./index.html" class="epact-lockup" aria-label="epact home">
+          <svg class="notebook-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100" height="100" rx="22" fill="#00A82D"/>
+            <path d="M27 20 H59 L73 34 V80 H27 Z" fill="#FFFFFF"/>
+            <path d="M59 20 V34 H73 Z" fill="#D9F5E0"/>
+            <path class="bookmark-tab" d="M36 20 H47 V42 L41.5 37.5 L36 42 Z" fill="#94E130"/>
+          </svg>
+          <span class="epact-wordmark">epact</span>
+        </a>
+        <p>An open, all-in-one study and productivity workspace. Free forever for individuals.</p>
+        <span class="copyright">© 2026 epact · Created by Aerjet</span>
+      </div>
       <div class="footer-links">
-        <div class="footer-col"><h5>Product</h5><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#roadmap">Roadmap</a></div>
-        <div class="footer-col"><h5>Company</h5><a href="./about.html">About</a><a href="./manifesto.html">Manifesto</a><a href="./blog.html">Blog</a><a href="./contact.html">Contact</a></div>
-        <div class="footer-col"><h5>Legal</h5><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./security.html">Security</a></div>
+        <div class="footer-col">
+          <h5>Product</h5>
+          <a href="./features.html">Features</a>
+          <a href="./pricing.html">Pricing</a>
+          <a href="./changelog.html">Changelog</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="./about.html">About</a>
+          <a href="./manifesto.html">Manifesto</a>
+          <a href="./blog.html">Blog</a>
+          <a href="./contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./security.html">Security</a>
+        </div>
       </div>
     </div>
   </footer>
-  <script src="welcome.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var states = {
-        low: { title: 'Today — Low Battery 🪫', tasks: [{ text: 'Organise desktop files into folders', tag: '🪫 Low effort', className: 'tag-low' }, { text: 'Reply to two quick team messages', tag: '🪫 Low effort', className: 'tag-low' }, { text: 'Water plants & tidy desk', tag: 'Done at your pace', className: 'tag-done', done: true }] },
-        steady: { title: 'Today — Steady Flow ⚡', tasks: [{ text: 'Outline project kickoff notes', tag: '🪫 Low effort', className: 'tag-low' }, { text: 'Review design system feedback', tag: '⚡ Steady flow', className: 'tag-med' }, { text: 'Clear morning inbox', tag: 'Done at your pace', className: 'tag-done', done: true }] },
-        deep: { title: 'Today — Deep Focus 🚀', tasks: [{ text: 'Write core API architecture spec', tag: '🚀 Deep focus', className: 'tag-med' }, { text: 'Design interactive onboarding flow', tag: '🚀 Deep focus', className: 'tag-med' }, { text: 'Ship v2 landing page copy', tag: 'Done at your pace', className: 'tag-done', done: true }] }
-      };
-      var body = document.querySelector('.window-body');
-      var title = document.querySelector('.window-title');
-      function bindRows() {
-        document.querySelectorAll('.mock-row').forEach(function (row) {
-          row.addEventListener('click', function () {
-            var checkbox = row.querySelector('.checkbox');
-            var checked = checkbox.classList.toggle('checked');
-            checkbox.textContent = checked ? '✓' : '';
-            row.classList.toggle('muted-row', checked);
-          });
-        });
-      }
-      bindRows();
-      document.querySelectorAll('.mini-pill').forEach(function (pill) {
-        pill.addEventListener('click', function () {
-          document.querySelectorAll('.mini-pill').forEach(function (item) { item.classList.remove('active'); });
-          pill.classList.add('active');
-          var text = pill.textContent.toLowerCase();
-          var key = text.includes('low') ? 'low' : text.includes('deep') ? 'deep' : 'steady';
-          var state = states[key];
-          body.style.opacity = '0';
-          window.setTimeout(function () {
-            title.textContent = state.title;
-            body.innerHTML = '<div class="mock-tabs"><span class="mock-tab active">Today</span><span class="mock-tab">Paper Calendar</span><span class="mock-tab">Journal</span><span class="mock-tab">Notes</span></div>' + state.tasks.map(function (task) {
-              return '<div class="mock-row' + (task.done ? ' muted-row' : '') + '"><span class="checkbox' + (task.done ? ' checked' : '') + '">' + (task.done ? '✓' : '') + '</span><span class="task-name">' + task.text + '</span><span class="tag ' + task.className + '">' + task.tag + '</span></div>';
-            }).join('') + '<div class="mock-bottom"><span class="mock-garden">🌱 XP Garden · growing gently</span><span class="mock-radio">🎧 Lo-Fi Radio · warm brown noise</span></div>';
-            bindRows();
-            body.style.opacity = '1';
-          }, 180);
-        });
-      });
-    });
-  </script>
+
 </body>
 </html>

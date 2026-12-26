@@ -1,565 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog — Epact</title>
-    <script>
-        (function () {
-            try {
-                var saved = localStorage.getItem('epact_v2_theme');
-                var dark = saved ? saved === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-            } catch (e) {
-                document.documentElement.setAttribute('data-theme', 'light');
-            }
-        }());
-    </script>
-    <style>
-        :root {
-            --bg: #ffffff;
-            --bg-subtle: #f8fafc;
-            --bg-card: #ffffff;
-            --fg: #0b0d0e;
-            --fg-secondary: #475569;
-            --fg-muted: #64748b;
-            --border: #e2e8f0;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The epact blog — essays on studying, goals, and building better tools." />
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./brand.css" />
+  <title>Blog — epact</title>
+  <style>
+    .blog-hero {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3rem;
+    }
 
-            --teal: #00c7b7;
-            --violet: #7c3aed;
-            --amber: #f59e0b;
+    .post-list {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
 
-            --grad-1: linear-gradient(135deg, #00c7b7 0%, #0ea5e9 55%, #6366f1 100%);
-            --grad-2: linear-gradient(135deg, #f59e0b 0%, #ec4899 55%, #8b5cf6 100%);
-            --grad-3: linear-gradient(135deg, #7c3aed 0%, #2563eb 55%, #00c7b7 100%);
+    .post-card {
+      display: block;
+      background: var(--canvas-white);
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
 
-            --radius: 14px;
-            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-        }
+    .post-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(20, 20, 20, 0.05);
+      border-color: var(--signal-green);
+    }
 
-        [data-theme="dark"] {
-            --bg: #0b0d0e;
-            --bg-subtle: #11141a;
-            --bg-card: #141820;
-            --fg: #f8fafc;
-            --fg-secondary: #cbd5e1;
-            --fg-muted: #94a3b8;
-            --border: #1e2633;
-        }
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
+    .post-date {
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+    }
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: var(--bg);
-            color: var(--fg);
-            font-family: var(--font-sans);
-            line-height: 1.65;
-            display: flex;
-            flex-direction: column;
-            -webkit-font-smoothing: antialiased;
-        }
+    .post-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
 
-        /* Minimal Sticky Header */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            background: color-mix(in srgb, var(--bg) 88%, transparent);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .header-inner {
-            max-width: 920px;
-            margin: 0 auto;
-            padding: 0.85rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            font-weight: 800;
-            font-size: 1.02rem;
-            color: var(--fg);
-            text-decoration: none;
-        }
-
-        .logo-mark {
-            width: 26px;
-            height: 26px;
-            border-radius: 7px;
-            background: var(--grad-1);
-            color: #ffffff;
-            display: grid;
-            place-items: center;
-            font-size: 0.85rem;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .nav-link {
-            appearance: none;
-            border: 0;
-            background: transparent;
-            color: var(--fg-secondary);
-            font: inherit;
-            font-size: 0.88rem;
-            font-weight: 500;
-            padding: 0.4rem 0.75rem;
-            border-radius: 8px;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .nav-link:hover {
-            color: var(--fg);
-            background: var(--bg-subtle);
-        }
-
-        .nav-btn {
-            background: var(--grad-1);
-            color: #ffffff;
-            font-size: 0.85rem;
-            font-weight: 700;
-            padding: 0.45rem 0.95rem;
-            border-radius: 8px;
-            text-decoration: none;
-        }
-
-        /* Blog Container */
-        .blog-main {
-            flex: 1;
-            width: 100%;
-            max-width: 920px;
-            margin: 0 auto;
-            padding: 4rem 1.5rem 6rem;
-        }
-
-        .blog-header {
-            padding: 2.5rem;
-            margin-bottom: 2.5rem;
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            background:
-                radial-gradient(circle at 12% 20%, rgba(0, 199, 183, 0.2), transparent 48%),
-                radial-gradient(circle at 88% 80%, rgba(124, 58, 237, 0.2), transparent 48%),
-                var(--bg-subtle);
-        }
-
-        .blog-kicker {
-            display: inline-block;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--teal);
-            margin-bottom: 0.65rem;
-        }
-
-        .blog-header h1 {
-            margin: 0 0 0.65rem;
-            font-size: clamp(2rem, 4.5vw, 3rem);
-            font-weight: 800;
-            letter-spacing: -0.035em;
-            line-height: 1.1;
-        }
-
-        .blog-header p {
-            margin: 0;
-            font-size: 1.05rem;
-            color: var(--fg-secondary);
-            max-width: 540px;
-        }
-
-        /* Filter Bar & Search */
-        .blog-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 2.25rem;
-        }
-
-        .filter-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-        }
-
-        .filter-pill {
-            appearance: none;
-            border: 1px solid var(--border);
-            background: var(--bg-card);
-            color: var(--fg-secondary);
-            font: inherit;
-            font-size: 0.84rem;
-            font-weight: 600;
-            padding: 0.42rem 0.9rem;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .filter-pill:hover {
-            border-color: var(--teal);
-            color: var(--fg);
-        }
-
-        .filter-pill.active {
-            background: var(--grad-1);
-            color: #ffffff;
-            border-color: transparent;
-        }
-
-        .blog-search {
-            border: 1px solid var(--border);
-            background: var(--bg-card);
-            color: var(--fg);
-            font: inherit;
-            font-size: 0.88rem;
-            padding: 0.45rem 0.85rem;
-            border-radius: 8px;
-            min-width: 220px;
-        }
-
-        .blog-search:focus {
-            outline: none;
-            border-color: var(--teal);
-        }
-
-        /* Vibrant Post List */
-        .post-feed {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .post-card {
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            background: var(--bg-card);
-            overflow: hidden;
-            cursor: pointer;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .post-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--teal);
-            box-shadow: 0 16px 36px rgba(0, 199, 183, 0.12);
-        }
-
-        .post-card.hidden {
-            display: none;
-        }
-
-        .post-accent-bar {
-            height: 6px;
-            background: var(--grad-1);
-        }
-
-        .post-card[data-cat="guides"] .post-accent-bar {
-            background: var(--grad-2);
-        }
-
-        .post-card[data-cat="building"] .post-accent-bar {
-            background: var(--grad-3);
-        }
-
-        .post-inner {
-            padding: 1.75rem 2rem;
-        }
-
-        .post-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            font-size: 0.8rem;
-            color: var(--fg-muted);
-            margin-bottom: 0.6rem;
-        }
-
-        .post-badge {
-            font-weight: 700;
-            color: #ffffff;
-            background: var(--grad-1);
-            padding: 0.16rem 0.55rem;
-            border-radius: 5px;
-            font-size: 0.74rem;
-        }
-
-        .post-card[data-cat="guides"] .post-badge {
-            background: var(--grad-2);
-        }
-
-        .post-card[data-cat="building"] .post-badge {
-            background: var(--grad-3);
-        }
-
-        .post-inner h2 {
-            margin: 0 0 0.55rem;
-            font-size: 1.4rem;
-            font-weight: 750;
-            letter-spacing: -0.02em;
-            line-height: 1.28;
-        }
-
-        .post-excerpt {
-            margin: 0 0 1.15rem;
-            color: var(--fg-secondary);
-            font-size: 0.96rem;
-        }
-
-        .read-toggle {
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: var(--teal);
-        }
-
-        .post-body {
-            display: none;
-            margin-top: 1.35rem;
-            padding-top: 1.35rem;
-            border-top: 1px solid var(--border);
-            color: var(--fg);
-            font-size: 1rem;
-            line-height: 1.78;
-        }
-
-        .post-card.expanded .post-body {
-            display: block;
-        }
-
-        .post-body p {
-            margin: 0 0 1rem;
-        }
-
-        .post-body p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Minimal Footer */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 2.5rem 1.5rem;
-            font-size: 0.85rem;
-            color: var(--fg-muted);
-        }
-
-        .footer-inner {
-            max-width: 920px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 1.25rem;
-        }
-
-        .footer-links a {
-            color: var(--fg-secondary);
-            text-decoration: none;
-        }
-
-        .footer-links a:hover {
-            color: var(--teal);
-        }
-    </style>
+    .post-card p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="header-inner">
-            <a href="index.html" class="logo">
-                <span class="logo-mark" aria-hidden="true">🌿</span>
-                <span>Epact</span>
-            </a>
-            <nav>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="features.html" class="nav-link">Features</a>
-                <a href="blog.html" class="nav-link" style="color: var(--fg); font-weight: 700;">Blog</a>
-                <button id="theme-toggle" class="nav-link" type="button">Dark</button>
-                <a href="app.html" class="nav-btn">Open App</a>
-            </nav>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="epact-lockup" aria-label="epact home">
+        <svg class="notebook-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="100" height="100" rx="22" fill="#00A82D"/>
+          <path d="M27 20 H59 L73 34 V80 H27 Z" fill="#FFFFFF"/>
+          <path d="M59 20 V34 H73 Z" fill="#D9F5E0"/>
+          <path class="bookmark-tab" d="M36 20 H47 V42 L41.5 37.5 L36 42 Z" fill="#94E130"/>
+        </svg>
+        <span class="epact-wordmark">epact</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./features.html" class="nav-link">Features</a>
+        <a href="./pricing.html" class="nav-link">Pricing</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="./login.html" class="nav-link">Log in</a>
+        <a href="./app.html" class="nav-btn">Open workspace</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="blog-hero">
+      <span class="eyebrow">Blog</span>
+      <h1>Notes on studying & building</h1>
+      <p class="lead">Essays on goals, active recall, and building tools that respect your time.</p>
+    </section>
+
+    <section class="post-list">
+      <a href="#" class="post-card">
+        <div class="post-meta">
+          <span class="badge-lime">Manifesto</span>
+          <span class="post-date">2026</span>
         </div>
-    </header>
+        <h2>Why we made epact free forever</h2>
+        <p>Students shouldn't hit a paywall the week before exams. Here's why the essentials stay $0.</p>
+      </a>
 
-    <main class="blog-main">
-        <div class="blog-header">
-            <span class="blog-kicker">✍️ Journal &amp; Notes</span>
-            <h1>Thoughts on calm work</h1>
-            <p>Essays on energy-aware productivity, indie software craft, and building Epact by Aerjet.</p>
+      <a href="#" class="post-card">
+        <div class="post-meta">
+          <span class="badge-green">Productivity</span>
+          <span class="post-date">2026</span>
         </div>
+        <h2>The power of your 3 wildest goals</h2>
+        <p>Most productivity systems start with a blank task list. We start with your dreams.</p>
+      </a>
 
-        <div class="blog-controls">
-            <div class="filter-pills" role="tablist">
-                <button class="filter-pill active" type="button" data-cat="all">All posts</button>
-                <button class="filter-pill" type="button" data-cat="philosophy">🌿 Philosophy</button>
-                <button class="filter-pill" type="button" data-cat="guides">⚡ Guides</button>
-                <button class="filter-pill" type="button" data-cat="building">🛠️ Building Epact</button>
-            </div>
-            <input id="blog-search" class="blog-search" type="search" placeholder="Filter articles…" aria-label="Filter articles" />
+      <a href="#" class="post-card">
+        <div class="post-meta">
+          <span class="badge-cream">Studying</span>
+          <span class="post-date">2026</span>
         </div>
+        <h2>Active recall: study smarter, not longer</h2>
+        <p>Why flashcards beat re-reading, and how epact makes card creation effortless.</p>
+      </a>
 
-        <section class="post-feed">
-            <!-- Post 1 -->
-            <article class="post-card" data-cat="philosophy">
-                <div class="post-accent-bar"></div>
-                <div class="post-inner">
-                    <div class="post-meta">
-                        <span class="post-badge">🌿 Philosophy</span>
-                        <span>14 December 2026</span>
-                        <span>· 3 min read</span>
-                    </div>
-                    <h2>Why red overdue badges kill your momentum</h2>
-                    <p class="post-excerpt">
-                        When a task turns bright red at midnight, it stops being a helpful reminder and becomes a source of friction. Here is why removing overdue shame helps you finish more.
-                    </p>
-                    <span class="read-toggle">Read post ↓</span>
-                    <div class="post-body">
-                        <p>
-                            Traditional to-do apps rely on urgency to motivate you. If you set a task for Tuesday and life gets busy, Wednesday morning greets you with a wall of crimson text. Instead of inspiring action, that visual guilt makes most people avoid opening the app altogether.
-                        </p>
-                        <p>
-                            In Epact, unfinished tasks never turn red. When you hit <strong>Gentle Wind-Down</strong>, open items roll forward softly so you can pick them up when your energy matches the work.
-                        </p>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Post 2 -->
-            <article class="post-card" data-cat="guides">
-                <div class="post-accent-bar"></div>
-                <div class="post-inner">
-                    <div class="post-meta">
-                        <span class="post-badge">⚡ Guides</span>
-                        <span>10 December 2026</span>
-                        <span>· 4 min read</span>
-                    </div>
-                    <h2>How to plan your day around a 3-level battery</h2>
-                    <p class="post-excerpt">
-                        Instead of ranking tasks from P1 to P4, try sorting your list by Low Battery, Steady Flow, and Deep Focus.
-                    </p>
-                    <span class="read-toggle">Read post ↓</span>
-                    <div class="post-body">
-                        <p>
-                            Priority labels tell you what is important, not what you are currently capable of doing. If you are exhausted at 3 PM, staring at a "High Priority" architectural task only leads to procrastination.
-                        </p>
-                        <p>
-                            Tagging tasks by mental effort lets you switch to <strong>🪫 Low Battery</strong> mode on tired afternoons, knock out two easy admin tasks, and still end the day feeling accomplished.
-                        </p>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Post 3 -->
-            <article class="post-card" data-cat="building">
-                <div class="post-accent-bar"></div>
-                <div class="post-inner">
-                    <div class="post-meta">
-                        <span class="post-badge">🛠️ Building Epact</span>
-                        <span>4 December 2026</span>
-                        <span>· 3 min read</span>
-                    </div>
-                    <h2>Shipping Epact: Keeping web software fast and quiet</h2>
-                    <p class="post-excerpt">
-                        Notes from Aerjet on building a lightweight, local-first productivity tool without heavy frameworks or cluttered menus.
-                    </p>
-                    <span class="read-toggle">Read post ↓</span>
-                    <div class="post-body">
-                        <p>
-                            When I started building Epact, my main rule was simple: the app has to feel calmer than a blank sheet of paper. That meant skipping noisy dashboards, complex nested folders, and slow loading spinners.
-                        </p>
-                        <p>
-                            Epact stores your workspace right in your browser so every click, filter, and check-off happens instantaneously.
-                        </p>
-                    </div>
-                </div>
-            </article>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-inner">
-            <span>© 2026 Epact · Created by Aerjet</span>
-            <div class="footer-links">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="features.html">Features</a>
-                <a href="privacy.html">Privacy</a>
-            </div>
+      <a href="#" class="post-card">
+        <div class="post-meta">
+          <span class="badge-green">Building</span>
+          <span class="post-date">2026</span>
         </div>
-    </footer>
+        <h2>Introducing epact: one workspace, zero paywalls</h2>
+        <p>The story behind epact — an open, all-in-one study workspace built by a student, for students.</p>
+      </a>
+    </section>
+  </main>
 
-    <script>
-        (function () {
-            var themeBtn = document.getElementById('theme-toggle');
-            function syncTheme() {
-                var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-                if (themeBtn) themeBtn.textContent = dark ? 'Light' : 'Dark';
-            }
-            syncTheme();
-            if (themeBtn) {
-                themeBtn.addEventListener('click', function () {
-                    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                    document.documentElement.setAttribute('data-theme', next);
-                    try { localStorage.setItem('epact_v2_theme', next); } catch (e) {}
-                    syncTheme();
-                });
-            }
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="./index.html" class="epact-lockup" aria-label="epact home">
+          <svg class="notebook-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100" height="100" rx="22" fill="#00A82D"/>
+            <path d="M27 20 H59 L73 34 V80 H27 Z" fill="#FFFFFF"/>
+            <path d="M59 20 V34 H73 Z" fill="#D9F5E0"/>
+            <path class="bookmark-tab" d="M36 20 H47 V42 L41.5 37.5 L36 42 Z" fill="#94E130"/>
+          </svg>
+          <span class="epact-wordmark">epact</span>
+        </a>
+        <p>An open, all-in-one study and productivity workspace. Free forever for individuals.</p>
+        <span class="copyright">© 2026 epact · Created by Aerjet</span>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Product</h5>
+          <a href="./features.html">Features</a>
+          <a href="./pricing.html">Pricing</a>
+          <a href="./changelog.html">Changelog</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="./about.html">About</a>
+          <a href="./manifesto.html">Manifesto</a>
+          <a href="./blog.html">Blog</a>
+          <a href="./contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./security.html">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-            var activeCat = 'all';
-            var searchInput = document.getElementById('blog-search');
-
-            function filterPosts() {
-                var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-                document.querySelectorAll('.post-card').forEach(function (card) {
-                    var catOk = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
-                    var textOk = !q || card.textContent.toLowerCase().includes(q);
-                    card.classList.toggle('hidden', !(catOk && textOk));
-                });
-            }
-
-            document.querySelectorAll('.filter-pill').forEach(function (pill) {
-                pill.addEventListener('click', function () {
-                    document.querySelectorAll('.filter-pill').forEach(function (p) { p.classList.remove('active'); });
-                    pill.classList.add('active');
-                    activeCat = pill.getAttribute('data-cat');
-                    filterPosts();
-                });
-            });
-
-            if (searchInput) searchInput.addEventListener('input', filterPosts);
-
-            document.querySelectorAll('.post-card').forEach(function (card) {
-                card.addEventListener('click', function (e) {
-                    if (e.target.closest('.post-body')) return;
-                    var open = card.classList.toggle('expanded');
-                    var label = card.querySelector('.read-toggle');
-                    if (label) label.textContent = open ? 'Close post ↑' : 'Read post ↓';
-                });
-            });
-        }());
-    </script>
 </body>
 </html>
