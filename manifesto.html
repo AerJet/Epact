@@ -1,214 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="The epact manifesto — software should serve your goals, not lock you behind paywalls." />
-  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./brand.css" />
-  <title>Manifesto — epact</title>
-  <style>
-    .manifesto-page {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem 6rem;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="welcome.css">
+    <title>Manifesto — Epact</title>
+    <style>
+        .manifesto-page {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem 6rem;
+        }
 
-    .manifesto-header {
-      padding-bottom: 2.5rem;
-      margin-bottom: 3rem;
-      border-bottom: 1px solid var(--border-paper);
-    }
+        .manifesto-header {
+            padding-bottom: 2.5rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #E6E6E4;
+        }
 
-    .manifesto-lead {
-      font-size: 1.2rem;
-      color: var(--ink-muted);
-      line-height: 1.65;
-    }
+        .manifesto-header h1 {
+            font-size: clamp(2.25rem, 5vw, 3.1rem);
+            font-weight: 750;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
+            margin-bottom: 1rem;
+        }
 
-    .manifesto-essay p {
-      font-size: 1.08rem;
-      line-height: 1.8;
-      margin-bottom: 1.4rem;
-    }
+        .manifesto-lead {
+            font-size: 1.2rem;
+            color: #5A5A5A;
+            line-height: 1.65;
+        }
 
-    .tenet-block {
-      margin: 2.75rem 0;
-      padding-left: 1.35rem;
-      border-left: 3px solid var(--signal-green);
-    }
+        .manifesto-essay p {
+            font-size: 1.08rem;
+            color: #2E2E2E;
+            line-height: 1.8;
+            margin-bottom: 1.4rem;
+        }
 
-    .tenet-num {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--signal-green);
-      margin-bottom: 0.35rem;
-    }
+        .tenet-block {
+            margin: 2.75rem 0;
+            padding-left: 1.35rem;
+            border-left: 2px solid #191919;
+        }
 
-    .tenet-block h2 {
-      font-size: 1.35rem;
-      margin-bottom: 0.6rem;
-    }
+        .tenet-num {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #888884;
+            margin-bottom: 0.35rem;
+        }
 
-    .tenet-block p {
-      font-size: 1.02rem;
-      color: var(--ink-muted);
-      line-height: 1.7;
-      margin-bottom: 0;
-    }
+        .tenet-block h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+        }
 
-    .signature-box {
-      margin-top: 4rem;
-      padding-top: 2.25rem;
-      border-top: 1px solid var(--border-paper);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
+        .tenet-block p {
+            font-size: 1.02rem;
+            color: #444444;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
 
-    .signature-text strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      margin-bottom: 0.2rem;
-    }
+        .signature-box {
+            margin-top: 4rem;
+            padding-top: 2.25rem;
+            border-top: 1px solid #E6E6E4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
 
-    .signature-text span {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-    }
-  </style>
+        .signature-text strong {
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .signature-text span {
+            font-size: 0.9rem;
+            color: #5A5A5A;
+        }
+    </style>
 </head>
-<body>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="./index.html" class="epact-lockup" aria-label="epact home">
-        <svg class="notebook-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="100" height="100" rx="22" fill="#00A82D"/>
-          <path d="M27 20 H59 L73 34 V80 H27 Z" fill="#FFFFFF"/>
-          <path d="M59 20 V34 H73 Z" fill="#D9F5E0"/>
-          <path class="bookmark-tab" d="M36 20 H47 V42 L41.5 37.5 L36 42 Z" fill="#94E130"/>
-        </svg>
-        <span class="epact-wordmark">epact</span>
-      </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="./features.html" class="nav-link">Features</a>
-        <a href="./pricing.html" class="nav-link">Pricing</a>
-        <a href="./about.html" class="nav-link">About</a>
-        <div class="nav-divider" aria-hidden="true"></div>
-        <a href="./login.html" class="nav-link">Log in</a>
-        <a href="./app.html" class="nav-btn">Open workspace</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="manifesto-page">
-    <header class="manifesto-header">
-      <span class="eyebrow">The epact Manifesto</span>
-      <h1>Software should serve your goals — not lock you behind paywalls.</h1>
-      <p class="manifesto-lead">
-        Why we built an open, all-in-one study workspace that's free forever for individuals.
-      </p>
+<body data-cinematic="minimal">
+    <!-- Sticky Top Navigation -->
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">🌿 Epact</a>
+            <nav>
+                <a href="about.html" class="nav-link"><span aria-hidden="true">💡</span> About</a>
+                <a href="features.html" class="nav-link"><span aria-hidden="true">✨</span> Features</a>
+                <a href="pricing.html" class="nav-link"><span aria-hidden="true">🏷️</span> Pricing</a>
+                <div class="divider"></div>
+                <button class="nav-link">Log in</button>
+                <button class="nav-btn">Get Epact free</button>
+            </nav>
+        </div>
     </header>
 
-    <article class="manifesto-essay">
-      <p>
-        Somewhere along the way, productivity software stopped helping individuals and started charging them. Open almost any modern notes app and you are greeted by paywalls on unlimited notebooks, device syncing locked behind subscriptions, and PDF tools held hostage until you upgrade.
-      </p>
-      <p>
-        Those tools are built on a broken assumption: that students and everyday people should have to juggle four or five disconnected apps — and pay for the privilege.
-      </p>
+    <main class="manifesto-page">
+        <header class="manifesto-header reveal">
+            <span class="eyebrow">📜 The Epact Manifesto</span>
+            <h1>Software should adapt to human energy—not demand it.</h1>
+            <p class="manifesto-lead">
+                Why we rejected red overdue badges, streak anxiety, and hustle-culture productivity tools.
+            </p>
+        </header>
 
-      <div class="tenet-block">
-        <span class="tenet-num">01 · Free forever for individuals</span>
-        <h2>The essentials should never have a paywall</h2>
-        <p>
-          Unlimited notes, PDF annotation, flashcards, calendar, and weekly check-ins are the foundation of how people learn and plan. We believe these should be $0 forever for individuals — no trials, no caps, no credit card.
-        </p>
-      </div>
+        <article class="manifesto-essay reveal">
+            <p>
+                Somewhere along the way, productivity software stopped helping people and started judging them. Open almost any modern task manager and you are greeted by bright red overdue counters, broken daily streaks, and a towering backlog designed to make you feel behind before you even begin.
+            </p>
+            <p>
+                Those tools are built on a broken assumption: that your focus, motivation, and mental battery are flat lines that stay at 100% every single day. Real life does not work like that.
+            </p>
 
-      <div class="tenet-block">
-        <span class="tenet-num">02 · One workspace, not five apps</span>
-        <h2>Everything lives under one roof</h2>
-        <p>
-          Notes, PDFs, flashcards, calendar, and check-ins are connected by design. Highlight a PDF and create a flashcard. Write a note and link it to a calendar block. Your study material and your goals stay in sync.
-        </p>
-      </div>
+            <div class="tenet-block">
+                <span class="tenet-num">01 · Rhythm over rigidity</span>
+                <h2>Your energy fluctuates—your workspace should too</h2>
+                <p>
+                    Some mornings you can write code or design for four hours straight. Other afternoons, clearing three emails is a genuine win. A good tool meets you where your battery actually is today instead of pretending every task takes the same fuel.
+                </p>
+            </div>
 
-      <div class="tenet-block">
-        <span class="tenet-num">03 · Goals over noise</span>
-        <h2>Start with your 3 wildest goals</h2>
-        <p>
-          Most productivity tools dump a blank task list on you. epact starts differently: tell us your 3 wildest goals, and every note, card, and calendar block connects back to what matters most. Each day brings one simple prompt — not an overwhelming backlog.
-        </p>
-      </div>
+            <div class="tenet-block">
+                <span class="tenet-num">02 · Progress over punishment</span>
+                <h2>Zero red badges. Zero guilt.</h2>
+                <p>
+                    Missing an arbitrary self-imposed deadline is not a moral failure. When plans change, unfinished work should roll forward quietly—not turn bright red to remind you of what you didn’t get to.
+                </p>
+            </div>
 
-      <div class="tenet-block">
-        <span class="tenet-num">04 · Paid only for teams</span>
-        <h2>Corporations pay. Individuals don't.</h2>
-        <p>
-          Air and Ultimus exist for startups and corporations that need shared workspaces, collaboration, and admin controls. Individual users get the full product free forever. That's the deal.
-        </p>
-      </div>
+            <div class="tenet-block">
+                <span class="tenet-num">03 · Clarity over clutter</span>
+                <h2>Show less so you can actually start</h2>
+                <p>
+                    Staring at 47 unorganised tasks causes paralysis. Hiding the noise and focusing on two or three realistic tasks builds calm momentum that compounds over weeks and months.
+                </p>
+            </div>
 
-      <div class="signature-box">
-        <div class="signature-text">
-          <strong>Written by Aerjet</strong>
-          <span>Creator of epact · 2026</span>
+            <div class="tenet-block">
+                <span class="tenet-num">04 · Quiet software</span>
+                <h2>Tools should get out of your way</h2>
+                <p>
+                    You shouldn’t need a weekend course to configure your to-do list. Epact is built to load fast, stay quiet, and leave your mind free for the work that matters.
+                </p>
+            </div>
+
+            <div class="signature-box">
+                <div class="signature-text">
+                    <strong>Written by Aerjet</strong>
+                    <span>Creator of Epact · December 2026</span>
+                </div>
+                <button class="primary-btn">Try Epact free →</button>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">🌿 Epact</a>
+                <p>Calm, energy-aware productivity for everyday life.</p>
+                <span class="copyright">© 2026 Epact · Created by Aerjet</span>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h5>Product</h5>
+                    <a href="index.html#how-it-works">How it works</a>
+                    <a href="features.html">Features</a>
+                    <a href="pricing.html">Pricing</a>
+                    <a href="changelog.html">Changelog</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <a href="about.html">About</a>
+                    <a href="manifesto.html">Manifesto</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Legal</h5>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="security.html">Security</a>
+                </div>
+            </div>
         </div>
-        <a href="./app.html" class="btn-primary">Try epact free →</a>
-      </div>
-    </article>
-  </main>
+    </footer>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a href="./index.html" class="epact-lockup" aria-label="epact home">
-          <svg class="notebook-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="100" height="100" rx="22" fill="#00A82D"/>
-            <path d="M27 20 H59 L73 34 V80 H27 Z" fill="#FFFFFF"/>
-            <path d="M59 20 V34 H73 Z" fill="#D9F5E0"/>
-            <path class="bookmark-tab" d="M36 20 H47 V42 L41.5 37.5 L36 42 Z" fill="#94E130"/>
-          </svg>
-          <span class="epact-wordmark">epact</span>
-        </a>
-        <p>An open, all-in-one study and productivity workspace. Free forever for individuals.</p>
-        <span class="copyright">© 2026 epact · Created by Aerjet</span>
-      </div>
-      <div class="footer-links">
-        <div class="footer-col">
-          <h5>Product</h5>
-          <a href="./features.html">Features</a>
-          <a href="./pricing.html">Pricing</a>
-          <a href="./changelog.html">Changelog</a>
-        </div>
-        <div class="footer-col">
-          <h5>Company</h5>
-          <a href="./about.html">About</a>
-          <a href="./manifesto.html">Manifesto</a>
-          <a href="./blog.html">Blog</a>
-          <a href="./contact.html">Contact</a>
-        </div>
-        <div class="footer-col">
-          <h5>Legal</h5>
-          <a href="./privacy.html">Privacy</a>
-          <a href="./terms.html">Terms</a>
-          <a href="./security.html">Security</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
+    <script src="welcome.js"></script>
 </body>
 </html>

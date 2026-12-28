@@ -1,0 +1,343 @@
+:root {
+  --paper: #FAF7F2;
+  --paper-deep: #F1EBE2;
+  --paper-ink: #292724;
+  --paper-muted: #6F6860;
+  --paper-line: #DCD3C7;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191919;
+  --subtle-bg: #202020;
+  --hover-bg: #2B2B2A;
+  --border: #3A3A38;
+  --text-main: #ECECEA;
+  --text-muted: #AAA59E;
+  --btn-bg: #6B9E76;
+  --btn-hover: #82B58D;
+  --paper: #1E1D1B;
+  --paper-deep: #292723;
+  --paper-ink: #EFEAE2;
+  --paper-muted: #B9B0A5;
+  --paper-line: #45413B;
+}
+
+body[data-cinematic] {
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+body[data-cinematic] header {
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+}
+
+a.primary-btn,
+a.nav-btn {
+  text-decoration: none;
+}
+
+.landing-eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 850px;
+}
+
+.hero .subtitle {
+  max-width: 680px;
+}
+
+.hero .actions {
+  margin-bottom: 3rem;
+}
+
+.hero .actions a {
+  text-decoration: none;
+}
+
+.mock-tabs {
+  display: flex;
+  gap: .3rem;
+  margin-bottom: 1rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.mock-tab {
+  padding: .25rem .5rem;
+  border-radius: 5px;
+  color: var(--text-muted);
+  font-size: .7rem;
+}
+
+.mock-tab.active {
+  background: var(--text-main);
+  color: var(--bg);
+}
+
+.mock-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: 1rem;
+  padding-top: .85rem;
+  border-top: 1px dashed var(--border);
+  color: var(--text-muted);
+  font-size: .72rem;
+}
+
+.mock-garden,
+.mock-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+.v2-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.v2-feature-grid .feature-card {
+  min-height: 190px;
+  background: var(--bg);
+}
+
+.v2-feature-grid .feature-card p {
+  line-height: 1.65;
+}
+
+.pricing-section,
+.roadmap-section {
+  padding: 5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.pricing-section .section-header,
+.roadmap-section .section-header {
+  max-width: 680px;
+}
+
+.pricing-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.price-tier {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .03);
+}
+
+.price-tier.featured {
+  border-color: #8DB698;
+  background: linear-gradient(145deg, var(--bg), var(--subtle-bg));
+}
+
+.tier-kicker {
+  color: var(--text-muted);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.price-tier h3 {
+  margin: .45rem 0 .35rem;
+  font-size: 1.35rem;
+  letter-spacing: -.03em;
+}
+
+.tier-price {
+  margin-bottom: 1rem;
+  color: var(--text-main);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.tier-price small {
+  color: var(--text-muted);
+  font-size: .75rem;
+  font-weight: 400;
+}
+
+.tier-description {
+  min-height: 48px;
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+  font-size: .85rem;
+}
+
+.tier-list {
+  display: grid;
+  gap: .55rem;
+  flex: 1;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tier-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  font-size: .82rem;
+}
+
+.tier-list li::before {
+  position: absolute;
+  left: 0;
+  color: #7FA58A;
+  content: '✓';
+}
+
+.tier-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: .55rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text-main);
+  font-size: .8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tier-link:hover {
+  background: var(--hover-bg);
+}
+
+.tier-link.primary {
+  border-color: var(--text-main);
+  background: var(--text-main);
+  color: var(--bg);
+}
+
+.tier-link.primary:hover {
+  background: var(--btn-hover);
+  color: #FFF;
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.roadmap-card {
+  position: relative;
+  min-height: 190px;
+  padding: 1.15rem;
+  border: 1px solid var(--paper-line);
+  border-radius: 3px 3px 12px 3px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow: 2px 4px 0 rgba(61, 48, 34, .07);
+  transform: rotate(-1deg);
+}
+
+.roadmap-card:nth-child(even) {
+  background: var(--paper-deep);
+  transform: rotate(1deg);
+}
+
+.roadmap-version {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--paper-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.roadmap-card h3 {
+  margin-bottom: .55rem;
+  color: var(--paper-ink);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.roadmap-card p {
+  color: var(--paper-muted);
+  font-size: .8rem;
+  line-height: 1.6;
+}
+
+.roadmap-note {
+  margin-top: 1.25rem;
+  color: var(--text-muted);
+  font-size: .78rem;
+  text-align: center;
+}
+
+.landing-cta {
+  margin-bottom: 5rem;
+}
+
+.landing-cta .primary-btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .v2-feature-grid,
+  .pricing-tiers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .roadmap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .v2-feature-grid,
+  .pricing-tiers,
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-section,
+  .roadmap-section {
+    padding: 3.5rem 0;
+  }
+
+  .tier-description {
+    min-height: 0;
+  }
+
+  .roadmap-card {
+    min-height: 0;
+  }
+
+  .mock-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-card,
+  .roadmap-card:nth-child(even) {
+    transform: none;
+  }
+}
